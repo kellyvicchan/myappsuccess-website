@@ -161,6 +161,9 @@ details.x .x-body{padding:0 0 26px;color:var(--muted);max-width:820px}
 .founder-role .rating{color:var(--white);font-weight:500}
 .founder p{margin:14px 0 0;color:var(--border)}
 .leland{margin-top:14px;font-size:16px;display:flex;gap:8px 16px;flex-wrap:wrap;align-items:center}
+.f-badges{display:flex;flex-wrap:nowrap;gap:12px;margin-top:18px}
+.f-badge{display:block;line-height:0;flex:1 1 0;max-width:210px;min-width:0}
+.f-badge img{display:block;width:100%;height:auto}
 .leland .tag{color:var(--navy);background:var(--gold);font-weight:700;font-size:13px;padding:5px 10px;border-radius:999px;letter-spacing:0.02em}
 .rating{background:var(--navy-deep);border:1px solid var(--navy-mid);padding:4px 10px;border-radius:999px;font-size:14px}
 
@@ -387,7 +390,9 @@ table.tiers tbody tr:last-child td{border-bottom:none}
 .sheet h4{margin:18px 0 6px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
 .sheet p,.sheet li{color:var(--muted);font-size:17px;line-height:1.55}
 .sheet ul{margin:0;padding-left:20px}
-.sheet .s-photo{width:84px;height:84px;border-radius:16px;object-fit:cover;float:right;margin:0 0 10px 14px}
+.sheet .s-photo{width:76px;height:76px;border-radius:16px;object-fit:cover;float:left;margin:0 16px 12px 0}
+.sheet .s-sub + p{clear:both}
+.sheet-in:focus{outline:none}
 .sheet .leland{margin-top:16px}
 .sheet .leland .textlink{color:var(--navy)}
 .sheet .sheet-cta{margin-top:20px;display:block;text-align:center}
@@ -456,6 +461,10 @@ table.tiers tbody tr:last-child td{border-bottom:none}
   .founder .photo,.founder .photo img{width:96px;height:96px}
   .founder > div{flex:0 0 auto !important}
   .founder p,.founder .leland{display:none}
+  .founder .f-badges{margin-top:12px;gap:8px;flex-wrap:nowrap}
+  .founder .f-badge{flex:1 1 0;max-width:180px}
+  .sheet .f-badges{gap:10px}
+  .sheet .f-badge{flex:1 1 140px}
   .founder-name{font-size:24px}
   /* outcomes tabs */
   .out-grid{display:block;border-top:none;margin-top:16px}
@@ -671,6 +680,10 @@ html.intro-run .skip-intro{display:block}
             <div class="founder-role">Co-Founder &amp; Head Consultant <span class="rating">5.0 on Leland</span></div>
             <p>Kelly transferred into Cornell and earned a B.S. in Industrial and Labor Relations, then an M.S. in Systems Engineering from Johns Hopkins. Her career spans Atlassian, Apple, Adobe and Goldman Sachs. She has helped 60+ students get into schools like Columbia, Penn, Cornell, USC and Vanderbilt, specializing in transfers, lower GPAs and non-traditional applicants.</p>
             <div class="leland"><a class="textlink" href="https://www.joinleland.com/kelly-chan/college" target="_blank" rel="noopener">Read Kelly's reviews</a><span class="tag">Top Expert on Leland</span></div>
+            <div class="f-badges">
+              <a class="f-badge" href="https://www.joinleland.com/rankings/best-college-admissions-consultants" target="_blank" rel="noopener"><img src="https://www.joinleland.com/rankings/best-college-admissions-consultants/badge?rank=24" alt="Honoree on Leland's Best College Admissions Consultants 2026–27" width="320" height="104" loading="lazy"></a>
+              <a class="f-badge" href="https://www.joinleland.com/rankings/best-master-s-admissions-consultants" target="_blank" rel="noopener"><img src="https://www.joinleland.com/rankings/best-master-s-admissions-consultants/badge?rank=25" alt="Honoree on Leland's Best Master's Program Admissions Consultants 2026–27" width="320" height="104" loading="lazy"></a>
+            </div>
           </div>
         </div>
       </div>
@@ -1030,6 +1043,7 @@ html.intro-run .skip-intro{display:block}
   function openSheet(node){
     sheetBody.textContent = ''; sheetBody.appendChild(node);
     if (sheet.showModal) sheet.showModal(); else sheet.setAttribute('open','');
+    var si = sheet.querySelector('.sheet-in'); si.setAttribute('tabindex','-1'); si.focus();
   }
   sheet.querySelector('.sheet-x').addEventListener('click', function(){ sheet.close(); });
   sheet.addEventListener('click', function(e){ if (e.target === sheet) sheet.close(); });
@@ -1045,6 +1059,7 @@ html.intro-run .skip-intro{display:block}
       var s = document.createElement('p'); s.className = 's-sub'; s.textContent = 'Co-Founder & Head Consultant'; d.appendChild(s);
       d.appendChild(f.querySelector('p').cloneNode(true));
       d.appendChild(f.querySelector('.leland').cloneNode(true));
+      var bd = f.querySelector('.f-badges'); if (bd) d.appendChild(bd.cloneNode(true));
       openSheet(d);
     }));
   });
