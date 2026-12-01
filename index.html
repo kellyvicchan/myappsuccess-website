@@ -513,12 +513,12 @@ html.intro-run .hero-panel ~ section,html.intro-run footer{visibility:hidden}
 /* fill the hairline under the envelope outline so the hidden letter never shows through during the opening */
 html.intro-run .env4::before{content:"";position:absolute;left:1px;right:1px;bottom:0;height:3px;background:#fff;z-index:-1}
 html.intro-run body::before{background:var(--navy)}
-html.intro-run .stage4{animation:eStage 2.95s linear .05s both,eStageW 2.95s linear .05s both}
+html.intro-run .stage4{animation:eStage 1.77s linear 0.03s both,eStageW 1.77s linear 0.03s both}
 
-html.intro-run .seal4{animation:eSeal .6s cubic-bezier(.4,0,.2,1) .6s both,eSealB 2.95s linear .05s both}
-html.intro-run .flap4{animation:eFlap .75s cubic-bezier(.55,0,.25,1) 1.1s both,eFlapB 2.95s linear .05s both}
+html.intro-run .seal4{animation:eSeal 0.36s cubic-bezier(.4,0,.2,1) 0.36s both,eSealB 1.77s linear 0.03s both}
+html.intro-run .flap4{animation:eFlap 0.45s cubic-bezier(.55,0,.25,1) 0.66s both,eFlapB 1.77s linear 0.03s both}
 /* The envelope starts narrower and taller, like a real envelope, then grows into the wide hero envelope as the letter rises */
-html.intro-run .env4{animation:eEnvH 2.95s linear .05s both}
+html.intro-run .env4{animation:eEnvH 1.77s linear 0.03s both}
 .stage4{--sw0:620px;--sw1:min(980px, calc(100% - 48px));--sh0:700px;--sh1:640px}
 .env4{--eh0:420px;--eh1:270px}.flap4{--eh0:420px;--eh1:270px}.seal4{--sb0:294px;--sb1:189px}
 @keyframes eStageW{0%,60%{width:var(--sw0);height:var(--sh0);animation-timing-function:cubic-bezier(.45,0,.2,1)}100%{width:var(--sw1);height:var(--sh1)}}
@@ -529,9 +529,9 @@ html.intro-run .env4{animation:eEnvH 2.95s linear .05s both}
 @keyframes eEnvHM{0%,43%{height:var(--eh0);animation-timing-function:cubic-bezier(.45,0,.2,1)}100%{height:var(--eh1)}}
 @keyframes eSealBM{0%,43%{bottom:var(--sb0);animation-timing-function:cubic-bezier(.45,0,.2,1)}100%{bottom:var(--sb1)}}
 @media (max-height:820px) and (min-width:721px){.stage4{--sw0:540px;--sh0:600px;--sh1:560px}.env4,.flap4{--eh0:350px;--eh1:230px}.seal4{--sb0:245px;--sb1:161px}}
-html.intro-run .letter4{animation:eLetter 1.2s cubic-bezier(.16,1,.3,1) 1.8s both}
-html.intro-run .site-head,html.intro-run .marquee,html.intro-run .preview{animation:eFade .6s ease 2.4s both}
-html.intro-run .env4 .env-cta,html.intro-run .env4 .addr{animation:eFade .5s ease 2.5s both}
+html.intro-run .letter4{animation:eLetter 0.72s cubic-bezier(.16,1,.3,1) 1.08s both}
+html.intro-run .site-head,html.intro-run .marquee,html.intro-run .preview{animation:eFade 0.36s ease 1.44s both}
+html.intro-run .env4 .env-cta,html.intro-run .env4 .addr{animation:eFade 0.3s ease 1.5s both}
 @keyframes eRise{from{transform:translateY(36px);opacity:0}to{transform:none;opacity:1}}
 /* The closed envelope waits in the middle of the screen, then settles into place as the letter rises out of it */
 @keyframes eStage{0%{transform:translateY(calc(36px - var(--lift,0px))) scale(var(--zoom,1));opacity:0;animation-timing-function:cubic-bezier(.2,.7,.2,1)}19%{transform:translateY(calc(0px - var(--lift,0px))) scale(var(--zoom,1));opacity:1;animation-timing-function:linear}60%{transform:translateY(calc(0px - var(--lift,0px))) scale(var(--zoom,1));opacity:1;animation-timing-function:cubic-bezier(.45,0,.2,1)}100%{transform:none;opacity:1}}
@@ -544,18 +544,18 @@ html.intro-run .env4 .env-cta,html.intro-run .env4 .addr{animation:eFade .5s eas
 html.intro-run .skip-intro{display:block}
 @media (max-width:700px){
   /* Phones: only transforms move (no size changes), and the letter and envelope share one easing so they glide together */
-  html.intro-run .letter4{animation:eLetterM 1.6s cubic-bezier(.4,0,.2,1) 1.35s both;will-change:transform}
-  html.intro-run .flap4{animation:eFlap .7s cubic-bezier(.55,0,.25,1) 1.05s both,eFlapTM 2.95s linear .05s both}
+  html.intro-run .letter4{animation:eLetterM 0.96s cubic-bezier(.4,0,.2,1) 0.81s both;will-change:transform}
+  html.intro-run .flap4{animation:eFlap 0.42s cubic-bezier(.55,0,.25,1) 0.63s both,eFlapTM 1.77s linear 0.03s both}
   @keyframes eFlapTM{0%,42%{translate:0 -42px;animation-timing-function:cubic-bezier(.4,0,.2,1)}100%{translate:0 0}}
-  html.intro-run .stage4{animation:eStageM 2.95s linear .05s both;will-change:transform,opacity}
+  html.intro-run .stage4{animation:eStageM 1.77s linear 0.03s both;will-change:transform,opacity}
   .env4{--eh0:240px;--eh1:210px}.seal4{--sb0:168px;--sb1:147px}
   html.intro-run .env4{animation:none}
-  html.intro-run .env-svg{transform-origin:50% 100%;animation:eSvgM 2.95s linear .05s both;will-change:transform}
+  html.intro-run .env-svg{transform-origin:50% 100%;animation:eSvgM 1.77s linear 0.03s both;will-change:transform}
   @keyframes eSvgM{0%,42%{transform:scaleY(1.2);animation-timing-function:cubic-bezier(.4,0,.2,1)}100%{transform:none}}
   @keyframes eSealTM{0%,42%{translate:0 -29px;animation-timing-function:cubic-bezier(.4,0,.2,1)}100%{translate:0 0}}
-  html.intro-run .seal4{animation:eSeal .6s cubic-bezier(.4,0,.2,1) .6s both,eSealTM 2.95s linear .05s both}
-  html.intro-run .site-head,html.intro-run .marquee,html.intro-run .preview{animation-delay:2.4s}
-  html.intro-run .env4 .env-cta{animation-delay:2.4s}
+  html.intro-run .seal4{animation:eSeal 0.36s cubic-bezier(.4,0,.2,1) 0.36s both,eSealTM 1.77s linear 0.03s both}
+  html.intro-run .site-head,html.intro-run .marquee,html.intro-run .preview{animation-delay:1.44s}
+  html.intro-run .env4 .env-cta{animation-delay:1.44s}
   @keyframes eLetterM{from{transform:translateY(100%)}to{transform:none}}
 }
 @media (prefers-reduced-motion: reduce){html.intro-run *{animation:none !important}}
@@ -565,6 +565,282 @@ html.intro-run .skip-intro{display:block}
 <dialog class="sheet" id="sheet" aria-labelledby="sheetTitle"><div class="sheet-in"><button class="sheet-x" type="button" aria-label="Close">&times;</button><div id="sheetBody"></div></div></dialog>
 
 <button class="skip-intro" type="button" id="skipIntro">Skip</button>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap">
+<style id="vstyle">
+:root{--shadow:none;--shadow-lift:none;--muted:var(--v-body);--border:var(--v-line)}
+body{background:var(--v-bg);color:var(--v-ink);font-family:var(--v-sans)}
+body::before,html.intro-run body::before{background:var(--v-head)}
+html.intro-run,html.intro-run body{background:var(--v-hero)}
+.preview{background:var(--v-band);border-bottom:1px solid var(--v-line)}
+.vswitch{display:inline-flex;gap:4px;margin-left:14px;vertical-align:middle}
+.vswitch a{white-space:nowrap;font-size:13px;font-weight:600;color:var(--v-ink);text-decoration:none;padding:3px 10px;border-radius:999px;border:1px solid var(--v-line);background:var(--v-bg)}
+.vswitch a[aria-current]{background:var(--v-ink);color:#fff;border-color:var(--v-ink)}
+
+/* type */
+.h2,.slim-h,.letter4 h1,.founder-name,.stat strong,.callout h3,.sess h3,.approach-item h3,
+table.tiers .tier-name,table.tiers .tier-price,details.x > summary,.g-title,.t-who strong{font-family:var(--v-head-font);color:var(--v-ink)}
+.h2,.slim-h,.letter4 h1{font-weight:var(--v-head-w);letter-spacing:var(--v-head-ls)}
+.h2{line-height:var(--v-head-lh)}
+.founder-name,.stat strong,.callout h3,.sess h3,table.tiers .tier-name,table.tiers .tier-price{font-weight:var(--v-sub-w)}
+.approach-item h3,details.x > summary,.g-title{font-weight:var(--v-item-w)}
+.t-who strong{font-weight:700;font-family:var(--v-sans)}
+.label{color:var(--v-body);font-weight:600;letter-spacing:.08em}
+.lead,.slim-p,.approach-item p,details.x .x-body,.g-desc,.sess ul.checks,.t-who,.stat span{color:var(--v-body)}
+.logo{font-family:'League Spartan',ui-sans-serif,system-ui,sans-serif}
+
+/* header */
+.site-head{background:var(--v-head-a);border-bottom:1px solid var(--v-line);box-shadow:none}
+.nav{background:var(--v-bg)}
+.nav .nav-sub{background:var(--v-bg);border:1px solid var(--v-line);border-radius:16px;box-shadow:0 12px 32px rgba(17,24,39,.08)}
+.nav .nav-sub a:hover{background:var(--v-band)}
+.menu-btn{border-radius:999px;background:var(--v-ink)}
+
+/* buttons: pill, flat, never move */
+.btn{border-radius:999px;background:var(--v-btn);color:var(--v-btn-t) !important;font-weight:600;font-family:var(--v-sans)}
+.btn:hover{background:var(--v-btn-h)}
+.btn-navy{background:var(--v-ink);color:#fff !important}
+.btn-navy:hover{background:var(--navy-mid)}
+.site-head .btn{background:var(--v-hbtn);color:var(--v-hbtn-t) !important}
+.site-head .btn:hover{background:var(--v-hbtn-h)}
+.g-order{border-radius:999px;background:var(--v-ink);font-weight:600}
+
+/* hero */
+.navy,.hero-panel{background:var(--v-hero);color:var(--v-ink)}
+.navy a{color:var(--v-ink)}
+.letter4{box-shadow:0 1px 2px rgba(17,24,39,.05),0 10px 30px rgba(17,24,39,.06);border:1px solid var(--v-line);border-radius:6px}
+.letter4 .sub{color:var(--v-body)}
+.waitlist-chip{background:var(--v-bg);border:1px solid var(--v-line);color:var(--v-ink)}
+.marquee{background:var(--v-hero);border-top:1px solid var(--v-line);border-bottom:1px solid var(--v-line)}
+.marquee-set span{color:var(--v-ink);font-family:var(--v-head-font);font-weight:var(--v-sub-w);opacity:.82}
+
+/* bands */
+.blue{background:var(--v-band)}
+.white{background:var(--v-bg)}
+.goldband{background:var(--v-band);color:var(--v-ink)}
+#founders{background:var(--v-bg)}
+#about{background:var(--v-bg)}
+#testimonials{background:var(--v-band)}
+#bootcamp{background:var(--v-band)}
+#guides{background:var(--v-bg)}
+#faq{background:var(--v-band)}
+.panel + .panel{border-top:1px solid var(--v-line)}
+
+/* about */
+.stats{border-bottom:1px solid var(--v-line)}
+.approach-item{background:var(--v-card);border:1px solid var(--v-line);border-radius:16px}
+
+/* founders */
+.founder p{color:var(--v-body)}
+.founder-role{color:var(--v-body)}
+.founder-role .rating,.rating{background:var(--v-bg);border:1px solid var(--v-line);color:var(--v-ink)}
+.leland .tag{background:var(--gold-bg);border:1px solid #f3dc9a;color:var(--v-ink)}
+.leland a{color:var(--v-ink)}
+.photo img{border-radius:16px}
+#founders .label,.navy .label{color:var(--v-body)}
+.note4{background:var(--v-card);border:1px solid var(--v-line);border-top:3px solid var(--gold);border-radius:4px 4px 16px 16px;box-shadow:0 1px 2px rgba(17,24,39,.04),0 12px 32px rgba(17,24,39,.06)}
+
+/* testimonials */
+.t-card{background:var(--v-card);border:1px solid var(--v-line);box-shadow:none}
+.t-card blockquote{font-weight:400;color:var(--v-ink)}
+.t-who .ini{background:var(--v-band2);color:var(--v-ink);border:1px solid var(--v-line)}
+
+/* bootcamp */
+.table-card,.guide-card{background:var(--v-card);box-shadow:none;border:1px solid var(--v-line);border-radius:16px}
+.tier-card{border-width:1px;border-radius:16px}
+.tier-opt{border:1px solid var(--v-line);box-shadow:none}
+table.tiers thead th{border-bottom:1px solid var(--v-ink)}
+table.tiers tbody tr:hover td{background:var(--v-band2)}
+.callout{background:var(--v-card);color:var(--v-ink);border:1px solid var(--v-line);border-left:4px solid var(--gold);border-radius:16px}
+.callout h3 span{color:var(--gold-dark)}
+.callout p{color:var(--v-body)}
+.seg{background:var(--v-band2)}
+.seg button[aria-selected="true"],.lang-options button[aria-pressed="true"]{background:var(--v-ink);color:#fff}
+.tier-opt{border-radius:16px}
+.tier-opt[aria-pressed="true"]{background:var(--v-ink);border-color:var(--v-ink);box-shadow:none}
+
+/* private sessions */
+@supports (grid-template-rows:subgrid){.sess{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0}}
+.sess{border-radius:16px;background:var(--v-card)}
+.sess-top,.sess.alt .sess-top{background:var(--v-card);color:var(--v-ink);border-bottom:1px solid var(--v-line)}
+.sess.alt .sess-top{background:var(--gold-bg)}
+.sess-ico,.sess.alt .sess-ico{color:var(--gold-dark)}
+.sess-price,.sess.alt .sess-price{color:var(--v-body)}
+.sess-price strong,.sess.alt .sess-price strong{color:var(--v-ink);font-family:var(--v-head-font);font-weight:var(--v-sub-w)}
+.sess ul.checks li::before{color:var(--gold-dark)}
+.sess-btn{background:var(--v-ink);color:#fff !important}
+.sess-btn:hover{background:var(--navy-mid)}
+
+/* guides */
+.lang-options{border:1px solid var(--v-line);border-radius:999px;box-shadow:none;background:var(--v-card)}
+.lang-options button{border-radius:999px;font-weight:600}
+.lang-options button:hover{background:var(--v-band2)}
+.g-item:hover,details.x > summary:hover{background:var(--v-band2)}
+.cat-count{background:var(--v-band2);border:1px solid var(--v-line)}
+details.x > summary::after{background:var(--v-card);border:1px solid var(--v-line);color:var(--v-ink);font-weight:400}
+
+/* pro bono: a contained card instead of a full navy band */
+#pro-bono{background:var(--v-bg)}
+#pro-bono .probono{background:var(--v-band2);border:1px solid var(--v-line);border-radius:24px;padding:56px 32px;width:calc(100% - 48px);max-width:1192px;box-sizing:border-box}
+#pro-bono h2 span{color:var(--gold-dark) !important}
+#pro-bono strong{color:var(--v-ink) !important}
+#pro-bono .label{color:var(--v-body)}
+
+/* footer */
+footer.navy{background:var(--v-foot);color:var(--v-foot-t)}
+footer.navy a{color:var(--v-foot-t)}
+.foot .logo{color:var(--v-foot-logo) !important}
+.foot .logo span{color:var(--gold-dark)}
+.foot h4{color:var(--v-foot-h)}
+.foot a:hover{color:var(--v-foot-t);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
+.foot-blurb,.news-note{color:var(--v-foot-m) !important}
+.foot-partners{background:var(--v-foot-card);border:1px solid var(--v-foot-line)}
+.foot-partners p{color:var(--v-foot-m)}
+.news-form input,.foot .news-form input{background:var(--v-foot-card);border:1px solid var(--v-foot-line);color:var(--v-foot-t);border-radius:999px}
+.foot .news-form .btn{border-radius:999px}
+footer .foot-bottom,footer [class*="copy"]{color:var(--v-foot-m);border-color:var(--v-foot-line)}
+
+/* bio sheet */
+.sheet-x{background:var(--v-band2);color:var(--v-ink)}
+
+@media (max-width:700px){
+  .founder{background:var(--v-card);border:1px solid var(--v-line)}
+  #pro-bono .probono{padding:40px 20px;border-radius:20px;width:calc(100% - 32px)}
+}
+
+:root{--v-sans:'Hanken Grotesk',ui-sans-serif,system-ui,sans-serif;--v-head-font:'Newsreader',Georgia,serif;
+ --v-head-w:500;--v-head-ls:-0.022em;--v-head-lh:1.04;--v-sub-w:500;--v-item-w:600;
+ --sand:#f3eee1;--sand-line:#e4dcc6;
+ --v-bg:#ffffff;--v-band:#f3eee1;--v-band2:#f3eee1;--v-card:#ffffff;--v-hero:#f3eee1;--v-head:#ffffff;--v-head-a:rgba(255,255,255,.9);
+ --v-ink:#17375a;--v-body:#5c6a82;--v-line:#e4dcc6;
+ --v-btn:#17375a;--v-btn-t:#ffffff;--v-btn-h:#1e466e;--v-hbtn:#f0b41e;--v-hbtn-t:#17375a;--v-hbtn-h:#f5c547;
+ --v-foot:#17375a;--v-foot-t:#ffffff;--v-foot-logo:#ffffff;--v-foot-h:#f0b41e;--v-foot-m:#e2e8f0;--v-foot-card:#1e466e;--v-foot-line:#285888;
+ --font:var(--v-sans)}
+
+/* never italic */
+*,*::before,*::after{font-style:normal !important}
+
+/* type */
+.approach-item h3,details.x > summary,.g-title{font-family:var(--v-sans)}
+table.tiers .tier-name{font-family:var(--v-sans);font-weight:600}
+.letter4 h1{font-size:clamp(46px,6vw,80px);line-height:.98;letter-spacing:-0.03em}
+.letter4 h1 em{color:var(--gold-dark)}
+.h2{font-size:clamp(40px,5.4vw,66px)}
+.founder-name{font-size:34px}
+.stat strong{font-size:clamp(52px,6vw,78px);letter-spacing:-0.02em}
+.label{font-size:13px;color:var(--v-ink);font-weight:700;letter-spacing:.12em}
+.t-card blockquote::before{font-family:'Newsreader',Georgia,serif;font-weight:500;color:var(--gold-dark)}
+.sess-price strong{font-size:36px}
+.note4 .sal,.note4 p,.note4 .sig{font-family:'Newsreader',Georgia,serif}
+.note4 p{font-size:19px;color:var(--v-ink)}
+.note4 .sig{font-size:24px;font-weight:500}
+@media (max-width:700px){.stat strong{font-size:36px}.letter4 h1{font-size:clamp(38px,11vw,48px)}}
+
+/* section rhythm: white, sand, yellow and one deep navy footer */
+.panel + .panel{border-top:none}
+#about,#outcomes,#sessions,#pro-bono{background:#ffffff}
+#founders,#bootcamp,#guides,#faq{background:var(--sand)}
+#testimonials,.goldband{background:var(--gold);color:var(--v-ink)}
+#testimonials .label,.goldband .label{color:var(--v-ink)}
+.goldband .btn-navy{background:var(--v-ink)}
+
+/* cards sit in contrast to their band */
+.approach-item{background:var(--sand);border-color:transparent}
+.t-card{background:#ffffff;border:none}
+.t-who .ini{background:var(--gold-bg);border-color:#f3dc9a}
+.note4{border:none;border-top:4px solid var(--gold);border-radius:4px 4px 16px 16px;box-shadow:0 1px 2px rgba(23,55,90,.06),0 18px 40px rgba(23,55,90,.08)}
+.rating{background:#ffffff}
+.table-card,.guide-card{border:none}
+.callout{background:var(--v-ink);color:#ffffff;border:none;border-radius:16px}
+.callout h3{color:#ffffff}
+.callout h3 span{color:var(--gold)}
+.callout p{color:#e2e8f0}
+details.x{border-color:var(--sand-line)}
+details.x > summary:hover,.g-item:hover{background:rgba(255,255,255,.7)}
+details.x > summary::after{background:#ffffff;border-color:var(--sand-line)}
+#faq details.x > summary::after{background:#ffffff}
+.sess{border-color:var(--sand-line)}
+.sess.alt .sess-top{background:var(--gold)}
+.sess.alt .sess-ico{color:var(--v-ink)}
+.sess.alt .sess-price,.sess.alt .sess-price strong{color:var(--v-ink)}
+.cat-count{background:var(--sand)}
+
+/* pro bono: deep navy card on white */
+#pro-bono .probono{background:var(--v-ink);border:none;color:#ffffff}
+#pro-bono h2{color:#ffffff}
+#pro-bono h2 span{color:var(--gold) !important}
+#pro-bono .label{color:var(--gold)}
+#pro-bono .slim-p{color:#e2e8f0}
+#pro-bono strong{color:#ffffff !important}
+#pro-bono .btn{background:var(--gold);color:var(--v-ink) !important}
+#pro-bono .btn:hover{background:#f5c547}
+
+/* hero: flat yellow envelope, no outlines, no ribbon seal */
+.hero-panel{background:var(--sand)}
+.marquee{background:#ffffff;border-top:none;border-bottom:none}
+.letter4{border:none;border-radius:6px;box-shadow:0 1px 2px rgba(23,55,90,.06),0 20px 50px rgba(23,55,90,.10)}
+.lh4 .open{color:var(--v-ink)}
+.seal4{display:none !important}
+html.intro-run .env4::before{background:var(--sand);bottom:-10px;height:12px;left:-2px;right:-2px}
+.env-svg{height:100%;left:0;width:100%}
+.env4 .env-cta{background:var(--v-ink)}
+.foot .logo span{color:var(--gold)}
+.foot a:hover{color:var(--gold)}
+footer.navy{border-top:none}
+footer .btn,.foot .news-form .btn,.foot-partners .btn{background:var(--gold);color:var(--v-ink) !important}
+footer .btn:hover{background:#f5c547}
+
+/* hero: white paper envelope with hairline folds */
+html.intro-run .env4::before{background:var(--sand)}
+html.intro-run .env4::after{content:"";position:absolute;left:2px;right:2px;bottom:2px;height:4px;background:#ffffff;z-index:1;pointer-events:none}
+.env-svg{left:1px;width:calc(100% - 2px);height:calc(100% - 1px)}
+.letter4{border:1px solid #ece5d3;box-shadow:0 1px 2px rgba(23,55,90,.05),0 18px 44px rgba(23,55,90,.09)}
+.lh4{border-bottom:1px solid #e4dcc6}
+.env4 .env-cta{box-shadow:0 8px 20px rgba(23,55,90,.18)}
+
+
+/* inside of the envelope, visible once the flap opens */
+.back4{position:absolute;z-index:1;left:1px;right:1px;bottom:0;height:270px;background:#ece5d4;--eh0:420px;--eh1:270px}
+html.intro-run .back4{animation:eEnvH 1.77s linear 0.03s both}
+@media (max-height:820px) and (min-width:721px){.back4{height:230px;--eh0:350px;--eh1:230px}}
+@media (max-width:720px){.back4{height:210px;--eh0:240px;--eh1:210px;transform-origin:50% 100%}
+  html.intro-run .back4{animation:eSvgM 1.77s linear 0.03s both}}
+
+/* school logos on a deep navy strip, all in white */
+.marquee{background:var(--navy-deep);padding-block:26px 30px}
+.marquee .label{color:rgba(255,255,255,.72)}
+.lg-set{gap:56px;padding-right:56px}
+.lg{display:block;flex-shrink:0;--ms:1}
+.lg img{color:transparent;display:block;height:calc(var(--h) * var(--ms) * 1px);width:calc(var(--h) * var(--a) * var(--ms) * 1px);max-width:none;filter:brightness(0) invert(1);opacity:.92}
+.lg-crop{overflow:hidden;width:calc(var(--h) * var(--a) * (1 - var(--c)) * var(--ms) * 1px)}
+.lg-crop img{margin-left:calc(var(--h) * var(--a) * var(--c) * var(--ms) * -1px)}
+@media (max-width:720px){.lg{--ms:.72}.lg-set{gap:36px;padding-right:36px}}
+
+/* F: the envelope as a physical object. White paper, no outlines; folds cast soft shadows. */
+.stage4{overflow:visible;clip-path:inset(-140px -140px 0 -140px)}
+.pk{position:absolute;inset:0;filter:drop-shadow(0 0 1px rgba(23,55,90,.10)) drop-shadow(0 24px 48px rgba(23,55,90,.13))}
+.pk > div{position:absolute;inset:0}
+.pk > div > i{position:absolute;inset:0;background:#ffffff}
+.pk-l > i{clip-path:polygon(0 0,49% 44%,0 100%);background:#fafaf7}
+.pk-r > i{clip-path:polygon(100% 0,51% 44%,100% 100%);background:#fafaf7}
+.pk-l{filter:drop-shadow(3px 1px 3px rgba(23,55,90,.06))}
+.pk-r{filter:drop-shadow(-3px 1px 3px rgba(23,55,90,.06))}
+.pk-b{filter:drop-shadow(0 -1px 1.5px rgba(23,55,90,.07)) drop-shadow(0 -10px 22px rgba(23,55,90,.07))}
+.pk-b > i{clip-path:polygon(0 100%,50% 34%,100% 100%)}
+.flap4{filter:drop-shadow(0 0 1px rgba(23,55,90,.10)) drop-shadow(0 10px 22px rgba(23,55,90,.08))}
+.flap4 .fl{position:absolute;inset:0 1px;background:#ffffff;clip-path:polygon(0 100%,50% 0,100% 100%)}
+.back4{background:#f1ede4;box-shadow:inset 0 20px 24px -14px rgba(23,55,90,.12)}
+.letter4{border:none;border-radius:4px;box-shadow:0 1px 1px rgba(23,55,90,.04),0 8px 18px rgba(23,55,90,.06),0 34px 70px rgba(23,55,90,.12)}
+.lh4{border-bottom-color:#eee8da}
+.env4 .env-cta{box-shadow:0 10px 24px rgba(23,55,90,.22)}
+html.intro-run .env4::after{display:none}
+@media (max-width:720px){
+  .pk{transform-origin:50% 100%}
+  html.intro-run .pk{animation:eSvgM 1.77s linear 0.03s both;will-change:transform}
+  .pk{filter:drop-shadow(0 0 1px rgba(23,55,90,.10)) drop-shadow(0 14px 30px rgba(23,55,90,.12))}
+}
+</style>
+<style id="hero-navy">.hero-panel{background:#1e466e}html.intro-run,html.intro-run body{background:#1e466e}html.intro-run .env4::before{background:#1e466e}.out-col li.more-schools,.out-col li.muted{font-style:italic !important}.sess-price{font-size:17px}.sess-price strong,.sess.alt .sess-price strong{font-size:24px !important;line-height:1.2;letter-spacing:-0.01em}.sess-help{max-width:none}#pro-bono strong{font-weight:inherit !important;color:inherit !important}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@1,500&display=swap">
 
 <div class="page">
 <header class="site-head">
@@ -595,15 +871,15 @@ html.intro-run .skip-intro{display:block}
 
 <section class="panel hero-panel">
   <div class="stage4">
-    <div class="flap4" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="0,100 50,0 100,100" fill="#ffffff"/><polyline points="0,100 50,0 100,100" fill="none" stroke="#f0b41e" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></div>
-    <div class="letter4">
+    <div class="flap4" aria-hidden="true"><i class="fl"></i></div>
+    <div class="back4" aria-hidden="true"></div><div class="letter4">
       <div class="lh4"><a class="open" href="interest-form.html"><i aria-hidden="true"></i>Applications open now</a></div>
       <h1>Confidently reach your <em>dream school.</em></h1>
       <p class="sub">Ivy League-trained guidance and tools built to develop you as a confident candidate, not just polish your application.</p>
       <div class="hl"><a href="#guides">Templates &amp; Guides</a><a href="#bootcamp">The Bootcamp</a><a href="#sessions">Private Sessions</a></div>
     </div>
     <div class="env4">
-      <svg class="env-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,0 50,30 100,0 100,100 0,100" fill="#ffffff" stroke="#f0b41e" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>
+      <div class="pk" aria-hidden="true"><div class="pk-l"><i></i></div><div class="pk-r"><i></i></div><div class="pk-b"><i></i></div></div>
       <a class="btn btn-navy env-cta" href="interest-form.html">Book a free 15-minute consultation</a>
     </div>
     <svg class="seal4" viewBox="0 0 100 100" aria-hidden="true"><path d="M38 60 L28 98 L37 91 L44 99 L50 66 Z" fill="#c99012"/><path d="M62 60 L72 98 L63 91 L56 99 L50 66 Z" fill="#c99012"/><path d="M84.00 50.00 L80.73 54.05 L82.84 58.80 L78.64 61.86 L79.44 67.00 L74.59 68.87 L74.04 74.04 L68.87 74.59 L67.00 79.44 L61.86 78.64 L58.80 82.84 L54.05 80.73 L50.00 84.00 L45.95 80.73 L41.20 82.84 L38.14 78.64 L33.00 79.44 L31.13 74.59 L25.96 74.04 L25.41 68.87 L20.56 67.00 L21.36 61.86 L17.16 58.80 L19.27 54.05 L16.00 50.00 L19.27 45.95 L17.16 41.20 L21.36 38.14 L20.56 33.00 L25.41 31.13 L25.96 25.96 L31.13 25.41 L33.00 20.56 L38.14 21.36 L41.20 17.16 L45.95 19.27 L50.00 16.00 L54.05 19.27 L58.80 17.16 L61.86 21.36 L67.00 20.56 L68.87 25.41 L74.04 25.96 L74.59 31.13 L79.44 33.00 L78.64 38.14 L82.84 41.20 L80.73 45.95 Z" fill="#f0b41e"/></svg>
@@ -624,9 +900,7 @@ html.intro-run .skip-intro{display:block}
   <div class="marquee" aria-label="Schools our applicants were admitted to">
   <div class="wrap"><p class="label marquee-label">Our applicants were admitted to</p></div>
   <div class="marquee-viewport">
-    <div class="marquee-track">
-      <div class="marquee-set"><span>Harvard</span><span>Stanford</span><span>Columbia</span><span>Penn</span><span>Cornell</span><span>Dartmouth</span><span>Johns Hopkins</span><span>NYU</span><span>Vanderbilt</span><span>USC</span><span>Georgia Tech</span><span>UC San Diego</span><span>Rutgers</span><span>Bryn Mawr</span><span>Smith College</span><span>George Washington</span><span>American University</span><span>Florida State</span><span>University of Florida</span><span>University of Miami</span><span>Wharton</span><span>Samuel Merritt</span></div>
-      <div class="marquee-set" aria-hidden="true"><span>Harvard</span><span>Stanford</span><span>Columbia</span><span>Penn</span><span>Cornell</span><span>Dartmouth</span><span>Johns Hopkins</span><span>NYU</span><span>Vanderbilt</span><span>USC</span><span>Georgia Tech</span><span>UC San Diego</span><span>Rutgers</span><span>Bryn Mawr</span><span>Smith College</span><span>George Washington</span><span>American University</span><span>Florida State</span><span>University of Florida</span><span>University of Miami</span><span>Wharton</span><span>Samuel Merritt</span></div>
+    <div class="marquee-track"><div class="marquee-set lg-set"><span class="lg"><img src="https://upload.wikimedia.org/wikipedia/commons/7/70/Harvard_University_logo.svg" alt="Harvard" decoding="async" style="--h:33.2;--a:3.6364;--c:0.000"></span><span class="lg"><img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Stanford_wordmark_(2012).svg" alt="Stanford" decoding="async" style="--h:29.0;--a:4.7619;--c:0.000"></span><span class="lg"><img src="https://upload.wikimedia.org/wikipedia/commons/1/10/Columbia_University_1754.svg" alt="Columbia" decoding="async" style="--h:24.8;--a:6.4909;--c:0.000"></span><span class="lg"><img src="https://upload.wikimedia.org/wikipedia/commons/9/92/University_of_Pennsylvania_wordmark.svg" alt="Penn" decoding="async" style="--h:43.1;--a:2.1565;--c:0.000"></span><span class="lg"><img src="https://upload.wikimedia.org/wikipedia/commons/4/4b/Cornell_University_logo.svg" alt="Cornell" decoding="async" style="--h:22.9;--a:7.6000;--c:0.000"></span><span class="lg"><img src="https://upload.wikimedia.org/wikipedia/commons/f/f1/Dartmouth_College_logo.svg" alt="Dartmouth" decoding="async" style="--h:20.5;--a:9.4815;--c:0.000"></span><span class="lg"><img src="https://upload.wikimedia.org/wikipedia/en/f/fb/Johns_Hopkins_University_logo.svg" alt="Johns Hopkins" decoding="async" style="--h:26.3;--a:5.7692;--c:0.000"></span><span class="lg lg-crop"><img src="https://upload.wikimedia.org/wikipedia/en/5/58/NYU_logo.svg" alt="NYU" decoding="async" style="--h:45.9;--a:5.7377;--c:0.205"></span><span class="lg"><img src="https://upload.wikimedia.org/wikipedia/commons/d/d0/Vanderbilt_University_logo.svg" alt="Vanderbilt" decoding="async" style="--h:29.4;--a:4.6126;--c:0.000"></span><span class="lg"><img src="https://upload.wikimedia.org/wikipedia/en/7/70/University_of_Southern_California_Logo.svg" alt="USC" decoding="async" style="--h:29.4;--a:4.6393;--c:0.000"></span><span class="lg"><img src="https://upload.wikimedia.org/wikipedia/commons/9/93/Georgia_Tech_logo_2021.svg" alt="Georgia Tech" decoding="async" style="--h:33.6;--a:4.4522;--c:0.000"></span><span class="lg"><img src="https://upload.wikimedia.org/wikipedia/commons/c/cc/University_of_California,_San_Diego_logo.svg" alt="UC San Diego" decoding="async" style="--h:28.1;--a:5.0556;--c:0.000"></span><span class="lg"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/7/74/Rutgers_University_The_State_University_of_New_Jersey.png/500px-Rutgers_University_The_State_University_of_New_Jersey.png" alt="Rutgers" decoding="async" style="--h:32.5;--a:3.7796;--c:0.000"></span><span class="lg"><img src="https://upload.wikimedia.org/wikipedia/commons/e/e2/Bryn_Mawr_College_logo.svg" alt="Bryn Mawr" decoding="async" style="--h:28.0;--a:5.1023;--c:0.000"></span><span class="lg"><img src="https://upload.wikimedia.org/wikipedia/commons/3/37/Smith_college_textlogo.svg" alt="Smith College" decoding="async" style="--h:19.4;--a:10.6383;--c:0.000"></span><span class="lg"><img src="https://upload.wikimedia.org/wikipedia/commons/d/da/George_Washington_University_wordmark.svg" alt="George Washington" decoding="async" style="--h:44.0;--a:1.3094;--c:0.000"></span><span class="lg lg-crop"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c6/American_University_logo.svg" alt="American University" decoding="async" style="--h:44.3;--a:3.2286;--c:0.235"></span><span class="lg"><img src="https://upload.wikimedia.org/wikipedia/commons/c/cc/FSU_Lockup_2CLR_GAR_H_rgb.svg" alt="Florida State" decoding="async" style="--h:30.1;--a:4.4138;--c:0.000"></span><span class="lg"><img src="https://upload.wikimedia.org/wikipedia/commons/8/8e/University_of_Florida_logo.svg" alt="University of Florida" decoding="async" style="--h:27.5;--a:5.2800;--c:0.000"></span><span class="lg"><img src="https://upload.wikimedia.org/wikipedia/commons/0/0a/University_of_Miami_logo.svg" alt="University of Miami" decoding="async" style="--h:43.8;--a:2.0833;--c:0.000"></span><span class="lg"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Wharton-Logo.png/500px-Wharton-Logo.png" alt="Wharton" decoding="async" style="--h:31.8;--a:3.9633;--c:0.000"></span><span class="lg"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Smu_logo_2020.png/500px-Smu_logo_2020.png" alt="Samuel Merritt" decoding="async" style="--h:37.9;--a:2.7907;--c:0.000"></span></div><div class="marquee-set lg-set" aria-hidden="true"><span class="lg"><img src="https://upload.wikimedia.org/wikipedia/commons/7/70/Harvard_University_logo.svg" alt="" decoding="async" style="--h:33.2;--a:3.6364;--c:0.000"></span><span class="lg"><img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Stanford_wordmark_(2012).svg" alt="" decoding="async" style="--h:29.0;--a:4.7619;--c:0.000"></span><span class="lg"><img src="https://upload.wikimedia.org/wikipedia/commons/1/10/Columbia_University_1754.svg" alt="" decoding="async" style="--h:24.8;--a:6.4909;--c:0.000"></span><span class="lg"><img src="https://upload.wikimedia.org/wikipedia/commons/9/92/University_of_Pennsylvania_wordmark.svg" alt="" decoding="async" style="--h:43.1;--a:2.1565;--c:0.000"></span><span class="lg"><img src="https://upload.wikimedia.org/wikipedia/commons/4/4b/Cornell_University_logo.svg" alt="" decoding="async" style="--h:22.9;--a:7.6000;--c:0.000"></span><span class="lg"><img src="https://upload.wikimedia.org/wikipedia/commons/f/f1/Dartmouth_College_logo.svg" alt="" decoding="async" style="--h:20.5;--a:9.4815;--c:0.000"></span><span class="lg"><img src="https://upload.wikimedia.org/wikipedia/en/f/fb/Johns_Hopkins_University_logo.svg" alt="" decoding="async" style="--h:26.3;--a:5.7692;--c:0.000"></span><span class="lg lg-crop"><img src="https://upload.wikimedia.org/wikipedia/en/5/58/NYU_logo.svg" alt="" decoding="async" style="--h:45.9;--a:5.7377;--c:0.205"></span><span class="lg"><img src="https://upload.wikimedia.org/wikipedia/commons/d/d0/Vanderbilt_University_logo.svg" alt="" decoding="async" style="--h:29.4;--a:4.6126;--c:0.000"></span><span class="lg"><img src="https://upload.wikimedia.org/wikipedia/en/7/70/University_of_Southern_California_Logo.svg" alt="" decoding="async" style="--h:29.4;--a:4.6393;--c:0.000"></span><span class="lg"><img src="https://upload.wikimedia.org/wikipedia/commons/9/93/Georgia_Tech_logo_2021.svg" alt="" decoding="async" style="--h:33.6;--a:4.4522;--c:0.000"></span><span class="lg"><img src="https://upload.wikimedia.org/wikipedia/commons/c/cc/University_of_California,_San_Diego_logo.svg" alt="" decoding="async" style="--h:28.1;--a:5.0556;--c:0.000"></span><span class="lg"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/7/74/Rutgers_University_The_State_University_of_New_Jersey.png/500px-Rutgers_University_The_State_University_of_New_Jersey.png" alt="" decoding="async" style="--h:32.5;--a:3.7796;--c:0.000"></span><span class="lg"><img src="https://upload.wikimedia.org/wikipedia/commons/e/e2/Bryn_Mawr_College_logo.svg" alt="" decoding="async" style="--h:28.0;--a:5.1023;--c:0.000"></span><span class="lg"><img src="https://upload.wikimedia.org/wikipedia/commons/3/37/Smith_college_textlogo.svg" alt="" decoding="async" style="--h:19.4;--a:10.6383;--c:0.000"></span><span class="lg"><img src="https://upload.wikimedia.org/wikipedia/commons/d/da/George_Washington_University_wordmark.svg" alt="" decoding="async" style="--h:44.0;--a:1.3094;--c:0.000"></span><span class="lg lg-crop"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c6/American_University_logo.svg" alt="" decoding="async" style="--h:44.3;--a:3.2286;--c:0.235"></span><span class="lg"><img src="https://upload.wikimedia.org/wikipedia/commons/c/cc/FSU_Lockup_2CLR_GAR_H_rgb.svg" alt="" decoding="async" style="--h:30.1;--a:4.4138;--c:0.000"></span><span class="lg"><img src="https://upload.wikimedia.org/wikipedia/commons/8/8e/University_of_Florida_logo.svg" alt="" decoding="async" style="--h:27.5;--a:5.2800;--c:0.000"></span><span class="lg"><img src="https://upload.wikimedia.org/wikipedia/commons/0/0a/University_of_Miami_logo.svg" alt="" decoding="async" style="--h:43.8;--a:2.0833;--c:0.000"></span><span class="lg"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Wharton-Logo.png/500px-Wharton-Logo.png" alt="" decoding="async" style="--h:31.8;--a:3.9633;--c:0.000"></span><span class="lg"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Smu_logo_2020.png/500px-Smu_logo_2020.png" alt="" decoding="async" style="--h:37.9;--a:2.7907;--c:0.000"></span></div>
     </div>
   </div>
   </div>
@@ -911,11 +1185,11 @@ html.intro-run .skip-intro{display:block}
   // Opening animation controls
   var htmlEl = document.documentElement, introT = null;
   function endIntro(){ clearTimeout(introT); htmlEl.classList.remove('intro-run'); }
-  if (htmlEl.classList.contains('intro-run')) introT = setTimeout(endIntro, 3100);
+  if (htmlEl.classList.contains('intro-run')) introT = setTimeout(endIntro, 1860);
   document.getElementById('skipIntro').addEventListener('click', endIntro);
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && htmlEl.classList.contains('intro-run')) endIntro(); });
   var rpl = document.getElementById('replayIntro'); if (rpl) rpl.addEventListener('click', function(){
-    if (reduce) return; endIntro(); window.scrollTo(0,0); void htmlEl.offsetWidth; if (window.masLift) window.masLift(0); htmlEl.classList.add('intro-run'); introT = setTimeout(endIntro, 3100);
+    if (reduce) return; endIntro(); window.scrollTo(0,0); void htmlEl.offsetWidth; if (window.masLift) window.masLift(0); htmlEl.classList.add('intro-run'); introT = setTimeout(endIntro, 1860);
   });
 
 
