@@ -1272,7 +1272,7 @@ html.intro-run .env4::after{display:none}
   if (tmq.addEventListener) tmq.addEventListener('change', buildWall);
 
   // Guides list with language picker (no prices shown here)
-  var LANG = { en:{i:2,label:'Order',name:'English',tag:'en'}, zh:{i:3,label:'购买',name:'Chinese',tag:'zh-Hans'}, pt:{i:4,label:'Comprar',name:'Portuguese',tag:'pt-BR'}, es:{i:5,label:'Comprar',name:'Spanish',tag:'es'}, fr:{i:6,label:'Acheter',name:'French',tag:'fr'}, ar:{i:7,label:'اشترِ الآن',name:'Arabic',tag:'ar'} };
+  var LANG = { en:{i:2,label:'Buy',name:'English',tag:'en'}, zh:{i:3,label:'购买',name:'Chinese',tag:'zh-Hans'}, pt:{i:4,label:'Comprar',name:'Portuguese',tag:'pt-BR'}, es:{i:5,label:'Comprar',name:'Spanish',tag:'es'}, fr:{i:6,label:'Acheter',name:'French',tag:'fr'}, ar:{i:7,label:'اشترِ الآن',name:'Arabic',tag:'ar'} };
   var current = 'en', list = document.getElementById('guideList');
   TEMPLATES.forEach(function(cat){
     var d = document.createElement('details'); d.className = 'x';
@@ -1298,7 +1298,7 @@ html.intro-run .env4::after{display:none}
       if (url) {
         var a = document.createElement('a'); a.className = 'g-order'; a.href = url; a.target = '_blank'; a.rel = 'noopener';
         a.textContent = L.label; a.lang = L.tag; if (L.tag === 'ar') a.dir = 'rtl';
-        a.setAttribute('aria-label', 'Order ' + it[0] + ' (' + L.name + ')'); slot.appendChild(a);
+        a.setAttribute('aria-label', 'Buy ' + it[0] + ' (' + L.name + ')'); slot.appendChild(a);
       } else { var n = document.createElement('span'); n.className = 'g-soon'; n.textContent = 'Coming soon'; slot.appendChild(n); }
     });
   }
