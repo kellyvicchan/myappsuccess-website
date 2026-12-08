@@ -1115,13 +1115,9 @@ html.intro-run .env4::after{display:none}
     }
     return { ok: ok, t: Math.max(.6, t), E: E, S: S };
   }
-  var lvh = document.createElement('div');
-  lvh.style.cssText = 'position:absolute;visibility:hidden;pointer-events:none;top:0;left:0;width:1px;height:100vh;height:100lvh';
-  document.body.appendChild(lvh);
   function fit(force){
     var vw = document.documentElement.clientWidth, vh = window.innerHeight;
     var phone = vw <= 720;
-    if (phone) vh = Math.max(vh, lvh.offsetHeight);   // phones: size for the full screen, toolbars hidden
     if (!force && phone && vw === lastW) return;   // ignore phone toolbar show and hide
     lastW = vw;
     hero.classList.add('fit');
