@@ -1118,7 +1118,8 @@ html.intro-run .env4::after{display:none}
       var wm = vw - 32 - 12;
       // phones: grow the envelope until the logo strip sits at the bottom of the screen
       // the letter text gets priority; the envelope takes whatever room is left
-      for (t = 1.25; t > .6; t -= .02) {
+      avail -= 44;   // leave room for phone toolbars that cover the bottom of the page
+      for (t = 1; t > .6; t -= .02) {
         E = 125;
         var ph = probeH(t, wm, 24);
         if (ph + E * 1.1 <= avail) { E = Math.round(Math.min(300, Math.max(E, (avail - ph) / 1.1))); ok = t >= .76; break; }
