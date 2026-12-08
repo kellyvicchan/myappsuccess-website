@@ -1002,6 +1002,7 @@ html.intro-run .env4::after{display:none}
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@1,500&display=swap">
 
 <div class="page">
+<span id="top"></span>
 <header class="site-head">
   <div class="wrap head-row">
     <a class="logo" href="#top">MyApp<span>Success</span></a>
@@ -1040,7 +1041,7 @@ html.intro-run .env4::after{display:none}
   </div>
 </header>
 
-<main id="top">
+<main>
 
 <section class="panel hero-panel">
   <div class="stage4">
@@ -1680,6 +1681,9 @@ html.intro-run .env4::after{display:none}
   var slim = false;
   function check(){ var y = window.scrollY || 0; if (!slim && y > 220) { slim = true; head.classList.add('eb-slim'); } else if (slim && y < 40) { slim = false; if (!head.classList.contains('eb-keep')) head.classList.remove('eb-slim'); } }
   window.addEventListener('scroll', check, { passive: true }); check();
+  // jump links (#bootcamp, #sessions and so on) land just below the nav and the slim banner
+  function pad(){ var had = head.classList.contains('eb-slim'); head.classList.add('eb-slim'); var h = head.offsetHeight; if (!had) head.classList.remove('eb-slim'); document.documentElement.style.scrollPaddingTop = (h + 12) + 'px'; }
+  pad(); window.addEventListener('resize', pad);
 })();
 </script>
 </html>
