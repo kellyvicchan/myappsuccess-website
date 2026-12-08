@@ -1118,7 +1118,6 @@ html.intro-run .env4::after{display:none}
       var wm = vw - 32 - 12;
       // phones: grow the envelope until the logo strip sits at the bottom of the screen
       // the letter text gets priority; the envelope takes whatever room is left
-      avail -= 44;   // leave room for phone toolbars that cover the bottom of the page
       for (t = 1; t > .6; t -= .02) {
         E = 125;
         var ph = probeH(t, wm, 24);
@@ -1127,9 +1126,13 @@ html.intro-run .env4::after{display:none}
     }
     return { ok: ok, t: Math.max(.6, t), E: E, S: S };
   }
+  var svh = document.createElement('div');
+  svh.style.cssText = 'position:absolute;visibility:hidden;pointer-events:none;top:0;left:0;width:1px;height:100vh;height:100svh';
+  document.body.appendChild(svh);
   function fit(force){
     var vw = document.documentElement.clientWidth, vh = window.innerHeight;
     var phone = vw <= 720;
+    if (phone && svh.offsetHeight) vh = Math.min(vh, svh.offsetHeight);   // phones: the screen height with the browser bars showing
     if (!force && phone && vw === lastW) return;   // ignore phone toolbar show and hide
     lastW = vw;
     hero.classList.add('fit');
