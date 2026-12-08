@@ -959,10 +959,11 @@ html.intro-run .env4::after{display:none}
 .site-head.eb-slim .eb-btn{padding:8px 16px;font-size:14px}
 @media (max-width:1020px){.head-row .nav{z-index:5}}
 @media (max-width:720px){
-  .eb-in{flex-direction:column;align-items:stretch;gap:12px;padding-top:12px;padding-bottom:12px}
-  .eb-kicker,.eb-note{font-size:13px}
-  .eb-big{font-size:18px}
-  .eb-btn{flex:1 1 0;padding:10px 8px;font-size:14px}
+  .eb-in{flex-direction:column;align-items:stretch;gap:8px;padding-top:9px;padding-bottom:10px}
+  .eb-kicker,.eb-note{font-size:12px;line-height:1.3}
+  .eb-big{font-size:16px;margin-top:2px}
+  .eb-note{margin-top:2px}
+  .eb-btn{flex:1 1 0;padding:7px 8px;font-size:13px}
   .site-head.eb-slim .eb-in{flex-direction:row;align-items:center;gap:12px}
   .site-head.eb-slim .eb-big{display:none}
   .site-head.eb-slim .eb-short{display:block;margin:0;font-size:14px;font-weight:700;line-height:1.3;color:var(--v-ink)}
@@ -992,6 +993,10 @@ html.intro-run .env4::after{display:none}
   .hero-panel.fit .flap4{bottom:var(--E);height:calc(var(--E) * .57)}
   .hero-panel.fit .letter4{padding:calc(24px * var(--t,1)) 20px calc(var(--E) * .4)}
   .hero-panel.fit .env4 .env-cta{bottom:calc(var(--E) * .1);padding:calc(14px * var(--t,1)) 16px}
+  .hero-panel.fit .lh4{padding-bottom:10px;margin-bottom:14px}
+  .hero-panel.fit .letter4 .sub{margin-top:12px}
+  .hero-panel.fit .letter4 .hl{margin-top:12px;gap:6px 16px}
+  .hero-panel.fit .letter4 .hl a{white-space:nowrap}
 }
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@1,500&display=swap">
@@ -1088,6 +1093,11 @@ html.intro-run .env4::after{display:none}
   function probeH(t, w, padTop){
     probe.style.width = w + 'px'; probe.style.paddingTop = padTop * t + 'px';
     for (var i = 0; i < kids.length; i++) kids[i].style.zoom = t;
+    var tight = document.documentElement.clientWidth <= 720;
+    kids[0].style.paddingBottom = tight ? '10px' : ''; kids[0].style.marginBottom = tight ? '14px' : '';
+    if (kids[2]) kids[2].style.marginTop = tight ? '12px' : '';
+    if (kids[3]) { kids[3].style.marginTop = tight ? '12px' : ''; kids[3].style.gap = tight ? '6px 16px' : '';
+      for (var j = 0; j < kids[3].children.length; j++) kids[3].children[j].style.whiteSpace = tight ? 'nowrap' : ''; }
     return probe.offsetHeight;
   }
   function headH(){
@@ -1107,10 +1117,11 @@ html.intro-run .env4::after{display:none}
     } else {
       var wm = vw - 32 - 12;
       // phones: grow the envelope until the logo strip sits at the bottom of the screen
-      for (t = 1.2; t > .6; t -= .02) {
-        E = Math.round(Math.max(130, Math.min(210, 130 + 80 * (t - .62) / .38)));
+      // the letter text gets priority; the envelope takes whatever room is left
+      for (t = 1.25; t > .6; t -= .02) {
+        E = 125;
         var ph = probeH(t, wm, 24);
-        if (ph + E * 1.1 <= avail) { E = Math.round(Math.min(300, Math.max(E, (avail - ph) / 1.1))); ok = true; break; }
+        if (ph + E * 1.1 <= avail) { E = Math.round(Math.min(300, Math.max(E, (avail - ph) / 1.1))); ok = t >= .76; break; }
       }
     }
     return { ok: ok, t: Math.max(.6, t), E: E, S: S };
