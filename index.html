@@ -839,7 +839,161 @@ html.intro-run .env4::after{display:none}
   .pk{filter:drop-shadow(0 0 1px rgba(23,55,90,.10)) drop-shadow(0 14px 30px rgba(23,55,90,.12))}
 }
 </style>
+<style id="bootcamp-v2">
+/* bootcamp, laid out like a program page: details on the left, enroll card on the right */
+.bk{display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-template-areas:"head card" "body card";column-gap:56px;align-items:start}
+.bk-head{grid-area:head}.bk-body{grid-area:body}
+.bk > *{min-width:0}
+.bk-card{grid-area:card;position:sticky;top:110px;background:var(--white);border:1px solid var(--v-line);border-radius:16px;padding:26px;box-shadow:0 1px 2px rgba(23,55,90,.04),0 18px 44px rgba(23,55,90,.08)}
+.bk-facts{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.bk-facts li{padding:6px 14px;border-radius:999px;background:var(--white);border:1px solid var(--v-line);color:var(--v-ink);font-size:15px;font-weight:600}
+.bk-price{margin:0;font-family:var(--v-head-font);font-weight:var(--v-sub-w);font-size:38px;line-height:1.1;color:var(--v-ink);letter-spacing:-0.01em}
+.bk-small{margin:6px 0 0;font-size:15px;color:var(--v-body)}
+.bk-cohort{margin:20px 0;padding:18px 0;border-top:1px solid var(--v-line);border-bottom:1px solid var(--v-line)}
+.bk-k{margin:0;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--v-body)}
+.bk-v{margin:6px 0 0;font-size:20px;font-weight:700;color:var(--v-ink)}
+.bk-btn{display:block;text-align:center;background:var(--gold);color:var(--v-ink) !important;font-size:17px;padding:15px 18px}
+.bk-btn:hover{background:#f5c547}
+.bk-alt{margin:14px 0 0;font-size:15px;color:var(--v-body);text-align:center}
+.bk-alt a,.bk-tile a{color:var(--v-ink);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:3px}
+.bk-h3{margin:48px 0 0;font-family:var(--v-head-font);font-weight:var(--v-sub-w);font-size:clamp(26px,2.6vw,32px);letter-spacing:-0.01em;color:var(--v-ink)}
+.bk-for{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:16px}
+.bk-for li{display:flex;gap:14px;align-items:flex-start}
+.bk-check{flex:0 0 26px;width:26px;height:26px;color:var(--v-ink);margin-top:1px}
+.bk-for p{margin:0;font-size:17px;line-height:1.5;color:var(--v-body)}
+.bk-for b{color:var(--v-ink);font-weight:700}
+.bk-for p{color:var(--v-ink);font-weight:500}
+.bk-tiles{margin-top:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.bk-tile{background:var(--white);border:1px solid var(--v-line);border-radius:14px;padding:20px}
+.bk-ico{display:block;width:24px;height:24px;color:var(--gold-dark);margin-bottom:14px}
+.bk-tile b{display:block;color:var(--v-ink);font-size:17px;font-weight:700;line-height:1.3}
+.bk-tile p{margin:6px 0 0;color:var(--v-body);font-size:15px;line-height:1.45}
+.bk-hint{display:none}
+/* private sessions, laid out like an expert finder: one question, then the matched profile */
+.mt{margin-top:34px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:stretch}
+.mt-ask{background:var(--sand);border-radius:16px;padding:28px}
+.mt-q{margin:0 0 16px;font-family:var(--v-head-font);font-weight:var(--v-sub-w);font-size:26px;line-height:1.2;color:var(--v-ink)}
+.who-pick{display:flex;flex-direction:column;gap:10px}
+.who-pick button{min-height:48px;padding:0 20px;border-radius:12px;border:1px solid var(--v-line);background:var(--white);color:var(--v-ink);font:600 16px/1.2 var(--font);text-align:left;cursor:pointer;display:flex;align-items:center;justify-content:space-between}
+.who-pick button::after{content:"";width:18px;height:18px;border-radius:50%;border:1.5px solid var(--v-line);flex:0 0 18px;margin-left:12px}
+.who-pick button:hover{border-color:var(--v-ink)}
+.who-pick button[aria-pressed="true"]{background:var(--v-ink);border-color:var(--v-ink);color:var(--white)}
+.who-pick button[aria-pressed="true"]::after{border:5px solid var(--gold);background:var(--white)}
+.mt-out{position:relative;min-height:100%}
+.mt-empty{height:100%;min-height:300px;box-sizing:border-box;border:1.5px dashed var(--v-line);border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;color:var(--v-body)}
+.mt-empty p{margin:16px 0 0;max-width:280px;font-size:16px}
+.mt-faces{display:flex}
+.mt-faces img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid var(--white);box-shadow:0 2px 8px rgba(23,55,90,.12)}
+.mt-faces img + img{margin-left:-14px}
+.pf{position:relative;border:1px solid var(--v-line);border-radius:16px;background:var(--white);overflow:hidden;box-shadow:0 1px 2px rgba(23,55,90,.04),0 18px 44px rgba(23,55,90,.08);animation:pfIn .35s cubic-bezier(.2,.7,.2,1) both}
+.pf[hidden],.mt-empty[hidden]{display:none}
+.pf-band{height:72px;background:var(--sand)}
+.pf-photo{position:absolute;left:28px;top:24px;width:96px;height:96px;border-radius:50%;object-fit:cover;border:4px solid var(--white);box-shadow:0 2px 10px rgba(23,55,90,.12)}
+.pf-in{padding:56px 28px 28px}
+.pf-match{display:inline-block;margin:0;padding:4px 10px;border-radius:999px;background:var(--gold);color:var(--v-ink);font-size:13px;font-weight:700}
+.pf h3{margin:10px 0 0;font-family:var(--v-head-font);font-weight:var(--v-sub-w);font-size:30px;letter-spacing:-0.01em;color:var(--v-ink)}
+.pf-head{margin:4px 0 0;font-size:18px;font-weight:600;line-height:1.35;color:var(--v-ink)}
+.pf-meta{margin:10px 0 0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;color:var(--v-body)}
+.pf-rate{font-weight:700;color:var(--v-ink)}
+.pf-rate .r-star{display:inline-block;vertical-align:-1px}
+.pf-tags{list-style:none;margin:16px 0 22px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.pf-tags li{padding:5px 12px;border-radius:999px;background:var(--sand);color:var(--v-ink);font-size:14px;font-weight:600}
+.pf-btn{display:block;text-align:center;background:var(--gold);color:var(--v-ink) !important;font-size:17px;padding:15px 18px}
+.pf-btn:hover{background:#f5c547}
+.pf-note{margin:10px 0 0;text-align:center;font-size:14px;color:var(--v-body)}
+@keyframes pfIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.pf{animation:none}}
+@media (max-width:1020px){.bk{grid-template-columns:minmax(0,1fr) 320px;column-gap:32px}.bk-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){
+  .bk{grid-template-columns:1fr;grid-template-areas:"head" "card" "body"}
+  .bk-card{position:static;margin-top:28px}
+  .mt{grid-template-columns:1fr}
+  .mt-empty{min-height:0}
+}
+@media (max-width:720px){
+  .bk-head .h2{font-size:clamp(32px,9vw,38px)}
+  .bk-facts{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:16px -24px 0;padding:0 24px}
+  .bk-facts::-webkit-scrollbar{display:none}
+  .bk-facts li{flex:0 0 auto;font-size:14px;padding:5px 12px}
+  .bk .lead{font-size:16px}
+  .bk-card{margin-top:22px;padding:18px;display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:center}
+  .bk-price{font-size:30px;grid-column:1;grid-row:1}
+  .bk-card > .bk-small{grid-column:1;grid-row:2;margin-top:2px;font-size:13px;max-width:150px}
+  .bk-cohort{grid-column:2;grid-row:1 / span 2;margin:0;padding:0 0 0 16px;border:none;border-left:1px solid var(--v-line);align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+  .bk-k{font-size:11px}
+  .bk-v{font-size:16px;margin-top:3px}
+  .bk-cohort .bk-small{font-size:13px;margin-top:2px}
+  .bk-btn{grid-column:1 / -1;margin-top:16px;font-size:16px;padding:14px 16px}
+  .bk-alt{grid-column:1 / -1;margin-top:10px;font-size:14px}
+  .bk-h3{margin-top:34px;font-size:24px}
+  .bk-for{margin-top:12px;gap:10px}
+  .bk-for li{gap:10px;align-items:center}
+  .bk-check{flex-basis:20px;width:20px;height:20px;margin:0}
+  .bk-for p{font-size:16px}
+  .bk-d{display:none}
+  .bk-tiles{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:14px -24px 0;padding:0 24px 4px;scrollbar-width:none}
+  .bk-tiles::-webkit-scrollbar{display:none}
+  .bk-tile{flex:0 0 70%;scroll-snap-align:start;scroll-margin-left:24px;padding:18px}
+  .bk-hint{display:block;margin:10px 0 0;font-size:13px;font-weight:600;color:var(--v-body)}
+  .mt{margin-top:24px;gap:16px}
+  .mt-ask{padding:22px 18px}
+  .mt-q{font-size:23px}
+  .pf-in{padding:52px 20px 22px}
+  .pf-photo{left:20px}
+  .pf h3{font-size:26px}
+}
+/* enrollment bar, full width, sticks with the nav; slims down once you scroll */
+.enroll-bar{background:var(--gold);color:var(--v-ink);border-top:1px solid rgba(23,55,90,.12)}
+.eb-in{display:flex;align-items:center;justify-content:space-between;gap:28px;padding-top:14px;padding-bottom:14px}
+.eb-kicker{margin:0;font-size:14px;font-weight:600;color:var(--v-ink)}
+.eb-big{margin:3px 0 0;font-family:var(--v-head-font);font-weight:var(--v-sub-w);font-size:21px;line-height:1.2;letter-spacing:-0.01em;color:var(--v-ink)}
+.eb-note{margin:4px 0 0;font-size:14px;font-weight:700;color:var(--v-ink)}
+.eb-btns{display:flex;gap:10px;flex:0 0 auto}
+.eb-btn{display:block;text-align:center;border-radius:999px;padding:11px 20px;font:700 15px/1.2 var(--font);text-decoration:none;white-space:nowrap}
+.eb-solid,.eb-solid:hover{background:var(--v-ink);color:#fff;border:2px solid var(--v-ink)}
+.eb-line,.eb-line:hover{background:transparent;color:var(--v-ink);border:2px solid var(--v-ink)}
+.site-head.eb-slim .eb-kicker,.site-head.eb-slim .eb-note{display:none}
+.site-head.eb-slim .eb-in{padding-top:8px;padding-bottom:8px}
+.eb-short{display:none}
+.site-head.eb-slim .eb-big{margin:0;font-size:17px}
+.site-head.eb-slim .eb-btn{padding:8px 16px;font-size:14px}
+@media (max-width:1020px){.head-row .nav{z-index:5}}
+@media (max-width:720px){
+  .eb-in{flex-direction:column;align-items:stretch;gap:12px;padding-top:12px;padding-bottom:12px}
+  .eb-kicker,.eb-note{font-size:13px}
+  .eb-big{font-size:18px}
+  .eb-btn{flex:1 1 0;padding:10px 8px;font-size:14px}
+  .site-head.eb-slim .eb-in{flex-direction:row;align-items:center;gap:12px}
+  .site-head.eb-slim .eb-big{display:none}
+  .site-head.eb-slim .eb-short{display:block;margin:0;font-size:14px;font-weight:700;line-height:1.3;color:var(--v-ink)}
+  .site-head.eb-slim .eb-line{display:none}
+  .site-head.eb-slim .eb-btns{flex:0 0 auto}
+  .site-head.eb-slim .eb-btn{padding:8px 14px;font-size:13px}
+}
+</style>
 <style id="hero-navy">.hero-panel{background:#1e466e}html.intro-run,html.intro-run body{background:#1e466e}html.intro-run .env4::before{background:#1e466e}.out-col li.more-schools,.out-col li.muted{font-style:italic !important}.sess-price{font-size:17px}.sess-price strong,.sess.alt .sess-price strong{font-size:24px !important;line-height:1.2;letter-spacing:-0.01em}.sess-help{max-width:none}#pro-bono strong{font-weight:inherit !important;color:inherit !important}.cat-count{white-space:nowrap;flex-shrink:0;line-height:1.3;padding:5px 12px}@media (max-width:720px){.cat-count{font-size:14px;padding:4px 10px}}@media (max-width:380px){#guides summary{font-size:17px}.cat-count{font-size:13px;padding:3px 9px}}@media (max-width:340px){#guides summary{font-size:15px;hyphens:auto;-webkit-hyphens:auto}}.rating .r-star{display:inline-block;vertical-align:-1px;margin:0 1px}@media (min-width:1021px){.nav{background:transparent}}</style>
+<style id="fold-fit">
+/* the envelope shrinks to fit the screen so the school logos always show without scrolling */
+.hero-panel.fit .lh4,.hero-panel.fit .letter4 h1,.hero-panel.fit .letter4 .sub,.hero-panel.fit .letter4 .hl{zoom:var(--t,1)}
+.hero-panel.fit .marquee{padding-block:18px 22px}
+.hero-panel.fit .marquee-label{margin-bottom:10px}
+@media (min-width:721px){
+  .hero-panel.fit{padding-top:20px}
+  .hero-panel.fit .stage4{height:var(--S);--sh1:var(--S)}
+  .hero-panel.fit .env4,.hero-panel.fit .back4{height:var(--E);--eh1:var(--E)}
+  .hero-panel.fit .flap4{bottom:var(--E);height:calc(var(--E) * .9);--eh1:var(--E)}
+  .hero-panel.fit .letter4{height:calc(var(--S) - var(--E) * .45);padding-top:calc(30px * var(--t,1))}
+  .hero-panel.fit .env4 .env-cta{bottom:calc(var(--E) * .14);padding:calc(18px * var(--t,1)) 28px;font-size:calc(19px * max(var(--t,1), .88))}
+}
+@media (max-width:720px){
+  .hero-panel.fit{padding-top:14px}
+  .hero-panel.fit .env4,.hero-panel.fit .back4{height:var(--E);--eh1:var(--E)}
+  .hero-panel.fit .env4{margin-top:calc(var(--E) * -.3)}
+  .hero-panel.fit .flap4{bottom:var(--E);height:calc(var(--E) * .57)}
+  .hero-panel.fit .letter4{padding:calc(24px * var(--t,1)) 20px calc(var(--E) * .4)}
+  .hero-panel.fit .env4 .env-cta{bottom:calc(var(--E) * .1);padding:calc(14px * var(--t,1)) 16px}
+}
+</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@1,500&display=swap">
 
 <div class="page">
@@ -862,8 +1016,22 @@ html.intro-run .env4::after{display:none}
       <a href="for-agencies.html">For Partners</a>
       <a href="#faq">FAQ</a>
       <a href="contact.html">Contact</a>
-      <a class="btn" href="interest-form.html">Book a free call</a>
+      <a class="btn" href="https://www.joinleland.com/emily-chen-11" target="_blank" rel="noopener">Book a free call</a>
     </nav>
+  </div>
+  <div class="enroll-bar" role="region" aria-label="Bootcamp enrollment">
+    <div class="wrap eb-in">
+      <div class="eb-text">
+        <p class="eb-kicker">Still need to finish your college applications? The clock is ticking.</p>
+        <p class="eb-big">Now enrolling for our 4-week Regular Admissions Bootcamp, starting Thursday, December&nbsp;17.</p>
+        <p class="eb-note">Only a few spots left!</p>
+        <p class="eb-short">4-week bootcamp starts December 17. Only a few spots left!</p>
+      </div>
+      <div class="eb-btns">
+        <a class="eb-btn eb-solid" href="interest-form.html?interest=bootcamp">Enroll now</a>
+        <a class="eb-btn eb-line" href="#bootcamp">More information</a>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -880,7 +1048,7 @@ html.intro-run .env4::after{display:none}
     </div>
     <div class="env4">
       <div class="pk" aria-hidden="true"><div class="pk-l"><i></i></div><div class="pk-r"><i></i></div><div class="pk-b"><i></i></div></div>
-      <a class="btn btn-navy env-cta" href="interest-form.html">Book a free 15-minute consultation</a>
+      <a class="btn btn-navy env-cta" href="https://www.joinleland.com/emily-chen-11" target="_blank" rel="noopener">Book a free 15-minute consultation</a>
     </div>
     <svg class="seal4" viewBox="0 0 100 100" aria-hidden="true"><path d="M38 60 L28 98 L37 91 L44 99 L50 66 Z" fill="#c99012"/><path d="M62 60 L72 98 L63 91 L56 99 L50 66 Z" fill="#c99012"/><path d="M84.00 50.00 L80.73 54.05 L82.84 58.80 L78.64 61.86 L79.44 67.00 L74.59 68.87 L74.04 74.04 L68.87 74.59 L67.00 79.44 L61.86 78.64 L58.80 82.84 L54.05 80.73 L50.00 84.00 L45.95 80.73 L41.20 82.84 L38.14 78.64 L33.00 79.44 L31.13 74.59 L25.96 74.04 L25.41 68.87 L20.56 67.00 L21.36 61.86 L17.16 58.80 L19.27 54.05 L16.00 50.00 L19.27 45.95 L17.16 41.20 L21.36 38.14 L20.56 33.00 L25.41 31.13 L25.96 25.96 L31.13 25.41 L33.00 20.56 L38.14 21.36 L41.20 17.16 L45.95 19.27 L50.00 16.00 L54.05 19.27 L58.80 17.16 L61.86 21.36 L67.00 20.56 L68.87 25.41 L74.04 25.96 L74.59 31.13 L79.44 33.00 L78.64 38.14 L82.84 41.20 L80.73 45.95 Z" fill="#f0b41e"/></svg>
   </div>
@@ -904,6 +1072,78 @@ html.intro-run .env4::after{display:none}
     </div>
   </div>
   </div>
+<script>
+(function(){
+  // Size the envelope so the school logos below it are visible on the first screen.
+  var hero = document.querySelector('.hero-panel'), stage = hero && hero.querySelector('.stage4');
+  var head = document.querySelector('.site-head'), mq = hero && hero.querySelector('.marquee');
+  var letter = stage && stage.querySelector('.letter4');
+  if (!stage || !head || !mq || !letter) return;
+  var probe = letter.cloneNode(true);
+  probe.removeAttribute('class'); probe.className = 'letter4';
+  probe.setAttribute('aria-hidden', 'true');
+  probe.style.cssText = 'position:absolute;visibility:hidden;pointer-events:none;left:-10000px;top:0;height:auto;animation:none;transform:none;padding-bottom:0;margin:0';
+  document.body.appendChild(probe);
+  var kids = probe.children;
+  function probeH(t, w, padTop){
+    probe.style.width = w + 'px'; probe.style.paddingTop = padTop * t + 'px';
+    for (var i = 0; i < kids.length; i++) kids[i].style.zoom = t;
+    return probe.offsetHeight;
+  }
+  function headH(){
+    var slim = head.classList.contains('eb-slim'); if (slim) head.classList.remove('eb-slim');
+    var h = head.offsetHeight; if (slim) head.classList.add('eb-slim'); return h;
+  }
+  var lastW = 0;
+  function solve(vw, vh, phone, hh){
+    var pad = parseFloat(getComputedStyle(hero).paddingTop) || 0;
+    var above = Math.max(0, hero.getBoundingClientRect().top + window.scrollY - head.offsetHeight);
+    var avail = vh - above - hh - pad - mq.offsetHeight, t, E, S = 0, ok = false;
+    if (!phone) {
+      S = Math.max(380, Math.min(640, avail));
+      E = Math.round(Math.max(150, Math.min(270, S * .42)));
+      var w = Math.min(980, vw - 48) * .84, room = S - E * .8;
+      for (t = 1; t > .6; t -= .02) if (probeH(t, w, 30) <= room) { ok = avail >= 380; break; }
+    } else {
+      var wm = vw - 32 - 12;
+      // phones: grow the envelope until the logo strip sits at the bottom of the screen
+      for (t = 1.2; t > .6; t -= .02) {
+        E = Math.round(Math.max(130, Math.min(210, 130 + 80 * (t - .62) / .38)));
+        var ph = probeH(t, wm, 24);
+        if (ph + E * 1.1 <= avail) { E = Math.round(Math.min(300, Math.max(E, (avail - ph) / 1.1))); ok = true; break; }
+      }
+    }
+    return { ok: ok, t: Math.max(.6, t), E: E, S: S };
+  }
+  var lvh = document.createElement('div');
+  lvh.style.cssText = 'position:absolute;visibility:hidden;pointer-events:none;top:0;left:0;width:1px;height:100vh;height:100lvh';
+  document.body.appendChild(lvh);
+  function fit(force){
+    var vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    var phone = vw <= 720;
+    if (phone) vh = Math.max(vh, lvh.offsetHeight);   // phones: size for the full screen, toolbars hidden
+    if (!force && phone && vw === lastW) return;   // ignore phone toolbar show and hide
+    lastW = vw;
+    hero.classList.add('fit');
+    head.classList.remove('eb-keep');
+    var r = solve(vw, vh, phone, headH());
+    if (!r.ok && head.querySelector('.enroll-bar')) {
+      // short screen: start the gold banner in its slim one-line form
+      head.classList.add('eb-keep', 'eb-slim');
+      r = solve(vw, vh, phone, head.offsetHeight);
+    } else if (window.scrollY < 40) {
+      head.classList.remove('eb-slim');
+    }
+    if (!phone) hero.style.setProperty('--S', r.S + 'px');
+    hero.style.setProperty('--E', r.E + 'px');
+    hero.style.setProperty('--t', r.t.toFixed(2));
+  }
+  fit(true);
+  if (document.documentElement.classList.contains('intro-run') && window.masLift) window.masLift(36);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ fit(true); });
+  var tm; window.addEventListener('resize', function(){ clearTimeout(tm); tm = setTimeout(function(){ fit(false); }, 120); });
+})();
+</script>
 </section>
 
 
@@ -1009,49 +1249,40 @@ html.intro-run .env4::after{display:none}
 </section>
 
 <section class="panel blue band" id="bootcamp">
-  <div class="wrap">
-    <p class="label rv">The bootcamp</p>
-    <h2 class="h2 rv">Train like a top candidate in 6 weeks.</h2>
-    <p class="lead rv">We combine proven strategy with real admissions insight, but your results come from how you apply it. Engage fully and you'll build a more compelling application, greater confidence and a clearer personal narrative.</p>
-    <div class="tier-m m-only" id="tierM"></div>
-    <div class="table-card m-hide rv">
-      <div class="table-box" role="region" aria-label="Bootcamp tier comparison" tabindex="0">
-        <table class="tiers">
-          <thead>
-            <tr>
-              <th style="width:32%"></th>
-              <th style="width:11%;font-size:14px;font-weight:700;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;vertical-align:bottom">Value</th>
-              <th><div class="tier-name">Foundational</div><div class="tier-price">$1,499</div><div class="tier-value">$3,500 value</div></th>
-              <th class="hl"><span class="pop">Most popular</span><div class="tier-name">Accelerator</div><div class="tier-price">$3,499</div><div class="tier-value">$6,500 value</div></th>
-              <th><div class="tier-name">Elite</div><div class="tier-price">$5,499</div><div class="tier-value">$8,800 value</div></th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>Personalized one-on-one sessions</td><td class="val">$200 each</td><td>1 session</td><td class="hl">2 sessions</td><td>6 sessions</td></tr>
-            <tr><td>Curated curriculum with Ivy League-trained advisors</td><td class="val">$500</td><td><svg class="mk yes" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.6 3.6L15.5 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td><td class="hl"><svg class="mk yes" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.6 3.6L15.5 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td><td><svg class="mk yes" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.6 3.6L15.5 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td></tr>
-            <tr><td>Weekly education webinars</td><td class="val">$1,200</td><td><svg class="mk yes" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.6 3.6L15.5 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td><td class="hl"><svg class="mk yes" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.6 3.6L15.5 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td><td><svg class="mk yes" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.6 3.6L15.5 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td></tr>
-            <tr><td>Weekly open Q&amp;A sessions</td><td class="val">$1,000</td><td><svg class="mk yes" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.6 3.6L15.5 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td><td class="hl"><svg class="mk yes" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.6 3.6L15.5 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td><td><svg class="mk yes" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.6 3.6L15.5 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td></tr>
-            <tr><td>Access to vetted templates and resources</td><td class="val">$500+</td><td><svg class="mk yes" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.6 3.6L15.5 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td><td class="hl"><svg class="mk yes" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.6 3.6L15.5 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td><td><svg class="mk yes" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.6 3.6L15.5 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td></tr>
-            <tr><td>Community chat access</td><td class="val">$100</td><td><svg class="mk yes" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.6 3.6L15.5 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td><td class="hl"><svg class="mk yes" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.6 3.6L15.5 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td><td><svg class="mk yes" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.6 3.6L15.5 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td></tr>
-            <tr><td>Internship and extracurricular guidance</td><td class="val">$500</td><td class="no"><svg class="mk no" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="sr-only">Not included</span></td><td class="hl"><svg class="mk yes" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.6 3.6L15.5 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td><td><svg class="mk yes" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.6 3.6L15.5 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td></tr>
-            <tr><td>Exclusive group session with admissions reps</td><td class="val">$2,100</td><td class="no"><svg class="mk no" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="sr-only">Not included</span></td><td class="hl"><svg class="mk yes" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.6 3.6L15.5 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td><td><svg class="mk yes" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.6 3.6L15.5 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td></tr>
-            <tr><td>Additional vetted templates and resources</td><td class="val">$200</td><td class="no"><svg class="mk no" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="sr-only">Not included</span></td><td class="hl"><svg class="mk yes" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.6 3.6L15.5 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td><td><svg class="mk yes" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.6 3.6L15.5 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td></tr>
-            <tr><td>Proprietary PR software: access to a pitching tool to get media features</td><td class="val">Exclusive</td><td class="no"><svg class="mk no" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="sr-only">Not included</span></td><td class="hl"><svg class="mk yes" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.6 3.6L15.5 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td><td><svg class="mk yes" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.6 3.6L15.5 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td></tr>
-            <tr><td>Ivy League Prep: workshops and tailored resources</td><td class="val">$1,500</td><td class="no"><svg class="mk no" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="sr-only">Not included</span></td><td class="hl no-hl"><svg class="mk no" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="sr-only">Not included</span></td><td><svg class="mk yes" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.6 3.6L15.5 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Included</span></td></tr>
-            <tr><td>Certificate of completion</td><td class="val">Bonus</td><td class="no"><svg class="mk no" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="sr-only">None</span></td><td class="hl">Prospect Scholar</td><td>Vantage Scholar</td></tr>
-          </tbody>
-        </table>
-      </div>
+  <div class="wrap bk">
+    <div class="bk-head">
+      <p class="label rv">Upcoming Bootcamp: Regular Decision Submissions</p>
+      <h2 class="h2 rv">Build your strongest application in 4 weeks.</h2>
+      <ul class="bk-facts rv"><li>4 weeks</li><li>Weekly 1:1 custom sessions</li><li>Small, dedicated cohort</li></ul>
     </div>
-    <div class="callout rv">
-      <div>
-        <h3>Ivy League Prep, <span>only with Elite</span></h3>
-        <p>Dedicated small group workshops and additional curated resources for applicants targeting the Ivy League and other top universities.</p>
+    <aside class="bk-card rv" aria-label="Enroll">
+      <p class="bk-price">$3,499</p>
+      <p class="bk-small">Payment plans and merit scholarships available</p>
+      <div class="bk-cohort">
+        <p class="bk-k">Next cohort</p>
+        <p class="bk-v">Starts December 17</p>
+        <p class="bk-small">4 weeks, only 10 spots</p>
       </div>
-    </div>
-    <div class="apply-row rv">
-      <a class="btn" href="interest-form.html" style="font-size:19px;padding:18px 28px">Apply for the bootcamp</a>
-      <p>Payment plans and merit scholarships available.</p>
+      <a class="btn bk-btn" href="interest-form.html?interest=bootcamp">Apply for the bootcamp</a>
+      <p class="bk-alt">Questions first? <a href="https://www.joinleland.com/emily-chen-11" target="_blank" rel="noopener">Book a free 15-minute intro call</a></p>
+    </aside>
+    <div class="bk-body">
+      <h3 class="bk-h3 rv">This bootcamp is made for</h3>
+      <ul class="bk-for rv">
+        <li><svg class="bk-check" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><p>High school seniors applying to Regular Decision or Early Decision 2</p></li>
+        <li><svg class="bk-check" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><p>Students still working on their Personal Statement and Common App</p></li>
+        <li><svg class="bk-check" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><p>Students who need help submitting a high quality application on time</p></li>
+      </ul>
+      <h3 class="bk-h3 rv">Included in the bootcamp</h3>
+      <div class="bk-tiles rv">
+        <div class="bk-tile"><svg class="bk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="2"/><path d="M15.5 10.5l6-3.5v10l-6-3.5z"/></svg><b>Weekly 1:1 custom sessions</b><p>Time with your advisor every week, built around your goals.</p></div>
+        <div class="bk-tile"><svg class="bk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><b>Essay and resume feedback</b><p>Personal statement, supplements and activities list, in your own voice.</p></div>
+        <div class="bk-tile"><svg class="bk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg><b>College list strategy</b><p>Researched schools that fit your goals, grades and budget.</p></div>
+        <div class="bk-tile"><svg class="bk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><b>Custom opportunity reports</b><p>Programs, internships, scholarships, research and media worth pursuing.</p></div>
+        <div class="bk-tile"><svg class="bk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><b>Workshops and live Q&amp;A</b><p>Ivy League Prep workshops, weekly webinars and open Q&amp;A.</p></div>
+        <div class="bk-tile"><svg class="bk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M18 6l-2.5 2.5M8.5 15.5L6 18"/></svg><b>Tools and community</b><p>Our PR pitching tool, every <a href="#guides">template and guide</a> and the community chat.</p></div>
+      </div>
+      <p class="bk-hint">Swipe to see everything included</p>
     </div>
   </div>
 </section>
@@ -1059,33 +1290,51 @@ html.intro-run .env4::after{display:none}
 <section class="panel white band band-tight" id="sessions">
   <div class="wrap">
     <p class="label rv">Private sessions</p>
-    <h2 class="h2 rv">Need more hands-on guidance? We've got you.</h2>
-    <p class="lead rv">In addition to the bootcamp, private sessions give you one-on-one access to an expert advisor for your specific needs.</p>
-    <div class="sess-grid swipe rv">
-      <article class="sess">
-        <div class="sess-top"><svg class="sess-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10.5l6-3.5v10l-6-3.5z"/></svg><h3>Private video call</h3><p class="sess-price">Starting at <strong>$200</strong> per hour</p></div>
-        <div class="sess-body">
-          <p class="sum">Live one-on-one coaching with an expert advisor.</p>
-          <ul class="checks"><li>Ivy League-level positioning and storytelling</li><li>Methods that have led to acceptances</li><li>Access to our PR pitching tool</li></ul>
-          <a class="btn btn-navy sess-btn" href="interest-form.html">Book a video call</a>
+    <h2 class="h2 rv">One-on-one help, starting with a free call.</h2>
+    <p class="lead rv">Tell us what you need help with most and we will match you with Kelly or Emily.</p>
+    <div class="mt rv">
+      <div class="mt-ask">
+        <p class="mt-q" id="whoQ">What do you need help with most?</p>
+        <div class="who-pick" role="group" aria-labelledby="whoQ">
+          <button type="button" aria-pressed="false" data-who="kelly">Transfer applications</button>
+          <button type="button" aria-pressed="false" data-who="kelly">Extracurricular planning</button>
+          <button type="button" aria-pressed="false" data-who="emily">Financial aid and scholarships</button>
+          <button type="button" aria-pressed="false" data-who="emily">International students</button>
+          <button type="button" aria-pressed="false" data-who="any">Something else</button>
+        </div>
+      </div>
+      <div class="mt-out" id="whoResult" aria-live="polite">
+        <div class="mt-empty" id="whoEmpty">
+          <div class="mt-faces"><img alt="" width="64" height="64" data-photo="Kelly Chan"><img alt="" width="64" height="64" data-photo="Emily Chen"></div>
+          <p>Pick what you need help with and we will show you your advisor.</p>
+        </div>
+      <article class="pf" data-card="kelly" hidden>
+        <div class="pf-band"></div>
+        <img class="pf-photo" alt="" width="96" height="96" data-photo="Kelly Chan">
+        <div class="pf-in">
+          <p class="pf-match">Your best match</p>
+          <h3>Kelly Chan</h3>
+          <p class="pf-head">Transfers, lower GPAs and non-traditional applicants</p>
+          <p class="pf-meta"><span class="pf-rate">5.0 <svg class="r-star" viewBox="0 0 20 20" width="13" height="13" aria-hidden="true" focusable="false"><path fill="#f0b41e" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg></span><span>Cornell and Johns Hopkins alum</span></p>
+          <ul class="pf-tags"><li>Transfer applications</li><li>Extracurricular planning</li><li>Lower GPAs</li></ul>
+          <a class="btn pf-btn" href="https://www.joinleland.com/kelly-chan/college" target="_blank" rel="noopener">Schedule a free intro call</a>
+          <p class="pf-note">Free 15-minute call with Kelly</p>
         </div>
       </article>
-      <article class="sess">
-        <div class="sess-top"><svg class="sess-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/><path d="M9 13h7M9 17h5"/></svg><h3>Virtual review</h3><p class="sess-price">Starting at <strong>$150</strong> per hour</p></div>
-        <div class="sess-body">
-          <p class="sum">Written feedback on your materials, on your schedule.</p>
-          <ul class="checks"><li>Storytelling, structure and personal voice</li><li>Grammar and punctuation</li><li>Methods that have led to acceptances</li></ul>
-          <a class="btn btn-navy sess-btn" href="interest-form.html">Request a review</a>
+      <article class="pf" data-card="emily" hidden>
+        <div class="pf-band"></div>
+        <img class="pf-photo" alt="" width="96" height="96" data-photo="Emily Chen">
+        <div class="pf-in">
+          <p class="pf-match">Your best match</p>
+          <h3>Emily Chen</h3>
+          <p class="pf-head">Scholarships, financial aid and international students</p>
+          <p class="pf-meta"><span class="pf-rate">5.0 <svg class="r-star" viewBox="0 0 20 20" width="13" height="13" aria-hidden="true" focusable="false"><path fill="#f0b41e" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg></span><span>Cornell alum and QuestBridge Scholar</span></p>
+          <ul class="pf-tags"><li>Financial aid</li><li>Scholarships</li><li>International students</li></ul>
+          <a class="btn pf-btn" href="https://www.joinleland.com/emily-chen-11" target="_blank" rel="noopener">Schedule a free intro call</a>
+          <p class="pf-note">Free 15-minute call with Emily</p>
         </div>
       </article>
-      <article class="sess alt">
-        <div class="sess-top"><svg class="sess-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><h3>Custom package</h3><p class="sess-price"><strong class="quote">Contact for a quote</strong></p></div>
-        <div class="sess-body">
-          <p class="sum">A dedicated advisor and a long-term plan built around you.</p>
-          <ul class="checks"><li>Priority scheduling for live calls</li><li>Support between sessions</li><li>Access to our PR pitching tool</li></ul>
-          <a class="btn btn-navy sess-btn" href="contact.html">Ask for a quote</a>
-        </div>
-      </article>
+      </div>
     </div>
     <p class="sess-help rv"><b>We perfect</b> personal statements, supplemental and scholarship essays, interview prep, resumes, portfolios, letters of recommendation and full application reviews.</p>
   </div>
@@ -1095,7 +1344,7 @@ html.intro-run .env4::after{display:none}
   <div class="wrap">
     <p class="label rv">Templates &amp; guides</p>
     <h2 class="h2 rv">Built from real admitted applications.</h2>
-    <p class="lead rv">Every template and guide comes from what actually works, adapted from real admitted student materials. Most are included at no extra cost in the bootcamp tiers, and each one can also be ordered on its own in six languages.</p>
+    <p class="lead rv">Every template and guide comes from what actually works, adapted from real admitted student materials. Most are included at no extra cost in the bootcamp, and each one can also be ordered on its own in six languages.</p>
     <div class="lang rv" role="group" aria-label="Guide language">
       <span class="label" style="margin:0">Guide language</span>
       <div class="lang-options" id="langOptions">
@@ -1128,14 +1377,14 @@ html.intro-run .env4::after{display:none}
       <p class="lead" style="font-size:18px">About the bootcamp and private sessions.</p>
     </div>
     <div style="flex:2 1 560px" class="rv">
-      <details class="x"><summary>Who is the bootcamp designed for?</summary><div class="x-body">The bootcamp is built for high school juniors, rising seniors and seniors who need support fast. It also works well for international students, competitive program applicants and anyone who wants to put their strongest application forward.</div></details>
+      <details class="x"><summary>Who is the bootcamp designed for?</summary><div class="x-body">The bootcamp is a 4-week program geared toward Regular Decision and ED 2 deadlines, and anyone can join to build their best candidate profile. It works well for transfer and international students, competitive program applicants and anyone who wants to put their strongest application forward.</div></details>
       <details class="x"><summary>Are we guaranteed admission to our college of choice?</summary><div class="x-body">We position you as your best version to be evaluated by colleges, and our framework is built to improve that positioning. No one can guarantee which school you will get into.</div></details>
-      <details class="x"><summary>What's the difference between the bootcamp and private sessions?</summary><div class="x-body">The bootcamp is a structured 6-week group program with weekly workshops, community access and resources. Private sessions are standalone services you book individually for targeted help, such as an essay review or a strategy call. Many students do both.</div></details>
-      <details class="x"><summary>What happens after the 6-week bootcamp ends?</summary><div class="x-body">Students keep full access to the resources library and the community after the program ends, so the connections and tools you build stay with you throughout your application journey.</div></details>
+      <details class="x"><summary>What's the difference between the bootcamp and private sessions?</summary><div class="x-body">The bootcamp is our 4-week program with a one-on-one session each week, workshops and essay feedback. Private sessions are one-on-one help with Kelly or Emily for something specific, such as an essay review or a strategy call, and they start with a free 15-minute intro call.</div></details>
+      <details class="x"><summary>What happens after the bootcamp ends?</summary><div class="x-body">Students keep full access to the resources library and the community after the program ends, so the connections and tools you build stay with you throughout your application journey.</div></details>
       <details class="x"><summary>Do you work with students who aren't applying to Ivy League schools?</summary><div class="x-body">Absolutely. We work with students applying to all types of schools, including state universities, liberal arts colleges, women's colleges and international programs. Every student deserves a strong application, wherever they're aiming.</div></details>
       <details class="x"><summary>Can we do a payment plan?</summary><div class="x-body">We offer payment plans for the bootcamp but not for private sessions. Apply to the bootcamp and we'll reach out with payment plan options.</div></details>
       <details class="x"><summary>Are merit scholarships available?</summary><div class="x-body">Yes. We offer merit scholarships for qualifying students. Reach out through the bootcamp application form and tell us about your situation. Cost should not be a barrier to quality guidance.</div></details>
-      <details class="x"><summary>Is all the work done by humans?</summary><div class="x-body">Yes, 100%. Every review, session and piece of feedback comes from a real human expert. We do not use AI to write or evaluate your materials.</div></details>
+      <details class="x"><summary>Is all the work done by humans?</summary><div class="x-body">Yes. Strategy, sessions, reviews and essay feedback all come from our advisors, and we never use AI to write or evaluate your materials. Our proprietary research tools help us find programs, scholarships and opportunities for your custom reports, and an advisor reviews every result.</div></details>
       <details class="x"><summary>I'm from an agency or education business. Can we partner?</summary><div class="x-body">We'd love to talk. Visit our <a class="textlink" href="for-agencies.html">page for education brands</a> or email <a class="textlink" href="mailto:marketing@myappsuccess.com">marketing@myappsuccess.com</a> to set up an intro call. We reply within 1 business day.</div></details>
     </div>
   </div>
@@ -1144,7 +1393,7 @@ html.intro-run .env4::after{display:none}
 <section class="panel goldband band-slim">
   <div class="wrap center-block rv">
     <h2 class="slim-h" style="margin:0 auto">Start with a free 15-minute call.</h2>
-    <a class="btn btn-navy" href="interest-form.html">Book a call</a>
+    <a class="btn btn-navy" href="https://www.joinleland.com/emily-chen-11" target="_blank" rel="noopener">Book a call</a>
   </div>
 </section>
 
@@ -1391,6 +1640,35 @@ html.intro-run .env4::after{display:none}
     showTier(heads.findIndex(function(h){ return h.hl; }));
   }
   document.getElementById('newsForm').addEventListener('submit', function(e){ e.preventDefault(); var em = document.getElementById('newsEmail').value; this.style.display = 'none'; document.getElementById('newsMsg').hidden = false; fetch('https://script.google.com/macros/s/AKfycbwtvI0rGuOArY1MPeLBMvxaMQvgMhu_0w9GeaDgrcrnIORDU8fV0MY0lUpERjFW_K6suQ/exec', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: em, source: 'newsletter', submitted_at: new Date().toISOString() }), mode: 'no-cors' }).catch(function(){}); });
+})();
+</script>
+<script>
+(function(){
+  var pick = document.querySelector('.who-pick'), box = document.getElementById('whoResult');
+  if (!pick || !box) return;
+  box.querySelectorAll('img[data-photo]').forEach(function(img){
+    var src = document.querySelector('#founders img[alt="' + img.getAttribute('data-photo') + '"]');
+    if (src) img.src = src.getAttribute('src');
+  });
+  var empty = document.getElementById('whoEmpty');
+  pick.addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    var who = b.getAttribute('data-who');
+    if (who === 'any') who = Math.random() < 0.5 ? 'kelly' : 'emily';
+    pick.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    if (empty) empty.hidden = true;
+    var shown = null;
+    box.querySelectorAll('.pf').forEach(function(c){ var on = c.getAttribute('data-card') === who; c.hidden = !on; if (on) shown = c; });
+    if (shown && window.matchMedia('(max-width:860px)').matches) shown.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+})();
+</script>
+<script>
+(function(){
+  var head = document.querySelector('.site-head'); if (!head || !head.querySelector('.enroll-bar')) return;
+  var slim = false;
+  function check(){ var y = window.scrollY || 0; if (!slim && y > 220) { slim = true; head.classList.add('eb-slim'); } else if (slim && y < 40) { slim = false; if (!head.classList.contains('eb-keep')) head.classList.remove('eb-slim'); } }
+  window.addEventListener('scroll', check, { passive: true }); check();
 })();
 </script>
 </html>

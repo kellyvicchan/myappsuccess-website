@@ -156,7 +156,7 @@ footer .btn:hover{background:#f5c547}
   <div class="wrap page-hero">
     <p class="label">Get started</p>
     <h1>Let's find your <span>right fit.</span></h1>
-    <p class="sub">Tell us a little about yourself and we'll share more about the <a href="index.html#bootcamp" style="color:var(--white);text-decoration-color:var(--gold)">Bootcamp</a> and <a href="index.html#sessions" style="color:var(--white);text-decoration-color:var(--gold)">Private Sessions</a>, and how we can help. It takes about two minutes.</p>
+    <p class="sub">Applying for the <a href="index.html#bootcamp" style="color:var(--white);text-decoration-color:var(--gold)">bootcamp</a> or interested in <a href="index.html#sessions" style="color:var(--white);text-decoration-color:var(--gold)">private sessions</a>? Tell us a little about yourself and we'll follow up within 1 business day. It takes about two minutes.</p>
   </div>
 </section>
 <section class="if-wrap">
@@ -192,11 +192,11 @@ footer .btn:hover{background:#f5c547}
             <label>Which service(s) are you interested in? *</label>
             <div class="check-group">
               <label class="check-tile" id="tile-bootcamp">
-                <input type="checkbox" name="service_bootcamp" value="6-Week Bootcamp" />
+                <input type="checkbox" name="service_bootcamp" value="4-Week Bootcamp" />
                 <span class="check-box">
                   <svg viewBox="0 0 10 10" fill="none"><path d="M2 5.5l2 2 4-4" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </span>
-                <span>6-Week Bootcamp</span>
+                <span>4-Week Bootcamp</span>
               </label>
               <label class="check-tile" id="tile-private">
                 <input type="checkbox" name="service_private" value="Private Sessions" />
@@ -421,7 +421,7 @@ var GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwtvI0rGuOArY1M
       mode: 'no-cors'
     }).catch(function() {}).finally(function() {
       var picked = [];
-      if (payload.service_bootcamp === 'Yes') picked.push('the 6-Week Bootcamp');
+      if (payload.service_bootcamp === 'Yes') picked.push('the 4-Week Bootcamp');
       if (payload.service_private === 'Yes') picked.push('Private Sessions');
       if (payload.service_templates === 'Yes') picked.push('Templates &amp; Guides');
       var about = picked.length === 0 ? '' : picked.length === 1 ? picked[0] : picked.length === 2 ? picked[0] + ' and ' + picked[1] : picked[0] + ', ' + picked[1] + ', and ' + picked[2];
@@ -432,6 +432,16 @@ var GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwtvI0rGuOArY1M
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   });
+</script>
+<script>
+// Arriving from "Apply for the bootcamp" (?interest=bootcamp) or "Book a free 15-minute intro call" (?interest=call):
+// tick the matching choices so the form starts in the right place. Fields and submission are unchanged.
+(function(){
+  var want = new URLSearchParams(location.search).get('interest');
+  function tick(sel){ var el = document.querySelector(sel); if (el && !el.checked) { el.checked = true; el.dispatchEvent(new Event('change', {bubbles:true})); } }
+  if (want === 'bootcamp') tick('input[name="service_bootcamp"]');
+  if (want === 'call') { tick('input[name="service_private"]'); tick('input[name="consultation"][value="Yes"]'); }
+})();
 </script>
 </body>
 </html>
