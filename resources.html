@@ -130,6 +130,17 @@ input[type="search"],.dir-search input,.search input{border:1px solid #d9cfb7;bo
 </style>
 
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style id="res-help-css">
+.res-help{background:#fff;padding-block:52px 8px}
+.res-help h2{margin:6px 0 0;font-size:clamp(26px,3vw,34px);line-height:1.15}
+.res-help-grid{margin-top:20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.res-help-grid a{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;text-decoration:none;color:var(--ink)}
+.res-help-grid a:hover{border-color:var(--ink)}
+.res-help-grid b{display:block;font-size:18px;line-height:1.3}
+.res-help-grid span{display:block;margin-top:6px;font-size:15px;line-height:1.45;color:var(--muted)}
+@media (max-width:860px){.res-help-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.res-help-grid{grid-template-columns:1fr}.res-help{padding-block:36px 4px}}
+</style>
 </head>
 <body>
 <header class="site-head">
@@ -166,8 +177,22 @@ input[type="search"],.dir-search input,.search input{border:1px solid #d9cfb7;bo
 <section class="res-guide">
   <div class="wrap">
     <h2>Start with our free Roadmap, Timeline &amp; Checklist</h2>
-    <p>Our step-by-step application roadmap, normally $25, is free. Every guide is available in English, Chinese and Brazilian Portuguese.</p>
+    <p>Our step-by-step application roadmap, normally $25, is free. Every guide is available in six languages.</p>
     <a class="btn btn-navy" href="https://shop.beacons.ai/myappsuccess/45d5237a-25cc-488d-899d-908dfb822335" target="_blank" rel="noopener">Get the free guide</a>
+  </div>
+</section>
+<section class="res-help" id="help">
+  <div class="wrap">
+    <p class="label">Admissions help</p>
+    <h2>Get help by topic</h2>
+    <div class="res-help-grid">
+      <a href="college-application-bootcamp.html"><b>College application bootcamp</b><span>Finish your Regular Decision and ED2 applications in 4 weeks.</span></a>
+      <a href="college-application-strategy.html"><b>Application planning and strategy</b><span>Build your candidate profile, college list and timeline.</span></a>
+      <a href="college-essay-review.html"><b>College essay review</b><span>Feedback on personal statements and supplements, in your own voice.</span></a>
+      <a href="transfer-admissions.html"><b>Transfer admissions help</b><span>One-on-one help from an advisor who transferred into Cornell.</span></a>
+      <a href="financial-aid-scholarships.html"><b>Financial aid and scholarships</b><span>Find scholarships and build a college list you can afford.</span></a>
+      <a href="college-application-templates.html"><b>Templates and guides</b><span>21 templates and guides built from real admitted applications.</span></a>
+    </div>
   </div>
 </section>
 <section class="dir">
@@ -211,7 +236,6 @@ input[type="search"],.dir-search input,.search input{border:1px solid #d9cfb7;bo
         <div class="foot-partners"><h4>For Partners</h4><p>Agencies, schools and education brands: let's build something together.</p><a class="btn" href="for-agencies.html">Partner with us</a></div>
       </div>
     </div>
-    <p class="foot-more" style="margin:0 0 20px;display:flex;flex-wrap:wrap;gap:8px 24px;font-size:15px"><a href="college-application-bootcamp.html">College application bootcamp</a><a href="transfer-admissions.html">Transfer admissions help</a><a href="college-essay-review.html">College essay review</a><a href="financial-aid-scholarships.html">Financial aid and scholarships</a></p>
     <div class="copy">© 2026 MyAppSuccess. All rights reserved.</div>
   </div>
 </footer>
