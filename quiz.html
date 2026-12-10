@@ -364,13 +364,6 @@ body { font-family: var(--font); color: var(--text); background: var(--off-white
 .weak-item .si-text strong { color: var(--warn); font-weight: 700; display: block; margin-bottom: 0.1rem; font-size: 0.8rem; }
 .weak-item .si-text span { color: #92400e; }
 
-.ai-summary {
-  background: var(--off-white); border: 1.5px solid var(--border);
-  border-radius: 10px; padding: 1rem 1.1rem;
-  font-size: 0.84rem; color: var(--text); line-height: 1.7;
-  margin-top: 0.5rem;
-}
-.ai-summary-loading { color: var(--muted); font-style: italic; display: flex; align-items: center; gap: 0.5rem; }
 .mini-loader { width: 14px; height: 14px; border: 2px solid var(--border); border-top-color: var(--navy); border-radius: 50%; animation: spin 0.8s linear infinite; flex-shrink: 0; }
 
 /* SCORE COMPARE TABLE */
@@ -578,7 +571,6 @@ body{background:#ffffff}
 .tog-btn{border-radius:999px}
 .results-cta{background:var(--ink)}
 .results-cta h3{font-family:var(--serif-h);font-weight:500}
-.ai-summary-loading{font-style:normal}
 </style>
 
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -1108,10 +1100,10 @@ body{background:#ffffff}
 
     <div class="results-cta">
       <h3>Want to <span class="hl">strengthen your application?</span></h3>
-      <p>Our team of Ivy League graduates has helped hundreds of students get into their dream schools. Book a free 15-minute call or join our 4-week bootcamp, tailored to exactly where you are today.</p>
+      <p>Book a private session on Leland: Kelly for transfers and extracurricular planning, Emily for financial aid, scholarships and international students. Or see everything we offer on our homepage.</p>
       <div class="cta-buttons">
-        <a href="https://www.joinleland.com/emily-chen-11" target="_blank" rel="noopener" class="btn-cta-gold">Book a Free 15-Minute Call</a>
-        <a href="index.html#bootcamp" class="btn-cta-outline">Learn About the Bootcamp →</a>
+        <a href="index.html#sessions" class="btn-cta-gold">Book a Private Session</a>
+        <a href="index.html" class="btn-cta-outline">Back to the Homepage →</a>
       </div>
     </div>
     <div class="retake-link"><button onclick="resetQuiz()">↺ Start over with different info</button></div>
@@ -1828,9 +1820,21 @@ async function runAnalysisForEmail() {
     ? `ACT ${state.actComposite}`
     : `${testScores} / ACT ${state.actComposite}`;
 
-  // ── Recommendation logic — replace these with your own conditions ──
-  let recommendation_headline = 'Your next step is a free strategy call with our team.';
-  let recommendation_description = 'Based on your profile, one of our Ivy League counselors can map out a personalized action plan for your application. Book a free 15-minute call at myappsuccess.com/interest-form.html.';
+  // ── Recommendation: transfers go to Kelly, international or financial aid needs go to Emily, everyone else to the homepage ──
+  const LELAND_KELLY = 'https://www.joinleland.com/kelly-chan/college';
+  const LELAND_EMILY = 'https://www.joinleland.com/emily-chen-11';
+  let recommendation_headline;
+  let recommendation_description;
+  if (state.appType === 'transfer') {
+    recommendation_headline = 'Your next step: a private session with Kelly.';
+    recommendation_description = 'Kelly works with transfer applicants and extracurricular planning. Private sessions are booked directly on Leland: ' + LELAND_KELLY + ' . Not sure yet? Start with a free 15-minute intro call on the same page.';
+  } else if (state.origin === 'international' || (state.hooks || []).includes('low_income')) {
+    recommendation_headline = 'Your next step: a private session with Emily.';
+    recommendation_description = 'Emily works with financial aid, scholarships and international students. Private sessions are booked directly on Leland: ' + LELAND_EMILY + ' . Not sure yet? Start with a free 15-minute intro call on the same page.';
+  } else {
+    recommendation_headline = 'Your next step: see how our advisors can help.';
+    recommendation_description = 'See everything MyAppSuccess offers at https://myappsuccess.com . You can also start with a free 15-minute intro call with Kelly (' + LELAND_KELLY + ') or Emily (' + LELAND_EMILY + ').';
+  }
 
   const templateParams = {
     to_name:                    state.leadName,
@@ -1881,60 +1885,6 @@ async function runAnalysisForEmail() {
     await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams);
   } catch (err) {
     console.warn('EmailJS delivery failed:', err);
-  }
-}
-
-// ═══════════════════════════════════════════════════════════════
-// CLAUDE API CALL — returns text for email (no DOM updates)
-// ═══════════════════════════════════════════════════════════════
-async function generateAISummaryText(school, result) {
-  const majorLabel = (MAJOR_DATA[state.major] || {label: state.major}).label;
-  const ecList = state.extracurriculars.join(', ') || 'none listed';
-  const hookList = state.hooks.join(', ') || 'none';
-
-  const prompt = `You are an expert college admissions counselor writing a concise, personalized assessment for a student. Be direct, encouraging but honest, and specific.
-
-Student profile:
-- Applicant type: ${state.userType === 'parent' ? "Parent inquiring on behalf of student" : "Student"}, ${state.appType} applicant
-- Origin: ${state.origin === 'international' ? 'International (' + (state.country || 'unspecified') + ')' : 'US Domestic'}
-- GPA: ${state.gpa} (${state.gpaType})
-- Class rank: ${state.classRank || 'not provided'}
-- Course rigor: ${state.courseRigor || 'not specified'}
-- Test scores: ${state.satTotal ? 'SAT ' + state.satTotal : ''}${state.actComposite ? 'ACT ' + state.actComposite : ''}${state.testType === 'none' ? 'Test-optional / no scores submitted' : ''}
-- Intended major: ${majorLabel}
-- Extracurriculars: ${ecList}
-- Special hooks: ${hookList}
-- Additional context: ${state.specialText || 'None provided'}
-
-Target school: ${school.name} (${school.loc})
-- US News Rank: #${school.rank}
-- Acceptance rate: ${school.accept}%
-- Typical SAT: ${school.satLow}–${school.satHigh}
-- Typical GPA: ${school.gpaAvg}
-
-Estimated admission probability based on scoring model: ${result.chancePercent}% (${result.verdictLabel})
-
-Write a 3–4 sentence personalized admissions assessment. Address: (1) the most important factor helping this applicant, (2) the most important thing they should do to improve their chances, and (3) one specific, actionable recommendation tailored to this school. Keep it under 120 words. Do not use bullet points. Write in second person ("you").`;
-
-  try {
-    const response = await fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "anthropic-dangerous-direct-browser-access": "true"
-      },
-      body: JSON.stringify({
-        model: "claude-sonnet-4-20250514",
-        max_tokens: 200,
-        messages: [{ role: "user", content: prompt }]
-      })
-    });
-    const data = await response.json();
-    return (data.content && data.content[0] && data.content[0].text)
-      ? data.content[0].text
-      : 'Unable to generate a personalized assessment at this time. Please review the key strengths and areas to strengthen above for guidance.';
-  } catch (err) {
-    return 'Personalized assessment temporarily unavailable. Your profile analysis above reflects your results accurately.';
   }
 }
 
