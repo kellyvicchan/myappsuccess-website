@@ -131,15 +131,17 @@ input[type="search"],.dir-search input,.search input{border:1px solid #d9cfb7;bo
 
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style id="res-help-css">
-.res-help{background:#fff;padding-block:52px 8px}
+.res-help{background:#fff;padding-block:52px 64px}
 .res-help h2{margin:6px 0 0;font-size:clamp(26px,3vw,34px);line-height:1.15}
-.res-help-grid{margin-top:20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.res-help-grid{margin-top:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .res-help-grid a{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;text-decoration:none;color:var(--ink)}
 .res-help-grid a:hover{border-color:var(--ink)}
 .res-help-grid b{display:block;font-size:18px;line-height:1.3}
 .res-help-grid span{display:block;margin-top:6px;font-size:15px;line-height:1.45;color:var(--muted)}
+.res-help-h{margin:32px 0 0;font-size:20px;line-height:1.25}
+.res-help-h:first-of-type{margin-top:24px}
 @media (max-width:860px){.res-help-grid{grid-template-columns:1fr 1fr}}
-@media (max-width:560px){.res-help-grid{grid-template-columns:1fr}.res-help{padding-block:36px 4px}}
+@media (max-width:560px){.res-help-grid{grid-template-columns:1fr}.res-help{padding-block:36px 48px}}
 </style>
 </head>
 <body>
@@ -174,6 +176,17 @@ input[type="search"],.dir-search input,.search input{border:1px solid #d9cfb7;bo
     <p class="sub">A growing directory of research programs, tutoring, test prep, counseling and enrichment opportunities, including local and online options.</p>
   </div>
 </section>
+<section class="dir">
+  <div class="wrap">
+    <div class="dir-head">
+      <div><p class="label">Directory</p><h2>Find a program</h2></div>
+    </div>
+    <div class="filters" id="filters" role="toolbar" aria-label="Filter resources by category"></div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty">No resources match that search yet. Check back soon, we add new partners regularly.</p>
+    <p class="disclaimer">Listings are for information only. MyAppSuccess is not affiliated with the programs listed unless noted as a partner. Please confirm details, costs and eligibility directly with each program.</p>
+  </div>
+</section>
 <section class="res-guide">
   <div class="wrap">
     <h2>Start with our free Roadmap, Timeline &amp; Checklist</h2>
@@ -185,32 +198,25 @@ input[type="search"],.dir-search input,.search input{border:1px solid #d9cfb7;bo
   <div class="wrap">
     <p class="label">Admissions help</p>
     <h2>Get help by topic</h2>
+    <h3 class="res-help-h">Applying to college</h3>
     <div class="res-help-grid">
-      <a href="college-application-bootcamp.html"><b>College application bootcamp</b><span>Finish your Regular Decision and ED2 applications in 4 weeks.</span></a>
+      <a href="extracurricular-planning.html"><b>Extracurricular and profile planning</b><span>Plan activities and build your profile in 9th to 11th grade.</span></a>
       <a href="college-application-strategy.html"><b>Application planning and strategy</b><span>Build your candidate profile, college list and timeline.</span></a>
       <a href="college-essay-review.html"><b>College essay review</b><span>Feedback on personal statements and supplements, in your own voice.</span></a>
-      <a href="transfer-admissions.html"><b>Transfer admissions help</b><span>One-on-one help from an advisor who transferred into Cornell.</span></a>
-      <a href="financial-aid-scholarships.html"><b>Financial aid and scholarships</b><span>Find scholarships and build a college list you can afford.</span></a>
-      <a href="college-application-templates.html"><b>Templates and guides</b><span>21 templates and guides built from real admitted applications.</span></a>
-      <a href="international-student-admissions.html"><b>International student admissions</b><span>Apply to US colleges from anywhere in the world.</span></a>
-      <a href="extracurricular-planning.html"><b>Extracurricular and profile planning</b><span>Plan activities and build your profile in 9th to 11th grade.</span></a>
-      <a href="graduate-admissions.html"><b>Graduate admissions help</b><span>One-on-one help with MBA and master's applications.</span></a>
-      <a href="low-gpa-college-admissions.html"><b>College admissions with a low GPA</b><span>Explain your record and build a realistic college list.</span></a>
-      <a href="college-interview-prep.html"><b>College interview prep</b><span>Practice real questions and get honest feedback.</span></a>
       <a href="letters-of-recommendation.html"><b>Letters of recommendation help</b><span>Choose the right recommenders and help them write a strong letter.</span></a>
+      <a href="college-interview-prep.html"><b>College interview prep</b><span>Practice real questions and get honest feedback.</span></a>
+      <a href="college-application-bootcamp.html"><b>College application bootcamp</b><span>Finish your Regular Decision and ED2 applications in 4 weeks.</span></a>
+      <a href="college-application-templates.html"><b>Templates and guides</b><span>21 templates and guides built from real admitted applications.</span></a>
+    </div>
+    <h3 class="res-help-h">Help for your situation</h3>
+    <div class="res-help-grid">
+      <a href="transfer-admissions.html"><b>Transfer admissions help</b><span>One-on-one help from an advisor who transferred into Cornell.</span></a>
+      <a href="low-gpa-college-admissions.html"><b>College admissions with a low GPA</b><span>Explain your record and build a realistic college list.</span></a>
+      <a href="financial-aid-scholarships.html"><b>Financial aid and scholarships</b><span>Find scholarships and build a college list you can afford.</span></a>
       <a href="questbridge-first-generation.html"><b>QuestBridge and first-generation applicants</b><span>Guidance from a QuestBridge Scholar who has been through it.</span></a>
+      <a href="international-student-admissions.html"><b>International student admissions</b><span>Apply to US colleges from anywhere in the world.</span></a>
+      <a href="graduate-admissions.html"><b>Graduate admissions help</b><span>One-on-one help with MBA and master's applications.</span></a>
     </div>
-  </div>
-</section>
-<section class="dir">
-  <div class="wrap">
-    <div class="dir-head">
-      <div><p class="label">Directory</p><h2>Find a program</h2></div>
-    </div>
-    <div class="filters" id="filters" role="toolbar" aria-label="Filter resources by category"></div>
-    <div class="grid" id="grid"></div>
-    <p class="empty" id="empty">No resources match that search yet. Check back soon, we add new partners regularly.</p>
-    <p class="disclaimer">Listings are for information only. MyAppSuccess is not affiliated with the programs listed unless noted as a partner. Please confirm details, costs and eligibility directly with each program.</p>
   </div>
 </section>
 <section class="panel navy partner">
