@@ -1109,10 +1109,10 @@ body{background:#ffffff}
 
     <div class="results-cta">
       <h3>Want to <span class="hl">strengthen your application?</span></h3>
-      <p>Our team of Ivy League graduates has helped hundreds of students get into their dream schools. Book a free 15-minute call or join our 4-week bootcamp, tailored to exactly where you are today.</p>
+      <p>Join our 4-week Bootcamp for Regular Decision and ED2 deadlines, or book a private session on Leland: Kelly for transfers and extracurricular planning, Emily for financial aid, scholarships and international students.</p>
       <div class="cta-buttons">
-        <a href="https://www.joinleland.com/emily-chen-11" target="_blank" rel="noopener" class="btn-cta-gold">Book a Free 15-Minute Call</a>
-        <a href="index.html#bootcamp" class="btn-cta-outline">Learn About the Bootcamp →</a>
+        <a href="index.html#bootcamp" class="btn-cta-gold">Learn About the Bootcamp</a>
+        <a href="index.html#sessions" class="btn-cta-outline">Book a Private Session →</a>
       </div>
     </div>
     <div class="retake-link"><button onclick="resetQuiz()">↺ Start over with different info</button></div>
@@ -1829,9 +1829,21 @@ async function runAnalysisForEmail() {
     ? `ACT ${state.actComposite}`
     : `${testScores} / ACT ${state.actComposite}`;
 
-  // ── Recommendation logic — replace these with your own conditions ──
-  let recommendation_headline = 'Your next step is a free strategy call with our team.';
-  let recommendation_description = 'Based on your profile, one of our Ivy League counselors can map out a personalized action plan for your application. Book a free 15-minute call at myappsuccess.com/interest-form.html.';
+  // ── Recommendation: transfers go to Kelly, international or financial aid needs go to Emily, everyone else to the Bootcamp ──
+  const LELAND_KELLY = 'https://www.joinleland.com/kelly-chan/college';
+  const LELAND_EMILY = 'https://www.joinleland.com/emily-chen-11';
+  let recommendation_headline;
+  let recommendation_description;
+  if (state.appType === 'transfer') {
+    recommendation_headline = 'Your next step: a private session with Kelly.';
+    recommendation_description = 'Kelly works with transfer applicants and extracurricular planning. Private sessions are $140+ per hour and are booked directly on Leland: ' + LELAND_KELLY + ' . Not sure yet? Start with a free 15-minute intro call on the same page.';
+  } else if (state.origin === 'international' || (state.hooks || []).includes('low_income')) {
+    recommendation_headline = 'Your next step: a private session with Emily.';
+    recommendation_description = 'Emily works with financial aid, scholarships and international students. Private sessions are $140+ per hour and are booked directly on Leland: ' + LELAND_EMILY + ' . Not sure yet? Start with a free 15-minute intro call on the same page.';
+  } else {
+    recommendation_headline = 'Your next step: our 4-week Bootcamp.';
+    recommendation_description = 'Our 4-week Bootcamp is built around Regular Decision and ED2 deadlines, with one 1:1 session with your advisor each week. It is $3,499, with payment plans and merit scholarships available. Apply at myappsuccess.com/interest-form.html?interest=bootcamp. Prefer help on one topic? Private sessions are $140+ per hour on Leland, with Kelly for extracurricular planning (' + LELAND_KELLY + ') or Emily for financial aid and scholarships (' + LELAND_EMILY + ').';
+  }
 
   const templateParams = {
     to_name:                    state.leadName,
