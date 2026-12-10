@@ -17,7 +17,6 @@
 <link rel="icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 <script>try{if('scrollRestoration' in history)history.scrollRestoration='manual';}catch(e){}</script>
 <style>
@@ -74,6 +73,20 @@
 .sp-buy:hover{background:#f5c547}
 .sp-inc{flex:0 0 auto;max-width:110px;text-align:right;font-size:13px;font-weight:600;color:var(--muted)}
 @media (max-width:860px){.sp-guides{grid-template-columns:1fr}}
+.sp-byline{margin:16px 0 0;font-size:15px;color:var(--muted)}
+.sp-byline a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
+.sp-quote{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+.sp-quote p{margin:0 !important;font-size:17px !important;color:var(--ink) !important}
+.sp-quote footer{margin-top:10px;font-size:14px;font-weight:600;color:var(--muted)}
+.sp-quotes{margin-top:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:720px){.sp-quotes{grid-template-columns:1fr}}
+.res-help-grid{margin-top:20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.res-help-grid a{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;text-decoration:none;color:var(--ink)}
+.res-help-grid a:hover{border-color:var(--ink)}
+.res-help-grid b{display:block;font-size:18px;line-height:1.3}
+.res-help-grid span{display:block;margin-top:6px;font-size:15px;line-height:1.45;color:var(--muted)}
+@media (max-width:860px){.res-help-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.res-help-grid{grid-template-columns:1fr}}
 .sp-more{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
 .sp-more a{padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:15px;font-weight:600;text-decoration:none}
 .sp-more a:hover{border-color:var(--ink)}
@@ -84,7 +97,7 @@
   .sp-cta .sp-btn{flex:1 1 100%;text-align:center}.sp-band{padding-block:40px}
 }
 </style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700;800&family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@800&family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap">
 <style id="theme-f">
 :root{--navy:#17375a;--navy-mid:#1e466e;--ink:#17375a;--sand:#f3eee1;--line:#e4dcc6;--muted:#5c6a82;--border:#e4dcc6;
  --shadow:none;--shadow-lift:0 12px 32px rgba(23,55,90,.10);
@@ -221,7 +234,7 @@ footer .btn:hover{background:#f5c547}
 <section class="sp alt">
   <div class="wrap">
     <h2>More ways we can help</h2>
-    <div class="sp-more"><a href="college-application-bootcamp.html">College application bootcamp</a><a href="transfer-admissions.html">Transfer admissions help</a><a href="college-essay-review.html">College essay review</a><a href="financial-aid-scholarships.html">Financial aid and scholarships</a><a href="college-application-strategy.html">Application planning and strategy</a><a href="college-application-templates.html">Templates and guides</a><a href="international-student-admissions.html">International student admissions</a><a href="extracurricular-planning.html">Extracurricular and profile planning</a><a href="graduate-admissions.html">Graduate admissions help</a><a href="low-gpa-college-admissions.html">College admissions with a low GPA</a><a href="college-interview-prep.html">College interview prep</a><a href="questbridge-first-generation.html">QuestBridge and first-generation applicants</a><a href="index.html">MyAppSuccess home</a></div>
+    <div class="sp-more"><a href="college-application-bootcamp.html">College application bootcamp</a><a href="transfer-admissions.html">Transfer admissions help</a><a href="college-essay-review.html">College essay review</a><a href="financial-aid-scholarships.html">Financial aid and scholarships</a><a href="college-application-strategy.html">Application planning and strategy</a><a href="college-application-templates.html">Templates and guides</a><a href="international-student-admissions.html">International student admissions</a><a href="extracurricular-planning.html">Extracurricular and profile planning</a><a href="graduate-admissions.html">Graduate admissions help</a><a href="low-gpa-college-admissions.html">College admissions with a low GPA</a><a href="college-interview-prep.html">College interview prep</a><a href="questbridge-first-generation.html">QuestBridge and first-generation applicants</a><a href="quiz.html">Free admissions chances quiz</a><a href="answers.html">Admissions answers</a><a href="index.html">MyAppSuccess home</a></div>
   </div>
 </section>
 <section class="sp-band">

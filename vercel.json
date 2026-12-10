@@ -1,1 +1,259 @@
-{"redirects":[{"source":"/form.html","destination":"/","permanent":false},{"source":"/form","destination":"/","permanent":false},{"source":"/service-form.html","destination":"/","permanent":false},{"source":"/service-form","destination":"/","permanent":false},{"source":"/README.md","destination":"/","permanent":false}]}
+{
+ "redirects": [
+  {
+   "source": "/form.html",
+   "destination": "/",
+   "permanent": false
+  },
+  {
+   "source": "/form",
+   "destination": "/",
+   "permanent": false
+  },
+  {
+   "source": "/service-form.html",
+   "destination": "/",
+   "permanent": false
+  },
+  {
+   "source": "/service-form",
+   "destination": "/",
+   "permanent": false
+  },
+  {
+   "source": "/README.md",
+   "destination": "/",
+   "permanent": false
+  },
+  {
+   "source": "/answers",
+   "destination": "/answers.html",
+   "permanent": true
+  },
+  {
+   "source": "/college-application-bootcamp",
+   "destination": "/college-application-bootcamp.html",
+   "permanent": true
+  },
+  {
+   "source": "/college-application-strategy",
+   "destination": "/college-application-strategy.html",
+   "permanent": true
+  },
+  {
+   "source": "/college-application-templates",
+   "destination": "/college-application-templates.html",
+   "permanent": true
+  },
+  {
+   "source": "/college-essay-review",
+   "destination": "/college-essay-review.html",
+   "permanent": true
+  },
+  {
+   "source": "/college-interview-prep",
+   "destination": "/college-interview-prep.html",
+   "permanent": true
+  },
+  {
+   "source": "/common-app-activities-list",
+   "destination": "/common-app-activities-list.html",
+   "permanent": true
+  },
+  {
+   "source": "/common-app-additional-information",
+   "destination": "/common-app-additional-information.html",
+   "permanent": true
+  },
+  {
+   "source": "/contact",
+   "destination": "/contact.html",
+   "permanent": true
+  },
+  {
+   "source": "/deferred-from-college-what-to-do",
+   "destination": "/deferred-from-college-what-to-do.html",
+   "permanent": true
+  },
+  {
+   "source": "/early-decision-vs-early-action",
+   "destination": "/early-decision-vs-early-action.html",
+   "permanent": true
+  },
+  {
+   "source": "/emily-chen",
+   "destination": "/emily-chen.html",
+   "permanent": true
+  },
+  {
+   "source": "/es",
+   "destination": "/es.html",
+   "permanent": true
+  },
+  {
+   "source": "/extracurricular-planning",
+   "destination": "/extracurricular-planning.html",
+   "permanent": true
+  },
+  {
+   "source": "/fafsa-vs-css-profile",
+   "destination": "/fafsa-vs-css-profile.html",
+   "permanent": true
+  },
+  {
+   "source": "/faq",
+   "destination": "/faq.html",
+   "permanent": true
+  },
+  {
+   "source": "/financial-aid-scholarships",
+   "destination": "/financial-aid-scholarships.html",
+   "permanent": true
+  },
+  {
+   "source": "/for-agencies",
+   "destination": "/for-agencies.html",
+   "permanent": true
+  },
+  {
+   "source": "/graduate-admissions",
+   "destination": "/graduate-admissions.html",
+   "permanent": true
+  },
+  {
+   "source": "/how-colleges-review-applications",
+   "destination": "/how-colleges-review-applications.html",
+   "permanent": true
+  },
+  {
+   "source": "/how-long-should-a-college-essay-be",
+   "destination": "/how-long-should-a-college-essay-be.html",
+   "permanent": true
+  },
+  {
+   "source": "/how-many-colleges-should-i-apply-to",
+   "destination": "/how-many-colleges-should-i-apply-to.html",
+   "permanent": true
+  },
+  {
+   "source": "/how-to-find-college-scholarships",
+   "destination": "/how-to-find-college-scholarships.html",
+   "permanent": true
+  },
+  {
+   "source": "/how-to-write-a-college-transfer-essay",
+   "destination": "/how-to-write-a-college-transfer-essay.html",
+   "permanent": true
+  },
+  {
+   "source": "/how-to-write-a-statement-of-purpose",
+   "destination": "/how-to-write-a-statement-of-purpose.html",
+   "permanent": true
+  },
+  {
+   "source": "/how-to-write-common-app-essay",
+   "destination": "/how-to-write-common-app-essay.html",
+   "permanent": true
+  },
+  {
+   "source": "/interest-form",
+   "destination": "/interest-form.html",
+   "permanent": true
+  },
+  {
+   "source": "/international-student-admissions",
+   "destination": "/international-student-admissions.html",
+   "permanent": true
+  },
+  {
+   "source": "/international-student-us-college-application-timeline",
+   "destination": "/international-student-us-college-application-timeline.html",
+   "permanent": true
+  },
+  {
+   "source": "/january-college-application-checklist",
+   "destination": "/january-college-application-checklist.html",
+   "permanent": true
+  },
+  {
+   "source": "/kelly-chan",
+   "destination": "/kelly-chan.html",
+   "permanent": true
+  },
+  {
+   "source": "/letters-of-recommendation",
+   "destination": "/letters-of-recommendation.html",
+   "permanent": true
+  },
+  {
+   "source": "/low-gpa-college-admissions",
+   "destination": "/low-gpa-college-admissions.html",
+   "permanent": true
+  },
+  {
+   "source": "/mba-application-timeline",
+   "destination": "/mba-application-timeline.html",
+   "permanent": true
+  },
+  {
+   "source": "/pt-br",
+   "destination": "/pt-br.html",
+   "permanent": true
+  },
+  {
+   "source": "/questbridge-first-generation",
+   "destination": "/questbridge-first-generation.html",
+   "permanent": true
+  },
+  {
+   "source": "/quiz",
+   "destination": "/quiz.html",
+   "permanent": true
+  },
+  {
+   "source": "/regular-decision-vs-early-decision-2",
+   "destination": "/regular-decision-vs-early-decision-2.html",
+   "permanent": true
+  },
+  {
+   "source": "/resources",
+   "destination": "/resources.html",
+   "permanent": true
+  },
+  {
+   "source": "/results",
+   "destination": "/results.html",
+   "permanent": true
+  },
+  {
+   "source": "/supplemental-essays-short-answers",
+   "destination": "/supplemental-essays-short-answers.html",
+   "permanent": true
+  },
+  {
+   "source": "/transfer-admissions",
+   "destination": "/transfer-admissions.html",
+   "permanent": true
+  },
+  {
+   "source": "/transferring-from-community-college-to-a-university",
+   "destination": "/transferring-from-community-college-to-a-university.html",
+   "permanent": true
+  },
+  {
+   "source": "/why-this-college-essay",
+   "destination": "/why-this-college-essay.html",
+   "permanent": true
+  },
+  {
+   "source": "/zh",
+   "destination": "/zh.html",
+   "permanent": true
+  },
+  {
+   "source": "/thank-you",
+   "destination": "/thank-you.html",
+   "permanent": true
+  }
+ ]
+}
