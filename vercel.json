@@ -254,6 +254,36 @@
    "source": "/thank-you",
    "destination": "/thank-you.html",
    "permanent": true
+  },
+  {
+   "source": "/how-to-transfer-to-cornell",
+   "destination": "/how-to-transfer-to-cornell.html",
+   "permanent": true
+  },
+  {
+   "source": "/how-to-transfer-to-columbia",
+   "destination": "/how-to-transfer-to-columbia.html",
+   "permanent": true
+  },
+  {
+   "source": "/how-to-transfer-to-upenn",
+   "destination": "/how-to-transfer-to-upenn.html",
+   "permanent": true
+  },
+  {
+   "source": "/how-to-transfer-to-usc",
+   "destination": "/how-to-transfer-to-usc.html",
+   "permanent": true
+  },
+  {
+   "source": "/how-to-transfer-to-vanderbilt",
+   "destination": "/how-to-transfer-to-vanderbilt.html",
+   "permanent": true
+  },
+  {
+   "source": "/letter-of-continued-interest",
+   "destination": "/letter-of-continued-interest.html",
+   "permanent": true
   }
  ]
 }
