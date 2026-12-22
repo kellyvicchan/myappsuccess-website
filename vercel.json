@@ -284,6 +284,41 @@
    "source": "/letter-of-continued-interest",
    "destination": "/letter-of-continued-interest.html",
    "permanent": true
+  },
+  {
+   "source": "/fall-2027-transfer-deadlines",
+   "destination": "/fall-2027-transfer-deadlines.html",
+   "permanent": true
+  },
+  {
+   "source": "/how-to-transfer-to-michigan",
+   "destination": "/how-to-transfer-to-michigan.html",
+   "permanent": true
+  },
+  {
+   "source": "/how-to-transfer-to-johns-hopkins",
+   "destination": "/how-to-transfer-to-johns-hopkins.html",
+   "permanent": true
+  },
+  {
+   "source": "/how-to-transfer-to-brown",
+   "destination": "/how-to-transfer-to-brown.html",
+   "permanent": true
+  },
+  {
+   "source": "/how-to-transfer-to-georgetown",
+   "destination": "/how-to-transfer-to-georgetown.html",
+   "permanent": true
+  },
+  {
+   "source": "/how-to-transfer-to-nyu",
+   "destination": "/how-to-transfer-to-nyu.html",
+   "permanent": true
+  },
+  {
+   "source": "/how-to-transfer-to-notre-dame",
+   "destination": "/how-to-transfer-to-notre-dame.html",
+   "permanent": true
   }
  ]
 }
