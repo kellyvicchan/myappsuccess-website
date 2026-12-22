@@ -166,7 +166,8 @@ footer .btn:hover{background:#f5c547}
 </style>
 
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+window.va('beforeSend', function (e) { try { if (localStorage.getItem('va-disable')) return null; } catch (x) {} return e; });</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <style>.sp-letter{margin-top:22px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:14px;padding:26px 28px}.sp-letter .tag{margin:0 0 14px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-dark)}.sp-letter p{margin:0 0 14px;font-size:17px;line-height:1.6;color:var(--ink)}.sp-letter p:last-child{margin-bottom:0}@media (max-width:560px){.sp-letter{padding:20px}}</style>
 </head>

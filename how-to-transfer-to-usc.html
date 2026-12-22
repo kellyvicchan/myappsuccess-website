@@ -166,7 +166,8 @@ footer .btn:hover{background:#f5c547}
 </style>
 
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+window.va('beforeSend', function (e) { try { if (localStorage.getItem('va-disable')) return null; } catch (x) {} return e; });</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <style>.sp-dates{width:100%;margin-top:22px;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:17px;line-height:1.45}.sp-dates th,.sp-dates td{text-align:left;vertical-align:top;padding:14px 18px;border-bottom:1px solid var(--line)}.sp-dates th{width:46%;color:var(--ink);font-weight:600}.sp-dates td{color:var(--muted)}.sp-dates tr:last-child th,.sp-dates tr:last-child td{border-bottom:0}.sp-dates-note{margin-top:12px !important;font-size:15px !important}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}@media (max-width:560px){.sp-dates{font-size:15px}.sp-dates th,.sp-dates td{padding:12px 14px}}</style>
 </head>

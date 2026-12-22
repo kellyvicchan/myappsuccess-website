@@ -319,6 +319,11 @@
    "source": "/how-to-transfer-to-notre-dame",
    "destination": "/how-to-transfer-to-notre-dame.html",
    "permanent": true
+  },
+  {
+   "source": "/dont-count-me",
+   "destination": "/dont-count-me.html",
+   "permanent": true
   }
  ]
 }
