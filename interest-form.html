@@ -29,11 +29,13 @@
 .form-group{display:flex;flex-direction:column;gap:8px;min-width:0}
 .form-group.full{grid-column:1 / -1}
 .form-group > label{font-size:15px;font-weight:700;color:var(--navy)}
-.form-group input[type=text],.form-group input[type=email],.form-group input[type=tel],.form-group select{font-family:var(--font);font-size:17px;color:var(--navy);background:var(--white);border:1.5px solid var(--border);border-radius:12px;padding:14px 16px;width:100%}
-.form-group input::placeholder{color:var(--soft)}
-.form-group input:focus,.form-group select:focus{border-color:var(--navy);outline:none;box-shadow:0 0 0 3px rgba(240,180,30,.35)}
+.form-group input[type=text],.form-group input[type=email],.form-group input[type=tel],.form-group select,.form-group textarea{font-family:var(--font);font-size:17px;color:var(--navy);background:var(--white);border:1.5px solid var(--border);border-radius:12px;padding:14px 16px;width:100%}
+.form-group input::placeholder,.form-group textarea::placeholder{color:var(--soft)}
+.opt{font-weight:500;color:var(--muted)}
+.form-group textarea{resize:vertical;min-height:96px;line-height:1.5}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--navy);outline:none;box-shadow:0 0 0 3px rgba(240,180,30,.35)}
 .form-group select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5L6 8l3.5-3.5' fill='none' stroke='%231e466e' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:14px;padding-right:44px}
-.check-group{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.check-group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .check-tile,.radio-label,.consent-row{position:relative;display:flex;align-items:center;gap:12px;border:1.5px solid var(--border);border-radius:12px;padding:14px 16px;cursor:pointer;font-size:16px;font-weight:600;color:var(--navy);background:var(--white);transition:border-color .15s ease,background .15s ease}
 .check-tile:hover,.radio-label:hover,.consent-row:hover{border-color:var(--navy)}
 .check-tile input,.radio-label input,.consent-row input{position:absolute;opacity:0;width:1px;height:1px}
@@ -54,13 +56,22 @@
 .consent-row .check-custom{margin-top:1px}
 .form-submit{margin-top:26px;text-align:center}
 .form-submit .btn{min-width:240px}
+.call-row{display:flex;align-items:center;justify-content:space-between;gap:14px 20px;flex-wrap:wrap;margin:0 0 30px;padding:16px 18px;border:1px solid var(--border);border-radius:12px;background:var(--sand,#f3eee1)}
+.call-row p{margin:0;font-size:17px;font-weight:600;color:var(--navy)}
+.call-row .btn{white-space:nowrap}
+.more-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;margin:28px 0 0;padding:16px 18px;border:1px solid #d9cfb7;border-radius:12px;background:var(--white);font-family:var(--font);font-size:16px;font-weight:600;color:var(--navy);cursor:pointer;text-align:left}
+.more-toggle:hover{border-color:var(--navy)}
+.more-toggle svg{width:14px;height:14px;flex-shrink:0;transition:transform .15s ease}
+.more-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+#more-fields[hidden]{display:none}
+.form-note{margin:12px 0 0;font-size:15px;color:var(--muted)}
 #thank-you{display:none;text-align:center;padding:12px 0}
 .ty-icon{width:56px;height:56px;margin:0 auto 18px;background:var(--gold);border-radius:14px;display:grid;place-items:center}
 .ty-icon svg{width:30px;height:30px}
 .ty-icon svg path{stroke:var(--navy)}
 #thank-you h2{margin:0;font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-0.02em}
 #thank-you p{margin:12px 0 24px;color:var(--muted);font-size:18px}
-@media (max-width:720px){.if-wrap{padding-block:24px 52px}.form-card{padding:24px 20px 28px;border-radius:20px}.form-grid,.radio-group{grid-template-columns:1fr}.check-group{grid-template-columns:1fr}.form-submit .btn{width:100%;min-width:0}}
+@media (max-width:720px){.if-wrap{padding-block:24px 52px}.form-card{padding:24px 20px 28px;border-radius:20px}.form-grid,.radio-group{grid-template-columns:1fr}.check-group{grid-template-columns:1fr}.form-submit .btn{width:100%;min-width:0}.call-row .btn{width:100%;text-align:center}}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@800&family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap">
 <style id="theme-f">
@@ -167,40 +178,50 @@ footer .btn:hover{background:#f5c547}
   <div class="wrap page-hero">
     <p class="label">Get started</p>
     <h1>Let's find your <span>right fit.</span></h1>
-    <p class="sub">Applying for the <a href="index.html#bootcamp" style="color:var(--white);text-decoration-color:var(--gold)">bootcamp</a> or interested in <a href="index.html#sessions" style="color:var(--white);text-decoration-color:var(--gold)">private sessions</a>? Tell us a little about yourself and we'll follow up within 1 business day. It takes about two minutes.</p>
+    <p class="sub">Applying for the <a href="index.html#bootcamp" style="color:var(--white);text-decoration-color:var(--gold)">bootcamp</a> or interested in <a href="index.html#sessions" style="color:var(--white);text-decoration-color:var(--gold)">private sessions</a>? Tell us a little about yourself and we'll follow up within 1 business day. It takes less than a minute.</p>
   </div>
 </section>
 <section class="if-wrap">
   <div class="wrap">
     <div class="form-card">
       <div id="form-content">
+<div class="call-row">
+          <p>Want to talk now?</p>
+          <a class="btn btn-navy" href="https://calendly.com/kellyvicchan/15min" target="_blank" rel="noopener">Book a free 15-minute call</a>
+        </div>
 <form id="interestForm">
 
-        <div class="section-label">Your Contact Info</div>
         <div class="form-grid">
-          <div class="form-group"><label>First Name *</label><input type="text" name="first_name" id="first_name" required placeholder="First name" /></div>
-          <div class="form-group"><label>Last Name *</label><input type="text" name="last_name" id="last_name" required placeholder="Last name" /></div>
-          <div class="form-group"><label>Email *</label><input type="email" name="email" id="email" required placeholder="you@email.com" /></div>
-          <div class="form-group"><label>Phone Number *</label><input type="tel" name="phone" id="phone" required placeholder="+1 (555) 000-0000" /></div>
-        </div>
-
-        <div class="section-label">About the Student</div>
-        <div class="form-grid">
+          <div class="form-group"><label for="first_name">First name *</label><input type="text" name="first_name" id="first_name" required autocomplete="given-name" placeholder="First name" /></div>
+          <div class="form-group"><label for="email">Email *</label><input type="email" name="email" id="email" required autocomplete="email" placeholder="you@email.com" /></div>
           <div class="form-group full">
-            <label>Student Grade Level *</label>
-            <select name="grade_level" required>
-              <option value="" disabled selected>Select grade level</option>
+            <label for="grade_level">I am a… *</label>
+            <select name="grade_level" id="grade_level" required>
+              <option value="" disabled selected>Select one</option>
               <option>Pre-high school</option>
               <option>Freshman</option>
               <option>Sophomore</option>
               <option>Junior</option>
               <option>Senior</option>
               <option>Graduated high school</option>
+              <option>College student (transfer applicant)</option>
+              <option>Parent / guardian</option>
             </select>
           </div>
-
           <div class="form-group full">
-            <label>Which service(s) are you interested in? *</label>
+            <label for="message">What do you need help with? <span class="opt">(optional)</span></label>
+            <textarea name="message" id="message" rows="3" maxlength="1000" placeholder="For example: my essays, my school list or a transfer application"></textarea>
+          </div>
+        </div>
+
+        <button type="button" class="more-toggle" id="moreToggle" aria-expanded="false" aria-controls="more-fields">Tell us more (optional)<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div id="more-fields" hidden>
+        <div class="section-label">More about you</div>
+        <div class="form-grid">
+          <div class="form-group"><label for="last_name">Last name</label><input type="text" name="last_name" id="last_name" autocomplete="family-name" placeholder="Last name" /></div>
+          <div class="form-group"><label for="phone">Phone number</label><input type="tel" name="phone" id="phone" autocomplete="tel" placeholder="+1 (555) 000-0000" /></div>
+          <div class="form-group full">
+            <label>Which service(s) are you interested in?</label>
             <div class="check-group">
               <label class="check-tile" id="tile-bootcamp">
                 <input type="checkbox" name="service_bootcamp" value="4-Week Bootcamp" />
@@ -223,21 +244,28 @@ footer .btn:hover{background:#f5c547}
                 </span>
                 <span>Templates &amp; Guides</span>
               </label>
+              <label class="check-tile" id="tile-transfer">
+                <input type="checkbox" name="service_transfer" value="Transfer Admissions Help" />
+                <span class="check-box">
+                  <svg viewBox="0 0 10 10" fill="none"><path d="M2 5.5l2 2 4-4" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <span>Transfer admissions help</span>
+              </label>
             </div>
           </div>
         </div>
 
         <div class="section-label">Free Consultation</div>
         <div class="form-group full">
-          <label>Are you interested in a FREE 15 minute consultation? *</label>
+          <label>Are you interested in a FREE 15 minute consultation?</label>
           <div class="radio-group row">
             <label class="radio-label" data-consult="yes">
-              <input type="radio" name="consultation" value="Yes" required />
+              <input type="radio" name="consultation" value="Yes" />
               <span class="radio-dot"></span>
               <span>Yes, I'd love a free consultation</span>
             </label>
             <label class="radio-label" data-consult="no">
-              <input type="radio" name="consultation" value="No" required />
+              <input type="radio" name="consultation" value="No" />
               <span class="radio-dot"></span>
               <span>No, just send me info</span>
             </label>
@@ -245,7 +273,7 @@ footer .btn:hover{background:#f5c547}
 
           <div class="conditional" id="time-pref-wrap">
             <div class="form-group full">
-              <label>What time of day works better for your schedule? *</label>
+              <label>What time of day works better for your schedule?</label>
               <div class="radio-group row">
                 <label class="radio-label" data-time="afternoon">
                   <input type="radio" name="time_preference" value="Afternoons" />
@@ -264,8 +292,8 @@ footer .btn:hover{background:#f5c547}
 
         <div class="section-label">How You Found Us</div>
         <div class="form-group full">
-          <label>Where did you hear about MyAppSuccess? *</label>
-          <select name="heard_about" id="heard_about" required>
+          <label for="heard_about">Where did you hear about MyAppSuccess?</label>
+          <select name="heard_about" id="heard_about">
             <option value="" disabled selected>Select an option</option>
             <option value="Referral">Referral</option>
             <option value="School">School</option>
@@ -276,10 +304,11 @@ footer .btn:hover{background:#f5c547}
 
           <div class="conditional" id="referral-wrap">
             <div class="form-group full">
-              <label>Who referred you? *</label>
+              <label>Who referred you?</label>
               <input type="text" name="referral_name" id="referral_name" placeholder="Name of person who referred you" />
             </div>
           </div>
+        </div>
         </div>
 
         <div class="divider"></div>
@@ -292,7 +321,8 @@ footer .btn:hover{background:#f5c547}
         </label>
 
         <div class="form-submit">
-          <button type="submit" class="btn btn-navy" id="submitBtn">Submit</button>
+          <button type="submit" class="btn btn-navy" id="submitBtn">Get my free plan</button>
+          <p class="form-note">We reply within 1 business day. No spam.</p>
         </div>
       </form>
       </div>
@@ -366,10 +396,8 @@ var GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwtvI0rGuOArY1M
   heardSelect.addEventListener('change', function() {
     if (this.value === 'Referral') {
       referralWrap.classList.add('show');
-      referralInput.required = true;
     } else {
       referralWrap.classList.remove('show');
-      referralInput.required = false;
       referralInput.value = '';
     }
   });
@@ -384,10 +412,9 @@ var GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwtvI0rGuOArY1M
       syncRadios('consultation');
       if (this.value === 'Yes') {
         timeWrap.classList.add('show');
-        timeRadios.forEach(function(t) { t.required = true; });
       } else {
         timeWrap.classList.remove('show');
-        timeRadios.forEach(function(t) { t.required = false; t.checked = false; });
+        timeRadios.forEach(function(t) { t.checked = false; });
         syncRadios('time_preference');
       }
     });
@@ -395,6 +422,15 @@ var GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwtvI0rGuOArY1M
 
   timeRadios.forEach(function(r) {
     r.addEventListener('change', function() { syncRadios('time_preference'); });
+  });
+
+  // ── "Tell us more (optional)" toggle ──
+  var moreToggle = document.getElementById('moreToggle');
+  var moreFields = document.getElementById('more-fields');
+  moreToggle.addEventListener('click', function() {
+    var open = this.getAttribute('aria-expanded') !== 'true';
+    this.setAttribute('aria-expanded', open ? 'true' : 'false');
+    moreFields.hidden = !open;
   });
 
   // ── Submit: send to Google Sheet, then show thank-you in page ──
@@ -416,6 +452,8 @@ var GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwtvI0rGuOArY1M
       service_bootcamp: document.getElementById('tile-bootcamp').querySelector('input').checked ? 'Yes' : 'No',
       service_private: document.getElementById('tile-private').querySelector('input').checked ? 'Yes' : 'No',
       service_templates: document.getElementById('tile-templates').querySelector('input').checked ? 'Yes' : 'No',
+      service_transfer: document.getElementById('tile-transfer').querySelector('input').checked ? 'Yes' : 'No',
+      message: document.getElementById('message').value,
       heard_about: heardSelect.value,
       referral_name: referralInput.value,
       consultation: (form.querySelector('input[name="consultation"]:checked') || {}).value || '',
@@ -435,7 +473,8 @@ var GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwtvI0rGuOArY1M
       if (payload.service_bootcamp === 'Yes') picked.push('the 4-Week Bootcamp');
       if (payload.service_private === 'Yes') picked.push('Private Sessions');
       if (payload.service_templates === 'Yes') picked.push('Templates &amp; Guides');
-      var about = picked.length === 0 ? '' : picked.length === 1 ? picked[0] : picked.length === 2 ? picked[0] + ' and ' + picked[1] : picked[0] + ', ' + picked[1] + ', and ' + picked[2];
+      if (payload.service_transfer === 'Yes') picked.push('transfer admissions help');
+      var about = picked.length <= 1 ? (picked[0] || '') : picked.length === 2 ? picked[0] + ' and ' + picked[1] : picked.slice(0, -1).join(', ') + ', and ' + picked[picked.length - 1];
       var detail = payload.service_bootcamp === 'Yes' ? 'cohort details and next steps' : 'next steps';
       document.getElementById('ty-message').innerHTML = "We've received your " + (about ? 'interest in ' + about : 'information') + '.<br>We\'ll be in touch within 1 business day with ' + detail + '.';
       document.getElementById('form-content').style.display = 'none';
@@ -446,12 +485,18 @@ var GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwtvI0rGuOArY1M
 </script>
 <script>
 // Arriving from "Apply for the bootcamp" (?interest=bootcamp) or "Book a free 15-minute intro call" (?interest=call):
-// tick the matching choices so the form starts in the right place. Fields and submission are unchanged.
+// tick the matching choices so the form starts in the right place.
 (function(){
   var want = new URLSearchParams(location.search).get('interest');
   function tick(sel){ var el = document.querySelector(sel); if (el && !el.checked) { el.checked = true; el.dispatchEvent(new Event('change', {bubbles:true})); } }
   if (want === 'bootcamp') tick('input[name="service_bootcamp"]');
   if (want === 'call') { tick('input[name="service_private"]'); tick('input[name="consultation"][value="Yes"]'); }
+  // Arriving from a transfer page (?type=transfer): preselect the transfer applicant option and tick transfer help.
+  if (new URLSearchParams(location.search).get('type') === 'transfer') {
+    var gl = document.getElementById('grade_level');
+    gl.value = 'College student (transfer applicant)';
+    tick('input[name="service_transfer"]');
+  }
 })();
 </script>
 </body>
