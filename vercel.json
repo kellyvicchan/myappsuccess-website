@@ -254,6 +254,11 @@
    "source": "/thank-you",
    "destination": "/thank-you.html",
    "permanent": true
+  },
+  {
+   "source": "/dont-count-me",
+   "destination": "/dont-count-me.html",
+   "permanent": true
   }
  ]
 }
