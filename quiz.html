@@ -598,7 +598,7 @@ window.va('beforeSend', function (e) { try { if (localStorage.getItem('va-disabl
       <a href="for-agencies.html">For Partners</a>
       <a href="index.html#faq">FAQ</a>
       <a href="contact.html">Contact</a>
-      <a class="btn" href="interest-form.html">Book a free call</a>
+      <a class="btn" href="https://calendly.com/myappsuccess">Book a free call</a>
     </nav>
   </div>
 </header>
@@ -1103,9 +1103,9 @@ window.va('beforeSend', function (e) { try { if (localStorage.getItem('va-disabl
 
     <div class="results-cta">
       <h3>Want to <span class="hl">strengthen your application?</span></h3>
-      <p>Book a private session on Leland: Kelly for transfers and extracurricular planning, Emily for financial aid, scholarships and international students. Or see everything we offer on our homepage.</p>
+      <p>Start with a free 15-minute intro call. Kelly works with transfers and extracurricular planning, and Emily with financial aid, scholarships and international students. Or see everything we offer on our homepage.</p>
       <div class="cta-buttons">
-        <a href="index.html#sessions" class="btn-cta-gold">Book a Private Session</a>
+        <a href="https://calendly.com/myappsuccess" class="btn-cta-gold">Book a free 15-minute call</a>
         <a href="index.html" class="btn-cta-outline">Back to the Homepage →</a>
       </div>
     </div>
@@ -1824,19 +1824,18 @@ async function runAnalysisForEmail() {
     : `${testScores} / ACT ${state.actComposite}`;
 
   // ── Recommendation: transfers go to Kelly, international or financial aid needs go to Emily, everyone else to the homepage ──
-  const LELAND_KELLY = 'https://www.joinleland.com/kelly-chan/college';
-  const LELAND_EMILY = 'https://www.joinleland.com/emily-chen-11';
+  const CALL_URL = 'https://calendly.com/myappsuccess';
   let recommendation_headline;
   let recommendation_description;
   if (state.appType === 'transfer') {
     recommendation_headline = 'Your next step: a private session with Kelly.';
-    recommendation_description = 'Kelly works with transfer applicants and extracurricular planning. Private sessions are booked directly on Leland: ' + LELAND_KELLY + ' . Not sure yet? Start with a free 15-minute intro call on the same page.';
+    recommendation_description = 'Kelly works with transfer applicants and extracurricular planning. Start with a free 15-minute intro call: ' + CALL_URL + ' .';
   } else if (state.origin === 'international' || (state.hooks || []).includes('low_income')) {
     recommendation_headline = 'Your next step: a private session with Emily.';
-    recommendation_description = 'Emily works with financial aid, scholarships and international students. Private sessions are booked directly on Leland: ' + LELAND_EMILY + ' . Not sure yet? Start with a free 15-minute intro call on the same page.';
+    recommendation_description = 'Emily works with financial aid, scholarships and international students. Start with a free 15-minute intro call: ' + CALL_URL + ' .';
   } else {
     recommendation_headline = 'Your next step: see how our advisors can help.';
-    recommendation_description = 'See everything MyAppSuccess offers at https://myappsuccess.com . You can also start with a free 15-minute intro call with Kelly (' + LELAND_KELLY + ') or Emily (' + LELAND_EMILY + ').';
+    recommendation_description = 'See everything MyAppSuccess offers at https://myappsuccess.com . You can also start with a free 15-minute intro call: ' + CALL_URL + ' .';
   }
 
   const templateParams = {
