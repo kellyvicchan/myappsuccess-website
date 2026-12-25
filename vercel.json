@@ -256,6 +256,21 @@
    "permanent": true
   },
   {
+   "source": "/which-cornell-college-to-transfer-to",
+   "destination": "/which-cornell-college-to-transfer-to.html",
+   "permanent": true
+  },
+  {
+   "source": "/transfer-class-planner",
+   "destination": "/transfer-class-planner.html",
+   "permanent": true
+  },
+  {
+   "source": "/deferred-college-planner",
+   "destination": "/deferred-college-planner.html",
+   "permanent": true
+  },
+  {
    "source": "/how-to-transfer-to-cornell",
    "destination": "/how-to-transfer-to-cornell.html",
    "permanent": true

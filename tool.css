@@ -1,0 +1,30 @@
+/* Shared styles for the free planning tools. Everything is scoped to .tool. Colors come from each page's theme. */
+.tool{background:#fff;padding-block:44px 60px}
+.tool .t-wrap{max-width:1100px;margin:0 auto;padding-inline:24px}
+.tool *{min-width:0}
+.tool [hidden]{display:none !important}
+.tool p{margin:0;line-height:1.55}
+.tool .m{color:var(--muted);font-size:15px;line-height:1.5}
+.tool h2,.tool h3{margin:0}.tool h3{font-size:20px;line-height:1.25;color:var(--ink)}
+.tool a:not(.b){color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:3px}
+.tool .two{display:grid;gap:30px}
+@media (min-width:860px){.tool .two{grid-template-columns:360px minmax(0,1fr)}}
+.tool form,.tool .stk{display:grid;gap:16px;align-content:start}
+.tool label.f{display:grid;gap:6px;font-weight:600}.tool label.f small{font-weight:400;font-size:14px;color:var(--muted)}
+.tool input:not([type=checkbox]),.tool select{width:100%;min-height:48px;padding:10px 12px;border:1px solid #d9cfb7;border-radius:12px;background:#fff;color:var(--ink);font:400 16px/1.3 var(--font)}
+.tool input[type=checkbox]{width:20px;height:20px;flex:none;margin:1px 0 0;accent-color:var(--ink)}
+.tool .pick{border:0;margin:0;padding:0;min-inline-size:0}.tool .pick legend{padding:0 0 4px;font-weight:600}
+.tool .pick label,.tool .ck{display:flex;gap:10px;padding:9px 0;font-size:16px;line-height:1.4}
+.tool .b{display:inline-block;min-height:46px;padding:12px 22px;border:0;border-radius:999px;background:var(--gold);color:var(--ink);font:700 16px/1.3 var(--font);text-decoration:none;cursor:pointer}
+.tool .b:hover{background:#f5c547}
+.tool .card{display:grid;gap:12px;background:var(--sand);border:1px solid var(--line);border-radius:16px;padding:20px}
+.tool .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:start;gap:10px}
+.tool .tag{padding:4px 12px;border-radius:999px;background:var(--ink);color:#fff;font-size:14px;font-weight:700}
+.tool .tag.g{background:var(--gold);color:var(--ink)}.tool .tag.x{background:#9b2f2f;color:#fff}
+.tool .crow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.4}
+.tool .crow>b{flex:none}
+.tool ul,.tool ol{margin:0;padding-left:22px;line-height:1.5}.tool li+li{margin-top:7px}
+.tool .gate{display:grid;gap:12px;background:var(--ink);color:#fff;border-radius:16px;padding:22px}
+.tool .gate h3,.tool .gate .m{color:#fff}.tool .gate .r{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.tool .gate .ck{padding:0;font-size:15px}.tool .gate .b{justify-self:start}
+.tool .t-src{margin-top:34px;border-top:1px solid var(--line);padding-top:18px}.tool .t-src summary{cursor:pointer;font-weight:600;min-height:32px}
