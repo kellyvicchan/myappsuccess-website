@@ -197,6 +197,18 @@ window.va('beforeSend', function (e) { try { if (localStorage.getItem('va-disabl
 .ob .stat span{color:var(--muted);font-size:14px}
 @media (max-width:640px){.ob .stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+
+/* "tell us what you're interested in" box */
+.ob .ask{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin:16px 0 0;max-width:860px}
+.ob .ask label{font-family:var(--serif-h,'Newsreader',Georgia,serif);font-weight:500;font-size:22px;display:block;margin-bottom:10px;color:var(--ink)}
+.ob .ask .row{display:flex;flex-wrap:wrap;gap:10px}
+.ob .ask input{flex:1 1 260px;min-width:0;background:var(--card);border:1px solid #d9cfb7;border-radius:12px;padding:10px 12px;min-height:48px;font-size:16px}
+.ob .ask input:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(240,180,30,.35);outline:0}
+.ob .ask-btn{border:0;border-radius:999px;background:var(--gold);color:var(--ink);font-weight:700;padding:0 22px;min-height:48px}
+.ob .ask-btn:hover{background:#f5c547}
+.ob .ask .fine{margin:10px 0 0;color:var(--muted);font-size:14px}
+@media (max-width:640px){.ob .ask-btn{width:100%}}
+
 /* main layout */
 .ob .main{display:grid;grid-template-columns:290px minmax(0,1fr);gap:24px;align-items:start;padding:16px 0 0}
 .ob .rail{position:sticky;top:84px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;max-height:calc(100vh - 100px);overflow:auto}
@@ -205,7 +217,7 @@ window.va('beforeSend', function (e) { try { if (localStorage.getItem('va-disabl
 .ob fieldset{border:0;padding:0;margin:14px 0 0;min-width:0}
 .ob legend,.ob .lab{font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:0;margin-bottom:8px;display:block}
 .ob .chips{display:flex;flex-wrap:wrap;gap:6px}
-.ob .chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 12px;font-size:15px;font-weight:500;display:inline-flex;gap:6px;align-items:center;min-height:36px}
+.ob .chip{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 12px;font-size:15px;font-weight:500;display:inline-flex;gap:6px;align-items:center;min-height:36px}
 .ob .chip small{color:var(--muted);font-variant-numeric:tabular-nums;font-size:13px}
 .ob .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .ob .chip[aria-pressed="true"] small{color:inherit;opacity:.85}
@@ -318,14 +330,21 @@ window.va('beforeSend', function (e) { try { if (localStorage.getItem('va-disabl
 <div class="ob-wrap">
   <div class="tabs" role="tablist" aria-label="Board">
     <button role="tab" id="tab-HS" type="button" data-board="HS">High school</button>
-    <button role="tab" id="tab-CG" type="button" data-board="CG">College and grad</button>
+    <button role="tab" id="tab-UG" type="button" data-board="UG">College</button>
+    <button role="tab" id="tab-GR" type="button" data-board="GR">Grad school</button>
   </div>
+  <form class="ask" id="ask" autocomplete="off">
+    <label for="ask-q">Tell us what you're interested in</label>
+    <div class="row"><input type="text" id="ask-q" maxlength="300" placeholder="For example: I'm a sophomore who likes biology and wants a free summer research program"><button class="ask-btn" type="submit">Find matches</button></div>
+    <p class="fine" id="ask-note" aria-live="polite">We match the words you type to the subjects, types and grades on this board. For a list built for you, book the free call.</p>
+  </form>
   <div class="stats" id="stats" aria-live="polite"></div>
 
   <div class="main">
     <aside class="rail" id="rail" aria-label="Filters">
       <div class="rail-head"><h2>Filters</h2><button class="linkbtn" id="clear" type="button">Clear all</button></div>
       <fieldset><legend>Type</legend><div class="chips" id="f-type"></div></fieldset>
+      <fieldset><legend>Subject</legend><div class="chips" id="f-subject"></div></fieldset>
       <fieldset><legend>Status</legend><div class="chips" id="f-status"></div></fieldset>
       <fieldset><label class="lab" for="f-window">Due within</label>
         <select id="f-window"><option value="0">Any time</option><option value="14">Next 2 weeks</option><option value="30">Next 30 days</option><option value="60">Next 60 days</option><option value="90">Next 90 days</option></select></fieldset>
@@ -341,7 +360,7 @@ window.va('beforeSend', function (e) { try { if (localStorage.getItem('va-disabl
         <button class="filterbtn" id="openfilters" type="button">Filters <span id="fcount"></span></button>
         <div class="search"><label class="lab" for="q" style="position:absolute;left:-9999px">Search</label><input type="search" id="q" placeholder="Search by name, sponsor or keyword" autocomplete="off"></div>
         <div class="sort"><label class="lab" for="sort" style="position:absolute;left:-9999px">Sort</label>
-          <select id="sort"><option value="deadline">Soonest deadline first</option><option value="name">Name A to Z</option><option value="type">Type</option></select></div>
+          <select id="sort"><option value="deadline">Soonest deadline first</option><option value="match">Best match first</option><option value="name">Name A to Z</option><option value="type">Type</option></select></div>
       </div>
       <p class="count" id="count" aria-live="polite">Loading listings…</p>
       <div class="active" id="active"></div>
@@ -394,9 +413,27 @@ const GROUPS=[
 const STATUS=[["ahead","Open, has a deadline"],["roll","Open, rolling"],["notyet","Not open yet"],["closed","Closed"]];
 const isOpen=r=>r.stat==="ahead"||r.stat==="roll";
 const isDate=s=>/^\d{4}-\d\d-\d\d$/.test(s||"");
-const LEVELS={HS:[["9","9th"],["10","10th"],["11","11th"],["12","12th"]],CG:[["cc","Community college"],["ug","Undergrad"],["grad","Grad student"],["recent","Recent grad"]]};
-const DEFAULT=()=>({board:"HS",q:"",types:[],status:[],win:"0",loc:"",cost:"",levels:[],sort:"deadline",shown:60});
+const LEVELS={HS:[["9","9th"],["10","10th"],["11","11th"],["12","12th"]],UG:[["cc","Community college"],["ug","Undergrad"],["recent","Recent grad"]],GR:[["grad","Grad student"],["recent","Recent grad"]]};
+// Which toggles a listing sits under. High school listings sit under HS. College and grad listings carry au ("ug", "gr" or "both");
+// when au is missing, it is worked out from the eligibility text. A listing that fits both shows under both toggles.
+const UG_RE=/undergrad|community college|college students?|college seniors?|\bseniors\b|sophomores|\bjuniors\b|first-years|freshmen|associate|college and grad|college, university|nursing students|partner institutions|HS seniors|tribal college/i;
+const GR_RE=/\bgrad students?\b|graduate students?|\bgrad and |, grad |\bgrad\/|ph\.?d|doctoral|doctorate|master'?s|\bmba\b|law students?|law school|medical students?|postdoc|professional (school|students?|degree)|graduate (school|study|degree|nursing|conservation)|LL\.M|dissertation|college and grad|medical, graduate/i;
+function boardsOf(r){
+  if(r.b==="HS") return ["HS"];
+  let au=r.au; if(!au){const u=UG_RE.test(r.l), g=GR_RE.test(r.l); au=(u&&g)||(!u&&!g)?"both":u?"ug":"gr";}
+  return au==="ug"?["UG"]:au==="gr"?["GR"]:["UG","GR"];
+}
+const onBoard=r=>r.bd.includes(state.board);
+const SUBJECTS=[["cs","Computer science and AI"],["eng","Engineering and robotics"],["math","Math and statistics"],["bio","Biology, medicine and health"],["sci","Physical sciences and environment"],["biz","Business, economics and finance"],["gov","Government, law and policy"],["intl","International affairs and languages"],["write","Writing and journalism"],["arts","Arts, design, film and performance"],["hum","History and humanities"],["soc","Social sciences, psychology and education"],["lead","Leadership and community service"],["any","Open to any subject"]];
+const STEM=["cs","eng","math","bio","sci"];
+const subjLabel=c=>(SUBJECTS.find(x=>x[0]===c)||[,c])[1];
+// each listing carries t, its subject tags; a broad STEM listing (three or more STEM tags) counts for every STEM subject
+const hasSubj=(r,c)=>r.t.includes(c)||(STEM.includes(c)&&r.t.filter(x=>STEM.includes(x)).length>=3);
+const DEFAULT=()=>({board:"HS",q:"",types:[],subjects:[],status:[],win:"0",loc:"",cost:"",levels:[],sort:"deadline",shown:60,ask:null});
 let state=DEFAULT(), DATA=[];
+const ASK_NOTE="We match the words you type to the subjects, types and grades on this board. For a list built for you, book the free call.";
+const HASH={HS:"#high-school",UG:"#college",GR:"#grad-school"};
+const fromHash=h=>h==="#high-school"?"HS":h==="#college"||h==="#college-grad"?"UG":h==="#grad-school"?"GR":"";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const today=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
@@ -405,6 +442,8 @@ const fmtD=s=>parseD(s).toLocaleDateString("en-US",{month:"short",day:"numeric",
 const daysTo=s=>Math.round((parseD(s)-today())/864e5);
 
 function derive(r){
+  r.bd=boardsOf(r);
+  r.t=Array.isArray(r.t)&&r.t.length?r.t:["any"];
   r.group=(GROUPS.find(g=>g[1].includes(r.c))||["Other"])[0];
   const n=r.dl?daysTo(r.dl):null; r.days=n;
   // x marks a listing kept off the default view: "closed" or "notyet" (y says why, op is the opening date if known)
@@ -437,10 +476,12 @@ function derive(r){
   return r;
 }
 function passes(r,skip){
-  if(r.b!==state.board) return false;
+  if(!onBoard(r)) return false;
   // only open listings show by default; closed and not-yet-open ones show when their Status tag is picked
   if(!isOpen(r)&&skip!=="status"&&!state.status.includes(r.stat)) return false;
   if(skip!=="types"&&state.types.length&&!state.types.includes(r.group)) return false;
+  if(skip!=="subjects"&&state.subjects.length&&!state.subjects.some(c=>hasSubj(r,c))) return false;
+  if(state.ask){ if(state.ask.nopaid&&r.cost==="paid") return false; if(state.ask.kwOnly&&score(r)===0) return false; }
   if(skip!=="status"&&state.status.length&&!state.status.includes(r.stat)) return false;
   if(+state.win&&!(r.stat==="ahead"&&r.days<=+state.win)) return false;
   if(state.loc&&r.loc!==state.loc) return false;
@@ -449,12 +490,60 @@ function passes(r,skip){
   if(state.q){const t=state.q.toLowerCase().split(/\s+/).filter(Boolean); if(!t.every(w=>r.hay.includes(w))) return false;}
   return true;
 }
+// how well a listing matches the picked subjects and the words typed in the interest box
+function score(r){
+  let s=0; state.subjects.forEach(c=>{ if(r.t.includes(c)) s+=3; else if(hasSubj(r,c)) s+=2; });
+  const name=r.n.toLowerCase(); (state.ask?state.ask.kw:[]).forEach(w=>{ if(name.includes(w)) s+=2; else if(r.hay.includes(w)) s+=1; });
+  return s;
+}
+const ASK_SUBJ={
+  cs:["computer science","computers","computer","coding","code","programming","software","ai","artificial intelligence","machine learning","data science","data","cybersecurity","cyber","tech","technology","apps","hackathon","hackathons"],
+  eng:["engineering","engineer","robotics","robots","robot","aerospace","mechanical","electrical","civil engineering","building things","drones"],
+  math:["math","maths","mathematics","statistics","stats","calculus","number theory","proofs"],
+  bio:["biology","bio","medicine","medical","doctor","pre-med","premed","health","healthcare","nursing","nurse","neuroscience","brain","genetics","cancer","public health","pharmacy","biotech","biomedical","veterinary","life science","life sciences"],
+  sci:["physics","chemistry","astronomy","astrophysics","space","environment","environmental","environmental science","climate","sustainability","earth science","geology","ocean","marine","energy","materials"],
+  biz:["business","finance","economics","econ","entrepreneurship","entrepreneur","startup","startups","investing","investment","marketing","accounting","consulting","banking","management","stocks"],
+  gov:["government","politics","political","political science","law","legal","lawyer","policy","civics","public service","debate","congress","pre-law","justice","advocacy"],
+  intl:["international","international relations","languages","language","abroad","diplomacy","global","foreign","chinese","spanish","arabic","korean","japanese","french","german"],
+  write:["writing","writer","journalism","journalist","poetry","poems","essay","essays","creative writing","fiction","media","communications","news","podcast"],
+  arts:["art","arts","design","film","filmmaking","music","theater","theatre","dance","acting","photography","architecture","animation","fashion","museum","museums","drawing","painting","singing"],
+  hum:["history","philosophy","literature","humanities","ethics","classics","religion"],
+  soc:["psychology","sociology","education","teaching","teacher","social work","anthropology","social science","social sciences"],
+  lead:["leadership","volunteer","volunteering","community service","activism","social impact","nonprofit"]
+};
+const ASK_TYPES=[["Scholarships",["scholarship","scholarships","money for college","pay for college"]],["Competitions and awards",["competition","competitions","contest","contests","olympiad"]],["Summer programs",["summer program","summer programs","summer camp","camp","pre-college","precollege","summer course","summer class"]],["Research",["research","lab"]],["Internships",["internship","internships","intern","work experience"]],["Fellowships",["fellowship","fellowships"]],["Leadership and mentoring",["mentor","mentorship","mentoring"]],["Study abroad",["study abroad","exchange program"]]];
+const ASK_STOP=new Set("about also another anything apply because been being best college could does doing each else ever every find from good grade great have help high interested interest into just kids know like likes liked look looking love loves make many more most much need needs opportunities opportunity other over please program programs really school should some something student students summer than that their them then there these they thing things this those very want wants what when where which while will with would year years your free freshman sophomore junior senior ninth tenth eleventh twelfth daughter child".split(" "));
+const hasTerm=(text,term)=>new RegExp("(^|[^a-z0-9])"+term.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"($|[^a-z0-9])").test(text);
+function runAsk(raw){
+  const text=raw.toLowerCase().replace(/[\u2019]/g,"'").trim(); if(!text) return;
+  let board=state.board;
+  if(/high school|high schooler|(^|[^0-9])(9|10|11|12)th|ninth|tenth|eleventh|twelfth/.test(text)) board="HS";
+  else if(/grad school|graduate school|grad student|graduate student|(^|[^a-z])phd|ph\.d|master'?s (student|program|degree)|law student|medical student|(^|[^a-z])mba/.test(text)) board="GR";
+  else if(/in college|college student|undergrad|college (freshman|sophomore|junior|senior)|university student/.test(text)) board="UG";
+  const subs=Object.keys(ASK_SUBJ).filter(c=>ASK_SUBJ[c].some(t=>hasTerm(text,t)));
+  const generic=text.replace(/(computer|data|political|social|environmental|earth|life|physical) sciences?/g," ");
+  if(hasTerm(generic,"stem")) STEM.forEach(c=>{if(!subs.includes(c)) subs.push(c)});
+  else if(hasTerm(generic,"science")||hasTerm(generic,"sciences")) ["bio","sci"].forEach(c=>{if(!subs.includes(c)) subs.push(c)});
+  const types=ASK_TYPES.filter(([g,terms])=>terms.some(t=>hasTerm(text,t))).map(x=>x[0]);
+  const levels=[];
+  if(board==="HS") [["9",/freshman|(^|[^0-9])9th|ninth/],["10",/sophomore|10th|tenth/],["11",/junior|11th|eleventh/],["12",/senior|12th|twelfth/]].forEach(([g,re])=>{if(re.test(text)) levels.push(g)});
+  const nopaid=/(^|[^a-z])free($|[^a-z])|no cost|can'?t afford|cannot afford|low[- ]income|affordable/.test(text);
+  const used=new Set([].concat(...subs.map(c=>ASK_SUBJ[c]||[]),...ASK_TYPES.map(x=>x[1])).join(" ").split(" "));
+  const kw=[...new Set(text.split(/[^a-z0-9]+/).filter(w=>w.length>=4&&!ASK_STOP.has(w)&&!used.has(w)))].slice(0,8);
+  if(!subs.length&&!types.length&&!kw.length){ $("ask-note").textContent="We couldn't match that yet. Try naming a subject, such as biology, business or writing."; return; }
+  state.board=board; state.subjects=subs; state.types=types; state.levels=levels; state.q=""; state.status=[]; state.shown=60; state.sort="match";
+  state.ask={text:raw.trim(),kw,nopaid,kwOnly:!subs.length&&!types.length};
+  const parts=[]; if(subs.length) parts.push(subs.map(subjLabel).join(", ")); if(types.length) parts.push(types.join(", "));
+  if(levels.length) parts.push(levels.map(g=>g+"th grade").join(", ")); if(nopaid) parts.push("nothing that charges tuition");
+  $("ask-note").textContent=(parts.length?"We matched: "+parts.join(" · ")+". ":"We searched for your words. ")+"Change any filter to adjust, or book the free call for a list built for you.";
+  render();
+}
 function chipRow(el,items,key){
   el.innerHTML=items.map(([v,label,n])=>`<button type="button" class="chip" data-v="${esc(v)}" aria-pressed="${state[key].includes(v)}">${esc(label)}${n===undefined?"":` <small>${n}</small>`}</button>`).join("");
   el.onclick=e=>{const b=e.target.closest(".chip"); if(!b) return; const v=b.dataset.v, a=state[key]; const i=a.indexOf(v); i<0?a.push(v):a.splice(i,1); state.shown=60; render();};
 }
 function render(){
-  const board=DATA.filter(r=>r.b===state.board&&(r.stat==="ahead"||r.stat==="roll"));
+  const board=DATA.filter(r=>onBoard(r)&&isOpen(r));
   document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.board===state.board));
   // stats for the whole board
   const ahead=board.filter(r=>r.stat==="ahead");
@@ -462,10 +551,11 @@ function render(){
     .map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join("");
   // filter controls with counts
   chipRow($("f-type"),GROUPS.map(([g])=>[g,g,DATA.filter(r=>r.group===g&&passes(r,"types")).length]).filter(x=>board.some(r=>r.group===x[0])),"types");
+  chipRow($("f-subject"),SUBJECTS.map(([v,l])=>[v,l,DATA.filter(r=>hasSubj(r,v)&&passes(r,"subjects")).length]).filter(x=>x[2]>0||state.subjects.includes(x[0])),"subjects");
   chipRow($("f-status"),STATUS.map(([v,l])=>[v,l,DATA.filter(r=>r.stat===v&&passes(r,"status")).length]),"status");
   $("lg-grade").textContent=state.board==="HS"?"Grade":"Level";
   chipRow($("f-grade"),LEVELS[state.board].map(([v,l])=>[v,l]),"levels");
-  const locs=[...new Set(DATA.filter(r=>r.b===state.board).map(r=>r.loc))]; const fixed=["NY","Online","National or multiple sites"].filter(x=>locs.includes(x));
+  const locs=[...new Set(DATA.filter(onBoard).map(r=>r.loc))]; const fixed=["NY","Online","National or multiple sites"].filter(x=>locs.includes(x));
   const rest=locs.filter(x=>!fixed.includes(x)).sort();
   if(state.loc&&!locs.includes(state.loc)) state.loc="";
   $("f-loc").innerHTML=`<option value="">Anywhere</option>`+[...fixed,...rest].map(x=>`<option value="${esc(x)}">${esc(x==="NY"?"New York":x)}</option>`).join("");
@@ -476,13 +566,15 @@ function render(){
   const rank={ahead:0,roll:1,notyet:2,closed:3};
   if(state.sort==="name") rows.sort((a,b)=>a.n.localeCompare(b.n));
   else if(state.sort==="type") rows.sort((a,b)=>a.group.localeCompare(b.group)||a.n.localeCompare(b.n));
+  else if(state.sort==="match") rows.sort((a,b)=>score(b)-score(a)||rank[a.stat]-rank[b.stat]||(a.stat==="ahead"&&b.stat==="ahead"?a.days-b.days:0)||a.n.localeCompare(b.n));
   else rows.sort((a,b)=>rank[a.stat]-rank[b.stat]||(a.stat==="ahead"?a.days-b.days:0)||a.n.localeCompare(b.n));
   const hidden=DATA.filter(r=>!isOpen(r)&&!state.status.includes(r.stat)&&passes(r,"status")).length;
   const extra=state.status.some(v=>v==="notyet"||v==="closed");
   $("count").textContent=(extra?rows.length+" listings shown":rows.length+" of "+board.length+" open listings")+(hidden?" · "+hidden+" more "+(hidden===1?"is":"are")+" closed or not open yet (pick a Status tag to see "+(hidden===1?"it":"them")+")":"");
   const tags=[];
   state.status.forEach(v=>tags.push(["status",v,(STATUS.find(x=>x[0]===v)||[,v])[1]]));
-  state.types.forEach(v=>tags.push(["types",v,v])); state.levels.forEach(v=>tags.push(["levels",v,(LEVELS[state.board].find(x=>x[0]===v)||[,v])[1]]));
+  if(state.ask) tags.push(["ask","","Matched to: \u201c"+short(state.ask.text,48)+"\u201d"]);
+  state.types.forEach(v=>tags.push(["types",v,v])); state.subjects.forEach(v=>tags.push(["subjects",v,subjLabel(v)])); state.levels.forEach(v=>tags.push(["levels",v,(LEVELS[state.board].find(x=>x[0]===v)||[,v])[1]]));
   if(+state.win) tags.push(["win","","Due within "+state.win+" days"]); if(state.loc) tags.push(["loc","",state.loc==="NY"?"New York":state.loc]);
   if(state.cost) tags.push(["cost","",$("f-cost").selectedOptions[0].textContent]); if(state.q) tags.push(["q","","“"+state.q+"”"]);
   $("active").innerHTML=tags.map(([k,v,l])=>`<button type="button" data-k="${k}" data-v="${esc(v)}" aria-label="Remove filter ${esc(l)}">${esc(l)} ✕</button>`).join("");
@@ -512,23 +604,25 @@ function openDetail(g){
     <div class="card-top"><span class="cat">${esc(r.c)}</span><span class="pill ${r.pill[0]}">${esc(r.pill[1])}</span></div>
     <h2 id="d-title">${esc(r.n)}</h2><p class="org" style="margin:0">${esc(r.o)}</p>
     <p>${esc(r.w)}</p>
-    <dl class="facts">${why?row(why[0],why[1]):""}${row("Deadline",dl)}${row(r.cost==="award"?"Award":"Cost",r.co)}${row("Financial aid",r.a==="Y"?"Yes":r.a==="N"?"No":"")}${row("Who can apply",r.l)}${row("Where",where(r)+(r.si&&r.si!=="N/A"?" · "+r.si:""))}${row("Format",r.f==="varies"?"":r.f)}${row("Dates",r.d)}${row("Eligibility",r.e)}${row("Selectivity",r.s==="Not published"?"":r.s)}</dl>
+    <dl class="facts">${why?row(why[0],why[1]):""}${row("Deadline",dl)}${row(r.cost==="award"?"Award":"Cost",r.co)}${row("Financial aid",r.a==="Y"?"Yes":r.a==="N"?"No":"")}${row("Who can apply",r.l)}${row("Subjects",r.t.map(subjLabel).join("; "))}${row("Where",where(r)+(r.si&&r.si!=="N/A"?" · "+r.si:""))}${row("Format",r.f==="varies"?"":r.f)}${row("Dates",r.d)}${row("Eligibility",r.e)}${row("Selectivity",r.s==="Not published"?"":r.s)}</dl>
     <div class="acts"><a class="btn primary" href="${esc(r.u)}" target="_blank" rel="noopener">Open the official page</a><a class="btn" href="https://calendly.com/myappsuccess">Book a free 15-minute call</a></div>
     <p class="fine">${isDate(r.v)?"Checked on the official page "+esc(fmtD(r.v)):"Not yet confirmed on the official page"}. Official link: ${esc(r.u)}</p>`;
   $("detail").showModal();
 }
 function closeSheet(){ $("rail").classList.remove("open"); document.querySelector(".ob-scrim")?.remove(); }
 function wire(){
-  document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{state.board=b.dataset.board;state.levels=[];state.shown=60;try{history.replaceState(null,"",b.dataset.board==="HS"?"#high-school":"#college-grad")}catch(e){}render();});
+  document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{state.board=b.dataset.board;state.levels=[];state.shown=60;try{history.replaceState(null,"",HASH[b.dataset.board])}catch(e){}render();});
   $("q").oninput=e=>{state.q=e.target.value.trim();state.shown=60;render();};
   $("sort").onchange=e=>{state.sort=e.target.value;render();};
   $("f-window").onchange=e=>{state.win=e.target.value;state.shown=60;render();};
   $("f-loc").onchange=e=>{state.loc=e.target.value;state.shown=60;render();};
   $("f-cost").onchange=e=>{state.cost=e.target.value;state.shown=60;render();};
-  $("clear").onclick=()=>{const b=state.board;state=DEFAULT();state.board=b;render();};
+  $("clear").onclick=()=>{const b=state.board;state=DEFAULT();state.board=b;$("ask-q").value="";$("ask-note").textContent=ASK_NOTE;render();};
+  $("ask").onsubmit=e=>{e.preventDefault();runAsk($("ask-q").value);};
   $("loadmore").onclick=()=>{state.shown+=60;render();};
   $("active").onclick=e=>{const b=e.target.closest("button"); if(!b) return; const k=b.dataset.k;
-    if(k==="types"||k==="levels"||k==="status") state[k]=state[k].filter(v=>v!==b.dataset.v); else if(k==="win") state.win="0"; else state[k]=""; render();};
+    if(k==="types"||k==="levels"||k==="status"||k==="subjects") state[k]=state[k].filter(v=>v!==b.dataset.v);
+    else if(k==="ask"){state.ask=null; if(state.sort==="match") state.sort="deadline"; $("ask-q").value=""; $("ask-note").textContent=ASK_NOTE;} else if(k==="win") state.win="0"; else state[k]=""; render();};
   $("grid").onclick=e=>{const c=e.target.closest(".card"); if(c) openDetail(c.dataset.g);};
   $("openfilters").onclick=()=>{$("rail").classList.add("open"); const s=document.createElement("div"); s.className="ob-scrim"; s.onclick=closeSheet; document.body.appendChild(s);};
   $("apply").onclick=closeSheet;
@@ -537,11 +631,12 @@ function wire(){
     if(e.target.tagName==="DIALOG") e.target.close();
   });
   document.addEventListener("keydown",e=>{if(e.key==="Escape") closeSheet();});
-  addEventListener("hashchange",()=>{const h=location.hash; if(h==="#college-grad"&&state.board!=="CG"){state.board="CG";render();} if(h==="#high-school"&&state.board!=="HS"){state.board="HS";render();}});
+  addEventListener("hashchange",()=>{const b=fromHash(location.hash); if(b&&state.board!==b){state.board=b;state.levels=[];render();}});
 }
 async function start(saved){
   if(saved&&saved.board) state=Object.assign(DEFAULT(),saved);
-  else if(location.hash==="#college-grad") state.board="CG";
+  else if(fromHash(location.hash)) state.board=fromHash(location.hash);
+  if(!LEVELS[state.board]){state.board="UG";state.levels=[];} // older saved views used one combined college and grad board
   wire();
   try{
     const res=await fetch("/opportunities/data.json"); if(!res.ok) throw new Error(res.status);
