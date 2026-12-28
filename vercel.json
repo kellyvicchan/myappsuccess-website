@@ -339,6 +339,21 @@
    "source": "/dont-count-me",
    "destination": "/dont-count-me.html",
    "permanent": true
+  },
+  {
+   "source": "/opportunities",
+   "destination": "/opportunities/",
+   "permanent": true
+  },
+  {
+   "source": "/opportunity-board",
+   "destination": "/opportunities/",
+   "permanent": true
+  },
+  {
+   "source": "/opportunity-board.html",
+   "destination": "/opportunities/",
+   "permanent": true
   }
  ]
 }

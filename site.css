@@ -39,7 +39,7 @@ h1,h2,h3{text-wrap:balance}
 .nav .btn{padding:11px 16px;font-size:16px}
 .nav .btn:hover{color:var(--navy) !important;background:#f5c547;text-decoration:none}
 .menu-btn{display:none;background:var(--navy);border:none;color:var(--white);font-family:var(--font);font-size:16px;font-weight:600;padding:10px 16px;border-radius:10px;cursor:pointer}
-@media (max-width:1020px){
+@media (max-width:1100px){
   .menu-btn{display:block}
   .nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--blue-light);border-top:1px solid rgba(30,70,110,.12);box-shadow:var(--shadow-lift);flex-direction:column;align-items:flex-start;gap:0;padding:8px 24px 20px;max-height:calc(100vh - 80px);overflow:auto}
   .nav.open{display:flex}
@@ -55,10 +55,10 @@ h1,h2,h3{text-wrap:balance}
 .nav-sub{display:none;position:absolute;top:calc(100% + 16px);left:-14px;min-width:230px;background:var(--white);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-lift);padding:8px;z-index:70}
 .nav-sub::before{content:"";position:absolute;left:0;right:0;top:-18px;height:18px}
 .nav-dd.open .nav-sub{display:block}
-@media (hover:hover) and (min-width:1021px){.nav-dd:hover .nav-sub{display:block}}
+@media (hover:hover) and (min-width:1101px){.nav-dd:hover .nav-sub{display:block}}
 .nav .nav-sub a{display:block;padding:10px 12px;border-radius:9px;white-space:nowrap}
 .nav .nav-sub a:hover{background:var(--blue-light);text-decoration:none}
-@media (max-width:1020px){
+@media (max-width:1100px){
   .nav-dd{width:100%}
   .nav-dd-btn{width:100%;padding:12px 0;border-bottom:1px solid var(--border);cursor:default}
   .nav-dd-btn svg{display:none}
@@ -108,3 +108,7 @@ h1,h2,h3{text-wrap:balance}
 .fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--navy);outline:none;box-shadow:0 0 0 3px rgba(240,180,30,.35)}
 .fld select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5L6 8l3.5-3.5' fill='none' stroke='%231e466e' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:14px;padding-right:44px}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none !important}}
+
+/* nav labels stay on one line; a little tighter on mid-size screens */
+.nav a,.nav-dd-btn{white-space:nowrap}
+@media (min-width:1101px) and (max-width:1240px){.nav{gap:15px}}

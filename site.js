@@ -12,7 +12,7 @@
   if (dd) {
     var db = dd.querySelector('.nav-dd-btn');
     function set(o){ dd.classList.toggle('open', o); db.setAttribute('aria-expanded', o ? 'true' : 'false'); }
-    db.addEventListener('click', function(e){ if (window.matchMedia('(max-width:1020px)').matches) return; e.stopPropagation(); set(!dd.classList.contains('open')); });
+    db.addEventListener('click', function(e){ if (window.matchMedia('(max-width:1100px)').matches) return; e.stopPropagation(); set(!dd.classList.contains('open')); });
     document.addEventListener('click', function(e){ if (!dd.contains(e.target)) set(false); });
     document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && dd.classList.contains('open')) { set(false); db.focus(); } });
   }
