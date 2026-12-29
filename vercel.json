@@ -1,6 +1,16 @@
 {
  "redirects": [
   {
+   "source": "/opportunities/nyc-dycd-ladders-for-leaders/",
+   "destination": "/opportunities/nyc-ladders-for-leaders/",
+   "permanent": true
+  },
+  {
+   "source": "/opportunities/chci-congressional-internship-program/",
+   "destination": "/opportunities/chci-congressional-internship-fall-2027/",
+   "permanent": true
+  },
+  {
    "source": "/form.html",
    "destination": "/",
    "permanent": false
