@@ -209,6 +209,22 @@ window.va('beforeSend', function (e) { try { if (localStorage.getItem('va-disabl
 .ob .ask .fine{margin:10px 0 0;color:var(--muted);font-size:14px}
 @media (max-width:640px){.ob .ask-btn{width:100%}}
 
+
+/* filter groups: student level first, longer groups expand and collapse */
+.ob .grp{border-top:1px solid var(--line);padding:12px 0 2px}
+.ob .rail-head+.grp{border-top:0;padding-top:4px}
+.ob .grp-h,.ob .grp summary{font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);display:block;margin:0 0 8px}
+.ob .grp summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:32px;margin:0}
+.ob .grp summary::-webkit-details-marker{display:none}
+.ob .grp summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg) translateY(-2px);transition:transform .15s}
+.ob .grp[open] summary::after{transform:rotate(-135deg) translate(-2px,-1px)}
+.ob .grp[open] summary{margin-bottom:8px}
+.ob .grp summary .n{font-size:12px;text-transform:none;letter-spacing:0;font-weight:700;color:var(--ink);background:var(--accent-soft);border:1px solid #f3dc9a;border-radius:999px;padding:1px 8px}
+.ob .grp summary .n:empty{display:none}
+.ob #f-board .chip{font-weight:600}
+.ob a.card{text-decoration:none}
+.ob .ob-note a{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:3px}
+
 /* main layout */
 .ob .main{display:grid;grid-template-columns:290px minmax(0,1fr);gap:24px;align-items:start;padding:16px 0 0}
 .ob .rail{position:sticky;top:84px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;max-height:calc(100vh - 100px);overflow:auto}
@@ -273,6 +289,25 @@ window.va('beforeSend', function (e) { try { if (localStorage.getItem('va-disabl
 .ob-dlg .btn.primary:hover{background:#f5c547;border-color:#f5c547}
 .ob-dlg .fine{color:var(--muted);font-size:14px;overflow-wrap:anywhere}
 
+
+
+/* "Email me this listing" form inside the detail view */
+.ob-dlg .jump{align-self:flex-start;background:none;border:0;padding:2px 0;font:700 15px var(--font);color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:3px;cursor:pointer}
+
+.ob-dlg .mail{border-top:1px solid var(--line);padding-top:14px;margin-top:4px}
+.ob-dlg .mail label[for]{display:block;font-weight:700;font-size:17px;margin-bottom:8px}
+.ob-dlg .mail .row{display:flex;flex-wrap:wrap;gap:10px}
+.ob-dlg .mail input[type=email]{flex:1 1 240px;min-width:0;min-height:46px;border:1px solid #d9cfb7;border-radius:12px;padding:10px 12px;font:400 16px var(--font);color:var(--ink);background:#fff}
+.ob-dlg .mail input[type=email]:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(240,180,30,.35);outline:0}
+.ob-dlg .mail button{border:1.5px solid var(--ink);background:var(--ink);color:#fff;border-radius:999px;padding:0 20px;min-height:46px;font:700 16px var(--font);cursor:pointer}
+.ob-dlg .mail button:disabled{opacity:.7;cursor:default}
+.ob-dlg .mail .chk{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:15px;color:var(--muted)}
+.ob-dlg .mail .chk input{width:18px;height:18px;margin:0;accent-color:#17375a}
+.ob-dlg .mail .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.ob-dlg .mail .m-msg{margin-top:8px;color:var(--ink)}
+.ob-dlg .mail .m-msg:empty{display:none}
+@media (max-width:640px){.ob-dlg .mail button{width:100%}}
+
 /* tablet and phone: filters become a slide-up sheet (above the sticky site header) */
 .ob .sheet-only,.ob .apply{display:none}
 @media (max-width:1023px){
@@ -328,11 +363,6 @@ window.va('beforeSend', function (e) { try { if (localStorage.getItem('va-disabl
 </section>
 <section class="ob" aria-label="Opportunity board">
 <div class="ob-wrap">
-  <div class="tabs" role="tablist" aria-label="Board">
-    <button role="tab" id="tab-HS" type="button" data-board="HS">High school</button>
-    <button role="tab" id="tab-UG" type="button" data-board="UG">College</button>
-    <button role="tab" id="tab-GR" type="button" data-board="GR">Grad school</button>
-  </div>
   <form class="ask" id="ask" autocomplete="off">
     <label for="ask-q">Tell us what you're interested in</label>
     <div class="row"><input type="text" id="ask-q" maxlength="300" placeholder="For example: I'm a sophomore who likes biology and wants a free summer research program"><button class="ask-btn" type="submit">Find matches</button></div>
@@ -343,15 +373,21 @@ window.va('beforeSend', function (e) { try { if (localStorage.getItem('va-disabl
   <div class="main">
     <aside class="rail" id="rail" aria-label="Filters">
       <div class="rail-head"><h2>Filters</h2><button class="linkbtn" id="clear" type="button">Clear all</button></div>
-      <fieldset><legend>Type</legend><div class="chips" id="f-type"></div></fieldset>
-      <fieldset><legend>Subject</legend><div class="chips" id="f-subject"></div></fieldset>
-      <fieldset><legend>Status</legend><div class="chips" id="f-status"></div></fieldset>
-      <fieldset><label class="lab" for="f-window">Due within</label>
-        <select id="f-window"><option value="0">Any time</option><option value="14">Next 2 weeks</option><option value="30">Next 30 days</option><option value="60">Next 60 days</option><option value="90">Next 90 days</option></select></fieldset>
-      <fieldset id="fs-grade"><legend id="lg-grade">Grade</legend><div class="chips" id="f-grade"></div></fieldset>
-      <fieldset><label class="lab" for="f-loc">Location</label><select id="f-loc"></select></fieldset>
-      <fieldset><label class="lab" for="f-cost">Cost</label>
-        <select id="f-cost"><option value="">Any</option><option value="award">Gives award money</option><option value="free">Free to attend</option><option value="stipend">Pays a stipend</option><option value="paid">Charges tuition or a fee</option></select></fieldset>
+      <div class="grp grp-fixed"><div class="grp-h">Student</div>
+        <div class="chips" id="f-board" role="group" aria-label="Student">
+          <button type="button" class="chip" data-board="HS" aria-pressed="true">High school</button>
+          <button type="button" class="chip" data-board="UG" aria-pressed="false">College</button>
+          <button type="button" class="chip" data-board="GR" aria-pressed="false">Grad school</button>
+        </div></div>
+      <details class="grp" open><summary>Type <span class="n" id="n-type"></span></summary><div class="chips" id="f-type"></div></details>
+      <details class="grp"><summary>Subject <span class="n" id="n-subject"></span></summary><div class="chips" id="f-subject"></div></details>
+      <details class="grp"><summary><span id="lg-grade">Grade</span> <span class="n" id="n-grade"></span></summary><div class="chips" id="f-grade"></div></details>
+      <details class="grp"><summary>Status <span class="n" id="n-status"></span></summary><div class="chips" id="f-status"></div></details>
+      <div class="grp grp-fixed"><label class="grp-h" for="f-window">Due within</label>
+        <select id="f-window"><option value="0">Any time</option><option value="14">Next 2 weeks</option><option value="30">Next 30 days</option><option value="60">Next 60 days</option><option value="90">Next 90 days</option></select></div>
+      <div class="grp grp-fixed"><label class="grp-h" for="f-loc">Location</label><select id="f-loc"></select></div>
+      <div class="grp grp-fixed"><label class="grp-h" for="f-cost">Cost</label>
+        <select id="f-cost"><option value="">Any</option><option value="award">Gives award money</option><option value="free">Free to attend</option><option value="stipend">Pays a stipend</option><option value="paid">Charges tuition or a fee</option></select></div>
       <div class="apply"><button id="apply" type="button">Show results</button></div>
     </aside>
 
@@ -368,11 +404,11 @@ window.va('beforeSend', function (e) { try { if (localStorage.getItem('va-disabl
       <button class="loadmore" id="loadmore" type="button" hidden>Show more</button>
     </section>
   </div>
+  <p class="ob-note"><a href="/opportunities/all/">Browse all opportunities A to Z</a></p>
   <p class="ob-note">Deadlines and amounts come from each sponsor's official page on the date shown in the listing. Always confirm on the official page before applying.</p>
 </div>
 </section>
 </main>
-<dialog id="detail" class="ob-dlg" aria-labelledby="d-title"><div class="dlg" id="d-body"></div></dialog>
 <footer class="panel navy">
   <div class="wrap">
     <div class="foot" id="foot">
@@ -544,7 +580,7 @@ function chipRow(el,items,key){
 }
 function render(){
   const board=DATA.filter(r=>onBoard(r)&&isOpen(r));
-  document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.board===state.board));
+  document.querySelectorAll("#f-board .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.board===state.board));
   // stats for the whole board
   const ahead=board.filter(r=>r.stat==="ahead");
   $("stats").innerHTML=[[board.length,"open now on this board"],[ahead.length,"with a deadline ahead"],[ahead.filter(r=>r.days<=30).length,"due in the next 30 days"],[board.filter(r=>r.group==="Scholarships").length,"scholarships open now"]]
@@ -570,7 +606,8 @@ function render(){
   else rows.sort((a,b)=>rank[a.stat]-rank[b.stat]||(a.stat==="ahead"?a.days-b.days:0)||a.n.localeCompare(b.n));
   const hidden=DATA.filter(r=>!isOpen(r)&&!state.status.includes(r.stat)&&passes(r,"status")).length;
   const extra=state.status.some(v=>v==="notyet"||v==="closed");
-  $("count").textContent=(extra?rows.length+" listings shown":rows.length+" of "+board.length+" open listings")+(hidden?" · "+hidden+" more "+(hidden===1?"is":"are")+" closed or not open yet (pick a Status tag to see "+(hidden===1?"it":"them")+")":"");
+  const lvl={HS:"high school",UG:"college",GR:"grad school"}[state.board];
+  $("count").textContent=(extra?rows.length+" "+lvl+" listings shown":rows.length+" of "+board.length+" open "+lvl+" listings")+(hidden?" · "+hidden+" more "+(hidden===1?"is":"are")+" closed or not open yet (pick a Status tag to see "+(hidden===1?"it":"them")+")":"");
   const tags=[];
   state.status.forEach(v=>tags.push(["status",v,(STATUS.find(x=>x[0]===v)||[,v])[1]]));
   if(state.ask) tags.push(["ask","","Matched to: \u201c"+short(state.ask.text,48)+"\u201d"]);
@@ -579,39 +616,26 @@ function render(){
   if(state.cost) tags.push(["cost","",$("f-cost").selectedOptions[0].textContent]); if(state.q) tags.push(["q","","“"+state.q+"”"]);
   $("active").innerHTML=tags.map(([k,v,l])=>`<button type="button" data-k="${k}" data-v="${esc(v)}" aria-label="Remove filter ${esc(l)}">${esc(l)} ✕</button>`).join("");
   $("fcount").textContent=tags.length?"("+tags.length+")":"";
+  [["n-type",state.types],["n-subject",state.subjects],["n-status",state.status],["n-grade",state.levels]].forEach(([id,v])=>{const el=$(id); if(el) el.textContent=v.length?v.length+" picked":"";});
   const page=rows.slice(0,state.shown);
   $("grid").innerHTML=page.length?page.map(card).join(""):`<div class="empty"><p><b>No listings match these filters.</b></p><p>Try removing a filter or clearing the search.</p></div>`;
   $("loadmore").hidden=rows.length<=state.shown; $("loadmore").textContent="Show more ("+(rows.length-state.shown)+" left)";
+  try{sessionStorage.setItem("ob-state",JSON.stringify(state))}catch(e){}
 }
 function where(r){return r.ci==="Online"?"Online":r.ci==="National"?"National":/^[A-Z]{2}$/.test(r.st)?(r.ci==="Multiple"?r.st+" (multiple sites)":r.ci+", "+r.st):r.ci==="Multiple"?"Multiple sites":r.ci}
 function short(s,n){return s.length>n?s.slice(0,n-1).trimEnd()+"…":s}
 function card(r){
   const last=r.ds==="2026 date, 2027 TBA";
   const dl=r.stat==="ahead"?fmtD(r.dl):r.stat==="closed"?(r.dl?(last?"Last cycle: "+fmtD(r.dl):fmtD(r.dl)+" (passed)"):"Closed"):r.stat==="notyet"?(r.dl?(last?"Last cycle: "+fmtD(r.dl):fmtD(r.dl)):"Not posted yet"):"Rolling, no fixed deadline";
-  return `<button type="button" class="card" data-g="${esc(r.g)}">
+  return `<a class="card" href="/opportunities/${encodeURIComponent(r.g)}/">
     <div class="card-top"><span class="cat">${esc(r.c)}</span><span class="pill ${r.pill[0]}">${esc(r.pill[1])}</span></div>
     <h3>${esc(r.n)}</h3><p class="org">${esc(short(r.o,90))}</p>
     <dl class="facts"><dt>Deadline</dt><dd class="date">${esc(dl)}</dd><dt>${r.cost==="award"?"Award":"Cost"}</dt><dd>${esc(short(r.co.replace(/^Award:\s*/,""),110))}</dd><dt>Who</dt><dd>${esc(short(r.l,80))}</dd><dt>Where</dt><dd>${esc(where(r))}</dd></dl>
-    <span class="more">See eligibility and link</span></button>`;
-}
-function openDetail(g){
-  const r=DATA.find(x=>x.g===g); if(!r) return;
-  const last=r.ds==="2026 date, 2027 TBA";
-  const dl=r.dl?fmtD(r.dl)+(last?" (last cycle; 2027 date not posted)":r.stat==="closed"?" (passed for this cycle)":""):(r.stat==="notyet"?"2027 date not posted yet":r.stat==="closed"?"":"Rolling, no fixed deadline");
-  const why=r.stat==="closed"?["Why it is closed",r.y||"The deadline has passed for this cycle."]:r.stat==="notyet"?["Why it is not open yet",r.y||"Applications are not open yet."]:null;
-  const row=(k,v)=>v&&v!=="N/A"?`<dt>${k}</dt><dd>${esc(v)}</dd>`:"";
-  $("d-body").innerHTML=`<button class="x" type="button" data-close aria-label="Close">✕</button>
-    <div class="card-top"><span class="cat">${esc(r.c)}</span><span class="pill ${r.pill[0]}">${esc(r.pill[1])}</span></div>
-    <h2 id="d-title">${esc(r.n)}</h2><p class="org" style="margin:0">${esc(r.o)}</p>
-    <p>${esc(r.w)}</p>
-    <dl class="facts">${why?row(why[0],why[1]):""}${row("Deadline",dl)}${row(r.cost==="award"?"Award":"Cost",r.co)}${row("Financial aid",r.a==="Y"?"Yes":r.a==="N"?"No":"")}${row("Who can apply",r.l)}${row("Subjects",r.t.map(subjLabel).join("; "))}${row("Where",where(r)+(r.si&&r.si!=="N/A"?" · "+r.si:""))}${row("Format",r.f==="varies"?"":r.f)}${row("Dates",r.d)}${row("Eligibility",r.e)}${row("Selectivity",r.s==="Not published"?"":r.s)}</dl>
-    <div class="acts"><a class="btn primary" href="${esc(r.u)}" target="_blank" rel="noopener">Open the official page</a><a class="btn" href="https://calendly.com/myappsuccess">Book a free 15-minute call</a></div>
-    <p class="fine">${isDate(r.v)?"Checked on the official page "+esc(fmtD(r.v)):"Not yet confirmed on the official page"}. Official link: ${esc(r.u)}</p>`;
-  $("detail").showModal();
+    <span class="more">See details and how to apply</span></a>`;
 }
 function closeSheet(){ $("rail").classList.remove("open"); document.querySelector(".ob-scrim")?.remove(); }
 function wire(){
-  document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{state.board=b.dataset.board;state.levels=[];state.shown=60;try{history.replaceState(null,"",HASH[b.dataset.board])}catch(e){}render();});
+  document.querySelectorAll("#f-board .chip").forEach(b=>b.onclick=()=>{state.board=b.dataset.board;state.levels=[];state.shown=60;try{history.replaceState(null,"",HASH[b.dataset.board])}catch(e){}render();});
   $("q").oninput=e=>{state.q=e.target.value.trim();state.shown=60;render();};
   $("sort").onchange=e=>{state.sort=e.target.value;render();};
   $("f-window").onchange=e=>{state.win=e.target.value;state.shown=60;render();};
@@ -623,28 +647,29 @@ function wire(){
   $("active").onclick=e=>{const b=e.target.closest("button"); if(!b) return; const k=b.dataset.k;
     if(k==="types"||k==="levels"||k==="status"||k==="subjects") state[k]=state[k].filter(v=>v!==b.dataset.v);
     else if(k==="ask"){state.ask=null; if(state.sort==="match") state.sort="deadline"; $("ask-q").value=""; $("ask-note").textContent=ASK_NOTE;} else if(k==="win") state.win="0"; else state[k]=""; render();};
-  $("grid").onclick=e=>{const c=e.target.closest(".card"); if(c) openDetail(c.dataset.g);};
   $("openfilters").onclick=()=>{$("rail").classList.add("open"); const s=document.createElement("div"); s.className="ob-scrim"; s.onclick=closeSheet; document.body.appendChild(s);};
   $("apply").onclick=closeSheet;
-  document.addEventListener("click",e=>{
-    if(e.target.closest("[data-close]")) e.target.closest("dialog").close();
-    if(e.target.tagName==="DIALOG") e.target.close();
-  });
+  // remember where the visitor was, so the back button from a listing page returns to the same spot
+  $("grid").addEventListener("click",e=>{if(e.target.closest("a.card")){try{sessionStorage.setItem("ob-scroll",String(scrollY))}catch(x){}}});
   document.addEventListener("keydown",e=>{if(e.key==="Escape") closeSheet();});
   addEventListener("hashchange",()=>{const b=fromHash(location.hash); if(b&&state.board!==b){state.board=b;state.levels=[];render();}});
 }
 async function start(saved){
   if(saved&&saved.board) state=Object.assign(DEFAULT(),saved);
-  else if(fromHash(location.hash)) state.board=fromHash(location.hash);
+  if(fromHash(location.hash)) state.board=fromHash(location.hash);
   if(!LEVELS[state.board]){state.board="UG";state.levels=[];} // older saved views used one combined college and grad board
   wire();
+  if(state.ask&&state.ask.text) $("ask-q").value=state.ask.text;
   try{
     const res=await fetch("/opportunities/data.json"); if(!res.ok) throw new Error(res.status);
     DATA=(await res.json()).map(derive);
     render();
+    try{const y=sessionStorage.getItem("ob-scroll"); if(y!==null){sessionStorage.removeItem("ob-scroll"); requestAnimationFrame(()=>scrollTo(0,+y));}}catch(e){}
   }catch(err){ $("count").textContent="The listings could not be loaded. Reload the page to try again."; }
 }
-start({});
+let savedState={};
+try{savedState=JSON.parse(sessionStorage.getItem("ob-state")||"{}")||{};}catch(e){}
+start(savedState);
 </script>
 </body>
 </html>
