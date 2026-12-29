@@ -191,6 +191,10 @@ window.va('beforeSend', function (e) { try { if (localStorage.getItem('va-disabl
 .opp-facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;margin:0 0 14px;font-size:17px;line-height:1.5}
 .opp-facts dt{color:var(--muted);font-weight:600}
 .opp-facts dd{margin:0;overflow-wrap:anywhere}
+.opp-elig{margin:0;padding-left:1.15em}
+.opp-elig li{margin:0 0 6px;padding-left:2px}
+.opp-elig li:last-child{margin-bottom:0}
+.opp-elig li::marker{color:var(--gold,#f0b41e)}
 .opp .fine{color:var(--muted);font-size:15px;overflow-wrap:anywhere}
 .opp .fine a,.opp-link,.opp-guides a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:3px}
 .opp-why{background:var(--soft);border:1px solid #f3dc9a;border-radius:12px;padding:14px 16px;margin:0 0 20px;line-height:1.55}
@@ -269,7 +273,7 @@ window.va('beforeSend', function (e) { try { if (localStorage.getItem('va-disabl
 <section class="opp-body"><div class="wrap opp-grid">
   <div class="opp-main">
     
-    <section class="opp-sec"><h2>Key facts</h2><dl class="opp-facts"><dt>Deadline</dt><dd>Jan 15, 2027</dd><dt>Cost</dt><dd>Not published</dd><dt>Who can apply</dt><dd>Ages 14-24 (high school, college and beyond)</dd><dt>Subjects</dt><dd>Writing and journalism</dd><dt>Where</dt><dd>Online · Virtual programming; mentees can be anywhere in the U.S.</dd><dt>Format</dt><dd>online</dd><dt>Dates</dt><dd>Three 3-month cycles a year: Fall (November-January), Spring (March-May), Summer (July-September); year not printed</dd><dt>Eligibility</dt><dd>No deadline or cost is listed on the mentee page. Mentees are typically ages 14-24, can live anywhere in the U.S. (not only New York City) and do not need to be strong writers already. New mentees fill out a New Mentee Application and choose a three-month &#x27;Journey&#x27;; returning mentees do not re-apply. At least one hour-long mentoring session a month, plus writing courses, community events and access to job, internship, scholarship and contest opportunities.</dd></dl>
+    <section class="opp-sec"><h2>Key facts</h2><dl class="opp-facts"><dt>Deadline</dt><dd>Jan 15, 2027</dd><dt>Cost</dt><dd>Not published</dd><dt>Who can apply</dt><dd>Ages 14-24 (high school, college and beyond)</dd><dt>Subjects</dt><dd>Writing and journalism</dd><dt>Where</dt><dd>Online · Virtual programming; mentees can be anywhere in the U.S.</dd><dt>Format</dt><dd>online</dd><dt>Dates</dt><dd>Three 3-month cycles a year: Fall (November-January), Spring (March-May), Summer (July-September); year not printed</dd><dt>Eligibility</dt><dd><ul class="opp-elig"><li>No deadline or cost is listed on the mentee page</li><li>Mentees are typically ages 14-24, can live anywhere in the U.S. (not only New York City) and do not need to be strong writers already</li><li>New mentees fill out a New Mentee Application and choose a three-month &#x27;Journey&#x27;</li><li>Returning mentees do not re-apply</li><li>At least one hour-long mentoring session a month, plus writing courses, community events and access to job, internship, scholarship and contest opportunities</li></ul></dd></dl>
       <p class="fine">Checked on the official page Dec 24, 2026. Always confirm dates and rules on the official page before applying. Official link: <a href="https://girlswritenow.org/mentees/" target="_blank" rel="noopener">https://girlswritenow.org/mentees/</a></p></section>
     
     <section class="opp-sec opp-cta"><h2>Want a list built for you?</h2>

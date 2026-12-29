@@ -191,6 +191,10 @@ window.va('beforeSend', function (e) { try { if (localStorage.getItem('va-disabl
 .opp-facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;margin:0 0 14px;font-size:17px;line-height:1.5}
 .opp-facts dt{color:var(--muted);font-weight:600}
 .opp-facts dd{margin:0;overflow-wrap:anywhere}
+.opp-elig{margin:0;padding-left:1.15em}
+.opp-elig li{margin:0 0 6px;padding-left:2px}
+.opp-elig li:last-child{margin-bottom:0}
+.opp-elig li::marker{color:var(--gold,#f0b41e)}
 .opp .fine{color:var(--muted);font-size:15px;overflow-wrap:anywhere}
 .opp .fine a,.opp-link,.opp-guides a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:3px}
 .opp-why{background:var(--soft);border:1px solid #f3dc9a;border-radius:12px;padding:14px 16px;margin:0 0 20px;line-height:1.55}
@@ -269,7 +273,7 @@ window.va('beforeSend', function (e) { try { if (localStorage.getItem('va-disabl
 <section class="opp-body"><div class="wrap opp-grid">
   <div class="opp-main">
     <p class="opp-why"><b>Why it is closed.</b> Deadline passed (2026-11-06)</p>
-    <section class="opp-sec"><h2>Key facts</h2><dl class="opp-facts"><dt>Deadline</dt><dd>Nov 6, 2026 (passed for this cycle)</dd><dt>Award</dt><dd>Award: $40k average per selected Solver team (pool of over $1M in prize funding)</dd><dt>Who can apply</dt><dd>Not published (no age or grade rule on the challenge page)</dd><dt>Subjects</dt><dd>Social sciences, psychology and education; Computer science and AI; Leadership and community service</dd><dt>Dates</dt><dd>2027 cycle: applications opened 2026-09-22; deadline 2026-11-06; semifinalists notified 2026-12-21; finalists notified 2027-02-01; finalist interviews 2027-02-18; Solvers announced 2027-04-15</dd><dt>Eligibility</dt><dd>(deadline passed) Submissions closed 2026-11-06 at 12:00pm EST. Seeks tech-based solutions to education gaps at any stage from concept to scale; one solution per team lead per challenge. The challenge page and its FAQ state no age or grade rule. Dates for the next cycle are not posted.</dd></dl>
+    <section class="opp-sec"><h2>Key facts</h2><dl class="opp-facts"><dt>Deadline</dt><dd>Nov 6, 2026 (passed for this cycle)</dd><dt>Award</dt><dd>Award: $40k average per selected Solver team (pool of over $1M in prize funding)</dd><dt>Who can apply</dt><dd>Not published (no age or grade rule on the challenge page)</dd><dt>Subjects</dt><dd>Social sciences, psychology and education; Computer science and AI; Leadership and community service</dd><dt>Dates</dt><dd>2027 cycle: applications opened 2026-09-22; deadline 2026-11-06; semifinalists notified 2026-12-21; finalists notified 2027-02-01; finalist interviews 2027-02-18; Solvers announced 2027-04-15</dd><dt>Eligibility</dt><dd><ul class="opp-elig"><li>(deadline passed) Submissions closed 2026-11-06 at 12:00pm EST</li><li>Seeks tech-based solutions to education gaps at any stage from concept to scale</li><li>One solution per team lead per challenge</li><li>The challenge page and its FAQ state no age or grade rule</li><li>Dates for the next cycle are not posted</li></ul></dd></dl>
       <p class="fine">Checked on the official page Dec 27, 2026. Always confirm dates and rules on the official page before applying. Official link: <a href="https://solve.mit.edu/challenges/2027-global-learning-challenge" target="_blank" rel="noopener">https://solve.mit.edu/challenges/2027-global-learning-challenge</a></p></section>
     
     <section class="opp-sec opp-cta"><h2>Want a list built for you?</h2>

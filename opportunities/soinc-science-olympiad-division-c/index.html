@@ -191,6 +191,10 @@ window.va('beforeSend', function (e) { try { if (localStorage.getItem('va-disabl
 .opp-facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;margin:0 0 14px;font-size:17px;line-height:1.5}
 .opp-facts dt{color:var(--muted);font-weight:600}
 .opp-facts dd{margin:0;overflow-wrap:anywhere}
+.opp-elig{margin:0;padding-left:1.15em}
+.opp-elig li{margin:0 0 6px;padding-left:2px}
+.opp-elig li:last-child{margin-bottom:0}
+.opp-elig li::marker{color:var(--gold,#f0b41e)}
 .opp .fine{color:var(--muted);font-size:15px;overflow-wrap:anywhere}
 .opp .fine a,.opp-link,.opp-guides a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:3px}
 .opp-why{background:var(--soft);border:1px solid #f3dc9a;border-radius:12px;padding:14px 16px;margin:0 0 20px;line-height:1.55}
@@ -269,7 +273,7 @@ window.va('beforeSend', function (e) { try { if (localStorage.getItem('va-disabl
 <section class="opp-body"><div class="wrap opp-grid">
   <div class="opp-main">
     <p class="opp-why"><b>Why it is not open yet.</b> We could not confirm this is open right now. Entry runs through a school, chapter or local club; the page does not show that a new student can still enter</p>
-    <section class="opp-sec"><h2>Key facts</h2><dl class="opp-facts"><dt>Deadline</dt><dd>2027 date not posted yet</dd><dt>Cost</dt><dd>Not published (team membership fee set by each state chapter; includes a $75 national fee per team per the 2026 Rules Manual)</dd><dt>Who can apply</dt><dd>Grades 9-12 (Division C)</dd><dt>Subjects</dt><dd>Physical sciences and environment; Engineering and robotics; Biology, medicine and health</dd><dt>Where</dt><dd>Columbus, OH · National Tournament at The Ohio State University; regional/state tournaments nationwide first</dd><dt>Dates</dt><dd>Regional and state tournaments set by each state chapter (dates vary); National Tournament 2027-05-14 to 2027-05-15</dd><dt>Eligibility</dt><dd>School/club teams of up to 15 students join through their State Science Olympiad chapter (state membership deadlines and fees vary). Teams compete in 23 events and advance from regional to state to the National Tournament. Students cannot enter alone; the school must field a team.</dd><dt>Selectivity</dt><dd>120 teams (more than 2,000 students) at the National Tournament</dd></dl>
+    <section class="opp-sec"><h2>Key facts</h2><dl class="opp-facts"><dt>Deadline</dt><dd>2027 date not posted yet</dd><dt>Cost</dt><dd>Not published (team membership fee set by each state chapter; includes a $75 national fee per team per the 2026 Rules Manual)</dd><dt>Who can apply</dt><dd>Grades 9-12 (Division C)</dd><dt>Subjects</dt><dd>Physical sciences and environment; Engineering and robotics; Biology, medicine and health</dd><dt>Where</dt><dd>Columbus, OH · National Tournament at The Ohio State University; regional/state tournaments nationwide first</dd><dt>Dates</dt><dd>Regional and state tournaments set by each state chapter (dates vary); National Tournament 2027-05-14 to 2027-05-15</dd><dt>Eligibility</dt><dd><ul class="opp-elig"><li>School/club teams of up to 15 students join through their State Science Olympiad chapter (state membership deadlines and fees vary)</li><li>Teams compete in 23 events and advance from regional to state to the National Tournament</li><li>Students cannot enter alone</li><li>The school must field a team</li></ul></dd><dt>Selectivity</dt><dd>120 teams (more than 2,000 students) at the National Tournament</dd></dl>
       <p class="fine">Checked on the official page Dec 24, 2026. Always confirm dates and rules on the official page before applying. Official link: <a href="https://www.soinc.org/" target="_blank" rel="noopener">https://www.soinc.org/</a></p></section>
     
     <section class="opp-sec opp-cta"><h2>Want a list built for you?</h2>

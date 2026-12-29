@@ -191,6 +191,10 @@ window.va('beforeSend', function (e) { try { if (localStorage.getItem('va-disabl
 .opp-facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;margin:0 0 14px;font-size:17px;line-height:1.5}
 .opp-facts dt{color:var(--muted);font-weight:600}
 .opp-facts dd{margin:0;overflow-wrap:anywhere}
+.opp-elig{margin:0;padding-left:1.15em}
+.opp-elig li{margin:0 0 6px;padding-left:2px}
+.opp-elig li:last-child{margin-bottom:0}
+.opp-elig li::marker{color:var(--gold,#f0b41e)}
 .opp .fine{color:var(--muted);font-size:15px;overflow-wrap:anywhere}
 .opp .fine a,.opp-link,.opp-guides a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:3px}
 .opp-why{background:var(--soft);border:1px solid #f3dc9a;border-radius:12px;padding:14px 16px;margin:0 0 20px;line-height:1.55}
@@ -269,7 +273,7 @@ window.va('beforeSend', function (e) { try { if (localStorage.getItem('va-disabl
 <section class="opp-body"><div class="wrap opp-grid">
   <div class="opp-main">
     
-    <section class="opp-sec"><h2>Key facts</h2><dl class="opp-facts"><dt>Deadline</dt><dd>Feb 9, 2027</dd><dt>Cost</dt><dd>Unpaid</dd><dt>Who can apply</dt><dd>Grades 11-12</dd><dt>Subjects</dt><dd>Physical sciences and environment; Engineering and robotics; Computer science and AI</dd><dt>Where</dt><dd>Multiple sites · NIST Gaithersburg, MD and NIST Boulder, CO</dd><dt>Format</dt><dd>commuter</dd><dt>Dates</dt><dd>2027-06-21 to 2027-08-06</dd><dt>Eligibility</dt><dd>US citizens only; HS junior or senior at time of application; unweighted GPA 3.0+; permanent residence within 50 miles of the host campus (no exceptions); own housing and transport. Application and documents due 11:59 pm ET Feb 9, 2027; recommendation letters due Feb 12, 2027.</dd></dl>
+    <section class="opp-sec"><h2>Key facts</h2><dl class="opp-facts"><dt>Deadline</dt><dd>Feb 9, 2027</dd><dt>Cost</dt><dd>Unpaid</dd><dt>Who can apply</dt><dd>Grades 11-12</dd><dt>Subjects</dt><dd>Physical sciences and environment; Engineering and robotics; Computer science and AI</dd><dt>Where</dt><dd>Multiple sites · NIST Gaithersburg, MD and NIST Boulder, CO</dd><dt>Format</dt><dd>commuter</dd><dt>Dates</dt><dd>2027-06-21 to 2027-08-06</dd><dt>Eligibility</dt><dd><ul class="opp-elig"><li>US citizens only</li><li>HS junior or senior at time of application</li><li>Unweighted GPA 3.0+</li><li>Permanent residence within 50 miles of the host campus (no exceptions)</li><li>Own housing and transport</li><li>Application and documents due 11:59 pm ET Feb 9, 2027; recommendation letters due Feb 12, 2027</li></ul></dd></dl>
       <p class="fine">Checked on the official page Dec 24, 2026. Always confirm dates and rules on the official page before applying. Official link: <a href="https://www.nist.gov/ship" target="_blank" rel="noopener">https://www.nist.gov/ship</a></p></section>
     
     <section class="opp-sec opp-cta"><h2>Want a list built for you?</h2>

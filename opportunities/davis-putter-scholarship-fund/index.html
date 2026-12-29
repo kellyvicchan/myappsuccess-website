@@ -191,6 +191,10 @@ window.va('beforeSend', function (e) { try { if (localStorage.getItem('va-disabl
 .opp-facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;margin:0 0 14px;font-size:17px;line-height:1.5}
 .opp-facts dt{color:var(--muted);font-weight:600}
 .opp-facts dd{margin:0;overflow-wrap:anywhere}
+.opp-elig{margin:0;padding-left:1.15em}
+.opp-elig li{margin:0 0 6px;padding-left:2px}
+.opp-elig li:last-child{margin-bottom:0}
+.opp-elig li::marker{color:var(--gold,#f0b41e)}
 .opp .fine{color:var(--muted);font-size:15px;overflow-wrap:anywhere}
 .opp .fine a,.opp-link,.opp-guides a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:3px}
 .opp-why{background:var(--soft);border:1px solid #f3dc9a;border-radius:12px;padding:14px 16px;margin:0 0 20px;line-height:1.55}
@@ -269,7 +273,7 @@ window.va('beforeSend', function (e) { try { if (localStorage.getItem('va-disabl
 <section class="opp-body"><div class="wrap opp-grid">
   <div class="opp-main">
     <p class="opp-why"><b>Why it is not open yet.</b> Applications open 2027-01-01</p>
-    <section class="opp-sec"><h2>Key facts</h2><dl class="opp-facts"><dt>Deadline</dt><dd>Apr 1, 2027</dd><dt>Award</dt><dd>Award: up to $15,000 per year (figure posted for Fall 2026-June 2027); average grant was $7,700 in 2025-26</dd><dt>Who can apply</dt><dd>College, university, community college and trade/technical students (enrolled or admitted to a degree or certificate program)</dd><dt>Subjects</dt><dd>Leadership and community service</dd><dt>Where</dt><dd>National · Any college, university or trade/technical program in the U.S.; online application</dd><dt>Dates</dt><dd>Applications available from January until April 1 each year (2027 cycle); decisions sent in July</dd><dt>Eligibility</dt><dd>Need-based grants for students who are active organizers in progressive movements for social and economic justice; must be enrolled or admitted in the U.S. and show financial need, with priority to applicants without family wealth. Needs a personal statement, two recommendation letters, transcripts and a Student Aid Report (or state equivalent if not eligible for federal aid). NOT automatically renewable: recipients must reapply each year. Citizenship rules: Not published.</dd></dl>
+    <section class="opp-sec"><h2>Key facts</h2><dl class="opp-facts"><dt>Deadline</dt><dd>Apr 1, 2027</dd><dt>Award</dt><dd>Award: up to $15,000 per year (figure posted for Fall 2026-June 2027); average grant was $7,700 in 2025-26</dd><dt>Who can apply</dt><dd>College, university, community college and trade/technical students (enrolled or admitted to a degree or certificate program)</dd><dt>Subjects</dt><dd>Leadership and community service</dd><dt>Where</dt><dd>National · Any college, university or trade/technical program in the U.S.; online application</dd><dt>Dates</dt><dd>Applications available from January until April 1 each year (2027 cycle); decisions sent in July</dd><dt>Eligibility</dt><dd><ul class="opp-elig"><li>Need-based grants for students who are active organizers in progressive movements for social and economic justice</li><li>Must be enrolled or admitted in the U.S. and show financial need, with priority to applicants without family wealth</li><li>Needs a personal statement, two recommendation letters, transcripts and a Student Aid Report (or state equivalent if not eligible for federal aid)</li><li>NOT automatically renewable: recipients must reapply each year</li><li>Citizenship rules: Not published</li></ul></dd></dl>
       <p class="fine">Checked on the official page Dec 24, 2026. Always confirm dates and rules on the official page before applying. Official link: <a href="https://www.davisputter.org/apply" target="_blank" rel="noopener">https://www.davisputter.org/apply</a></p></section>
     
     <section class="opp-sec opp-cta"><h2>Want a list built for you?</h2>

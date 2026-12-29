@@ -191,6 +191,10 @@ window.va('beforeSend', function (e) { try { if (localStorage.getItem('va-disabl
 .opp-facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;margin:0 0 14px;font-size:17px;line-height:1.5}
 .opp-facts dt{color:var(--muted);font-weight:600}
 .opp-facts dd{margin:0;overflow-wrap:anywhere}
+.opp-elig{margin:0;padding-left:1.15em}
+.opp-elig li{margin:0 0 6px;padding-left:2px}
+.opp-elig li:last-child{margin-bottom:0}
+.opp-elig li::marker{color:var(--gold,#f0b41e)}
 .opp .fine{color:var(--muted);font-size:15px;overflow-wrap:anywhere}
 .opp .fine a,.opp-link,.opp-guides a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:3px}
 .opp-why{background:var(--soft);border:1px solid #f3dc9a;border-radius:12px;padding:14px 16px;margin:0 0 20px;line-height:1.55}
@@ -269,7 +273,7 @@ window.va('beforeSend', function (e) { try { if (localStorage.getItem('va-disabl
 <section class="opp-body"><div class="wrap opp-grid">
   <div class="opp-main">
     <p class="opp-why"><b>Why it is not open yet.</b> 2027 date not posted yet</p>
-    <section class="opp-sec"><h2>Key facts</h2><dl class="opp-facts"><dt>Deadline</dt><dd>Mar 13, 2026 (last cycle; 2027 date not posted)</dd><dt>Cost</dt><dd>Stipend: paid, hourly wage not published</dd><dt>Who can apply</dt><dd>Grades 9-11; ages 14-24</dd><dt>Subjects</dt><dd>Open to any subject</dd><dt>Where</dt><dd>New York, NY · Worksites and community-based providers in all five boroughs</dd><dt>Format</dt><dd>commuter</dd><dt>Dates</dt><dd>Each summer (2027 dates TBA)</dd><dt>Eligibility</dt><dd>Ages 14-24; live in the five boroughs; legally allowed to work in the U.S. Ages 14-15 do paid project-based learning; 16-24 get paid summer jobs. Community-based slots are filled by random lottery; In Your School track (ages 14-21, select DOE schools) is chosen by the school. Last deadline was Mar 13, 2026; 2027 not posted.</dd></dl>
+    <section class="opp-sec"><h2>Key facts</h2><dl class="opp-facts"><dt>Deadline</dt><dd>Mar 13, 2026 (last cycle; 2027 date not posted)</dd><dt>Cost</dt><dd>Stipend: paid, hourly wage not published</dd><dt>Who can apply</dt><dd>Grades 9-11; ages 14-24</dd><dt>Subjects</dt><dd>Open to any subject</dd><dt>Where</dt><dd>New York, NY · Worksites and community-based providers in all five boroughs</dd><dt>Format</dt><dd>commuter</dd><dt>Dates</dt><dd>Each summer (2027 dates TBA)</dd><dt>Eligibility</dt><dd><ul class="opp-elig"><li>Ages 14-24</li><li>Live in the five boroughs</li><li>Legally allowed to work in the U.S. Ages 14-15 do paid project-based learning</li><li>16-24 get paid summer jobs</li><li>Community-based slots are filled by random lottery</li><li>In Your School track (ages 14-21, select DOE schools) is chosen by the school</li><li>Last deadline was Mar 13, 2026</li><li>2027 not posted</li></ul></dd></dl>
       <p class="fine">Checked on the official page Dec 24, 2026. Always confirm dates and rules on the official page before applying. Official link: <a href="https://www.nyc.gov/site/dycd/services/jobs-internships/about-syep.page" target="_blank" rel="noopener">https://www.nyc.gov/site/dycd/services/jobs-internships/about-syep.page</a></p></section>
     
     <section class="opp-sec opp-cta"><h2>Want a list built for you?</h2>

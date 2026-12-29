@@ -191,6 +191,10 @@ window.va('beforeSend', function (e) { try { if (localStorage.getItem('va-disabl
 .opp-facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;margin:0 0 14px;font-size:17px;line-height:1.5}
 .opp-facts dt{color:var(--muted);font-weight:600}
 .opp-facts dd{margin:0;overflow-wrap:anywhere}
+.opp-elig{margin:0;padding-left:1.15em}
+.opp-elig li{margin:0 0 6px;padding-left:2px}
+.opp-elig li:last-child{margin-bottom:0}
+.opp-elig li::marker{color:var(--gold,#f0b41e)}
 .opp .fine{color:var(--muted);font-size:15px;overflow-wrap:anywhere}
 .opp .fine a,.opp-link,.opp-guides a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:3px}
 .opp-why{background:var(--soft);border:1px solid #f3dc9a;border-radius:12px;padding:14px 16px;margin:0 0 20px;line-height:1.55}
@@ -269,7 +273,7 @@ window.va('beforeSend', function (e) { try { if (localStorage.getItem('va-disabl
 <section class="opp-body"><div class="wrap opp-grid">
   <div class="opp-main">
     <p class="opp-why"><b>Why it is not open yet.</b> 2027 date not posted yet</p>
-    <section class="opp-sec"><h2>Key facts</h2><dl class="opp-facts"><dt>Deadline</dt><dd>Oct 6, 2026 (last cycle; 2027 date not posted)</dd><dt>Award</dt><dd>Award: complimentary registration (in-person or virtual) and/or up to 7 prepaid hotel nights; no flights, meals or per diem</dd><dt>Who can apply</dt><dd>Undergrad and grad students, junior postdocs (priority to primary contributors to accepted work)</dd><dt>Subjects</dt><dd>Computer science and AI</dd><dt>Where</dt><dd>Multiple sites · NeurIPS 2026: Sydney, Australia (main), Atlanta, GA and Paris, France (satellites); NeurIPS 2027 listed as Europe, city TBA</dd><dt>Format</dt><dd>hybrid</dd><dt>Dates</dt><dd>2026-12-06 to 2026-12-12 (Sydney; Atlanta and Paris satellites Dec 9-13, 2026) (2027 TBA)</dd><dt>Eligibility</dt><dd>Last cycle (2026): opened Sep 7, deadline Oct 6, notified by Oct 15 (year not printed; page is the NeurIPS 2026 page). All NeurIPS tracks; priority may go to students and junior postdocs who are primary contributors to accepted work; non-students case by case. Needs a NeurIPS.cc account and OpenReview profile ID.</dd></dl>
+    <section class="opp-sec"><h2>Key facts</h2><dl class="opp-facts"><dt>Deadline</dt><dd>Oct 6, 2026 (last cycle; 2027 date not posted)</dd><dt>Award</dt><dd>Award: complimentary registration (in-person or virtual) and/or up to 7 prepaid hotel nights; no flights, meals or per diem</dd><dt>Who can apply</dt><dd>Undergrad and grad students, junior postdocs (priority to primary contributors to accepted work)</dd><dt>Subjects</dt><dd>Computer science and AI</dd><dt>Where</dt><dd>Multiple sites · NeurIPS 2026: Sydney, Australia (main), Atlanta, GA and Paris, France (satellites); NeurIPS 2027 listed as Europe, city TBA</dd><dt>Format</dt><dd>hybrid</dd><dt>Dates</dt><dd>2026-12-06 to 2026-12-12 (Sydney; Atlanta and Paris satellites Dec 9-13, 2026) (2027 TBA)</dd><dt>Eligibility</dt><dd><ul class="opp-elig"><li>Last cycle (2026): opened Sep 7, deadline Oct 6, notified by Oct 15 (year not printed; page is the NeurIPS 2026 page)</li><li>All NeurIPS tracks</li><li>Priority may go to students and junior postdocs who are primary contributors to accepted work</li><li>Non-students case by case</li><li>Needs a NeurIPS.cc account and OpenReview profile ID</li></ul></dd></dl>
       <p class="fine">Checked on the official page Dec 24, 2026. Always confirm dates and rules on the official page before applying. Official link: <a href="https://neurips.cc/Conferences/2026/FinancialAssistance" target="_blank" rel="noopener">https://neurips.cc/Conferences/2026/FinancialAssistance</a></p></section>
     
     <section class="opp-sec opp-cta"><h2>Want a list built for you?</h2>

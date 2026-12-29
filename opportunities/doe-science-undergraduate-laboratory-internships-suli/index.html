@@ -191,6 +191,10 @@ window.va('beforeSend', function (e) { try { if (localStorage.getItem('va-disabl
 .opp-facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;margin:0 0 14px;font-size:17px;line-height:1.5}
 .opp-facts dt{color:var(--muted);font-weight:600}
 .opp-facts dd{margin:0;overflow-wrap:anywhere}
+.opp-elig{margin:0;padding-left:1.15em}
+.opp-elig li{margin:0 0 6px;padding-left:2px}
+.opp-elig li:last-child{margin-bottom:0}
+.opp-elig li::marker{color:var(--gold,#f0b41e)}
 .opp .fine{color:var(--muted);font-size:15px;overflow-wrap:anywhere}
 .opp .fine a,.opp-link,.opp-guides a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:3px}
 .opp-why{background:var(--soft);border:1px solid #f3dc9a;border-radius:12px;padding:14px 16px;margin:0 0 20px;line-height:1.55}
@@ -269,7 +273,7 @@ window.va('beforeSend', function (e) { try { if (localStorage.getItem('va-disabl
 <section class="opp-body"><div class="wrap opp-grid">
   <div class="opp-main">
     
-    <section class="opp-sec"><h2>Key facts</h2><dl class="opp-facts"><dt>Deadline</dt><dd>Jan 6, 2027</dd><dt>Cost</dt><dd>Stipend: $650/week</dd><dt>Who can apply</dt><dd>Undergrad (after first semester) and recent grads (within 2 years)</dd><dt>Subjects</dt><dd>Physical sciences and environment; Engineering and robotics; Computer science and AI</dd><dt>Where</dt><dd>Multiple sites · DOE national laboratories/facilities nationwide (host lab chosen in application)</dd><dt>Format</dt><dd>residential or commuter</dd><dt>Dates</dt><dd>Summer 2027 term, typically 10 consecutive weeks (exact dates set by host lab; 16-week semester terms also offered)</dd><dt>Eligibility</dt><dd>U.S. citizen or LPR; 18+ by start; full-time at community college/2-yr/4-yr institution, or recent grad within 2 years; min 3.0 GPA; 1+ semester done, 6 STEM + 12 total credits by deadline; max 2 internships. One round-trip travel reimbursement if 50+ miles away; housing or allowance varies by lab. Due 5pm ET; offers from 2027-02-03; contingent on funding</dd></dl>
+    <section class="opp-sec"><h2>Key facts</h2><dl class="opp-facts"><dt>Deadline</dt><dd>Jan 6, 2027</dd><dt>Cost</dt><dd>Stipend: $650/week</dd><dt>Who can apply</dt><dd>Undergrad (after first semester) and recent grads (within 2 years)</dd><dt>Subjects</dt><dd>Physical sciences and environment; Engineering and robotics; Computer science and AI</dd><dt>Where</dt><dd>Multiple sites · DOE national laboratories/facilities nationwide (host lab chosen in application)</dd><dt>Format</dt><dd>residential or commuter</dd><dt>Dates</dt><dd>Summer 2027 term, typically 10 consecutive weeks (exact dates set by host lab; 16-week semester terms also offered)</dd><dt>Eligibility</dt><dd><ul class="opp-elig"><li>U.S. citizen or LPR</li><li>18+ by start</li><li>Full-time at community college/2-yr/4-yr institution, or recent grad within 2 years</li><li>Min 3.0 GPA</li><li>1+ semester done, 6 STEM + 12 total credits by deadline</li><li>Max 2 internships</li><li>One round-trip travel reimbursement if 50+ miles away</li><li>Housing or allowance varies by lab</li><li>Due 5pm ET</li><li>Offers from 2027-02-03</li><li>Contingent on funding</li></ul></dd></dl>
       <p class="fine">Checked on the official page Dec 27, 2026. Always confirm dates and rules on the official page before applying. Official link: <a href="https://science.osti.gov/wdts/suli/Key-Dates" target="_blank" rel="noopener">https://science.osti.gov/wdts/suli/Key-Dates</a></p></section>
     
     <section class="opp-sec opp-cta"><h2>Want a list built for you?</h2>

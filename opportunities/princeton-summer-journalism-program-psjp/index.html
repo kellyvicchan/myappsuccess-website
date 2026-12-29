@@ -191,6 +191,10 @@ window.va('beforeSend', function (e) { try { if (localStorage.getItem('va-disabl
 .opp-facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;margin:0 0 14px;font-size:17px;line-height:1.5}
 .opp-facts dt{color:var(--muted);font-weight:600}
 .opp-facts dd{margin:0;overflow-wrap:anywhere}
+.opp-elig{margin:0;padding-left:1.15em}
+.opp-elig li{margin:0 0 6px;padding-left:2px}
+.opp-elig li:last-child{margin-bottom:0}
+.opp-elig li::marker{color:var(--gold,#f0b41e)}
 .opp .fine{color:var(--muted);font-size:15px;overflow-wrap:anywhere}
 .opp .fine a,.opp-link,.opp-guides a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:3px}
 .opp-why{background:var(--soft);border:1px solid #f3dc9a;border-radius:12px;padding:14px 16px;margin:0 0 20px;line-height:1.55}
@@ -269,7 +273,7 @@ window.va('beforeSend', function (e) { try { if (localStorage.getItem('va-disabl
 <section class="opp-body"><div class="wrap opp-grid">
   <div class="opp-main">
     
-    <section class="opp-sec"><h2>Key facts</h2><dl class="opp-facts"><dt>Deadline</dt><dd>Jan 25, 2027</dd><dt>Cost</dt><dd>Free</dd><dt>Who can apply</dt><dd>Grade 11 only</dd><dt>Subjects</dt><dd>Writing and journalism</dd><dt>Where</dt><dd>Princeton, NJ · Princeton University campus (10-day residential stay) after online workshops</dd><dt>Format</dt><dd>hybrid</dd><dt>Dates</dt><dd>Summer 2027, about June to early August (exact dates to be announced January 2027); year-long college mentoring follows</dd><dt>Eligibility</dt><dd>Current juniors with a permanent US address planning US college (students abroad and B/F/J/M visa holders not eligible); unweighted GPA 3.5+ (case by case); interest in journalism; family income up to $65,000, or free/reduced lunch, or SAT/ACT fee waiver eligible. First-gen priority. Semi-finalists notified late Feb; decisions by May 1.</dd><dt>Selectivity</dt><dd>up to 40 students admitted each year</dd></dl>
+    <section class="opp-sec"><h2>Key facts</h2><dl class="opp-facts"><dt>Deadline</dt><dd>Jan 25, 2027</dd><dt>Cost</dt><dd>Free</dd><dt>Who can apply</dt><dd>Grade 11 only</dd><dt>Subjects</dt><dd>Writing and journalism</dd><dt>Where</dt><dd>Princeton, NJ · Princeton University campus (10-day residential stay) after online workshops</dd><dt>Format</dt><dd>hybrid</dd><dt>Dates</dt><dd>Summer 2027, about June to early August (exact dates to be announced January 2027); year-long college mentoring follows</dd><dt>Eligibility</dt><dd><ul class="opp-elig"><li>Current juniors with a permanent US address planning US college (students abroad and B/F/J/M visa holders not eligible)</li><li>Unweighted GPA 3.5+ (case by case)</li><li>Interest in journalism</li><li>Family income up to $65,000, or free/reduced lunch, or SAT/ACT fee waiver eligible</li><li>First-gen priority</li><li>Semi-finalists notified late Feb</li><li>Decisions by May 1</li></ul></dd><dt>Selectivity</dt><dd>up to 40 students admitted each year</dd></dl>
       <p class="fine">Checked on the official page Dec 24, 2026. Always confirm dates and rules on the official page before applying. Official link: <a href="https://psjp.princeton.edu/" target="_blank" rel="noopener">https://psjp.princeton.edu/</a></p></section>
     
     <section class="opp-sec opp-cta"><h2>Want a list built for you?</h2>

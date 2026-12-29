@@ -191,6 +191,10 @@ window.va('beforeSend', function (e) { try { if (localStorage.getItem('va-disabl
 .opp-facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;margin:0 0 14px;font-size:17px;line-height:1.5}
 .opp-facts dt{color:var(--muted);font-weight:600}
 .opp-facts dd{margin:0;overflow-wrap:anywhere}
+.opp-elig{margin:0;padding-left:1.15em}
+.opp-elig li{margin:0 0 6px;padding-left:2px}
+.opp-elig li:last-child{margin-bottom:0}
+.opp-elig li::marker{color:var(--gold,#f0b41e)}
 .opp .fine{color:var(--muted);font-size:15px;overflow-wrap:anywhere}
 .opp .fine a,.opp-link,.opp-guides a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:3px}
 .opp-why{background:var(--soft);border:1px solid #f3dc9a;border-radius:12px;padding:14px 16px;margin:0 0 20px;line-height:1.55}
@@ -269,7 +273,7 @@ window.va('beforeSend', function (e) { try { if (localStorage.getItem('va-disabl
 <section class="opp-body"><div class="wrap opp-grid">
   <div class="opp-main">
     
-    <section class="opp-sec"><h2>Key facts</h2><dl class="opp-facts"><dt>Deadline</dt><dd>Mar 6, 2027</dd><dt>Cost</dt><dd>Not published</dd><dt>Who can apply</dt><dd>Undergrad (after first year), grad students, recent grads</dd><dt>Subjects</dt><dd>Open to any subject</dd><dt>Where</dt><dd>Multiple sites · Federal agencies in Washington, DC and field offices nationwide (virtual, hybrid or in person)</dd><dt>Dates</dt><dd>2027-06-01 to 2027-08-13 (10-week session)</dd><dt>Eligibility</dt><dd>Currently enrolled undergrad or grad students and recent grads in any major; must have completed first year of undergraduate study. GPA and citizenship/work-authorization rules are not stated on the 2027 announcement. HACU lists 2027-03-06 as the summer priority deadline.</dd></dl>
+    <section class="opp-sec"><h2>Key facts</h2><dl class="opp-facts"><dt>Deadline</dt><dd>Mar 6, 2027</dd><dt>Cost</dt><dd>Not published</dd><dt>Who can apply</dt><dd>Undergrad (after first year), grad students, recent grads</dd><dt>Subjects</dt><dd>Open to any subject</dd><dt>Where</dt><dd>Multiple sites · Federal agencies in Washington, DC and field offices nationwide (virtual, hybrid or in person)</dd><dt>Dates</dt><dd>2027-06-01 to 2027-08-13 (10-week session)</dd><dt>Eligibility</dt><dd><ul class="opp-elig"><li>Currently enrolled undergrad or grad students and recent grads in any major</li><li>Must have completed first year of undergraduate study</li><li>GPA and citizenship/work-authorization rules are not stated on the 2027 announcement</li><li>HACU lists 2027-03-06 as the summer priority deadline</li></ul></dd></dl>
       <p class="fine">Checked on the official page Dec 24, 2026. Always confirm dates and rules on the official page before applying. Official link: <a href="https://hacu.net/hnip-accepting-applications-for-summer-2027-session/" target="_blank" rel="noopener">https://hacu.net/hnip-accepting-applications-for-summer-2027-session/</a></p></section>
     
     <section class="opp-sec opp-cta"><h2>Want a list built for you?</h2>

@@ -191,6 +191,10 @@ window.va('beforeSend', function (e) { try { if (localStorage.getItem('va-disabl
 .opp-facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;margin:0 0 14px;font-size:17px;line-height:1.5}
 .opp-facts dt{color:var(--muted);font-weight:600}
 .opp-facts dd{margin:0;overflow-wrap:anywhere}
+.opp-elig{margin:0;padding-left:1.15em}
+.opp-elig li{margin:0 0 6px;padding-left:2px}
+.opp-elig li:last-child{margin-bottom:0}
+.opp-elig li::marker{color:var(--gold,#f0b41e)}
 .opp .fine{color:var(--muted);font-size:15px;overflow-wrap:anywhere}
 .opp .fine a,.opp-link,.opp-guides a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:3px}
 .opp-why{background:var(--soft);border:1px solid #f3dc9a;border-radius:12px;padding:14px 16px;margin:0 0 20px;line-height:1.55}
@@ -269,7 +273,7 @@ window.va('beforeSend', function (e) { try { if (localStorage.getItem('va-disabl
 <section class="opp-body"><div class="wrap opp-grid">
   <div class="opp-main">
     
-    <section class="opp-sec"><h2>Key facts</h2><dl class="opp-facts"><dt>Deadline</dt><dd>Jan 8, 2027</dd><dt>Cost</dt><dd>Stipend: $25 per hour (hourly wage; year of rate not printed)</dd><dt>Who can apply</dt><dd>Grades 9-12 (age 16-19 by 2027-06-01; priority to juniors and seniors)</dd><dt>Subjects</dt><dd>Biology, medicine and health; Business, economics and finance</dd><dt>Where</dt><dd>CA (multiple sites) · Kaiser Permanente medical centers and business offices in Northern California (closest to home address)</dd><dt>Format</dt><dd>commuter</dd><dt>Dates</dt><dd>2027-06-14 to 2027-07-30</dd><dt>Eligibility</dt><dd>Age 16-19 by June 1, 2027. Current high school student or graduating senior (Class of 2027); Class of 2026 grads without college experience may apply. Permanent residence in a Northern California Kaiser Permanente service area. Proof of eligibility to work in the US. Applications opened 11/16/26, close 1/8/27 5pm PST.</dd></dl>
+    <section class="opp-sec"><h2>Key facts</h2><dl class="opp-facts"><dt>Deadline</dt><dd>Jan 8, 2027</dd><dt>Cost</dt><dd>Stipend: $25 per hour (hourly wage; year of rate not printed)</dd><dt>Who can apply</dt><dd>Grades 9-12 (age 16-19 by 2027-06-01; priority to juniors and seniors)</dd><dt>Subjects</dt><dd>Biology, medicine and health; Business, economics and finance</dd><dt>Where</dt><dd>CA (multiple sites) · Kaiser Permanente medical centers and business offices in Northern California (closest to home address)</dd><dt>Format</dt><dd>commuter</dd><dt>Dates</dt><dd>2027-06-14 to 2027-07-30</dd><dt>Eligibility</dt><dd><ul class="opp-elig"><li>Age 16-19 by June 1, 2027</li><li>Current high school student or graduating senior (Class of 2027)</li><li>Class of 2026 grads without college experience may apply</li><li>Permanent residence in a Northern California Kaiser Permanente service area</li><li>Proof of eligibility to work in the US</li><li>Applications opened 11/16/26, close 1/8/27 5pm PST</li></ul></dd></dl>
       <p class="fine">Checked on the official page Dec 27, 2026. Always confirm dates and rules on the official page before applying. Official link: <a href="https://kplaunch.kaiserpermanente.org/high-school-program/" target="_blank" rel="noopener">https://kplaunch.kaiserpermanente.org/high-school-program/</a></p></section>
     
     <section class="opp-sec opp-cta"><h2>Want a list built for you?</h2>

@@ -191,6 +191,10 @@ window.va('beforeSend', function (e) { try { if (localStorage.getItem('va-disabl
 .opp-facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;margin:0 0 14px;font-size:17px;line-height:1.5}
 .opp-facts dt{color:var(--muted);font-weight:600}
 .opp-facts dd{margin:0;overflow-wrap:anywhere}
+.opp-elig{margin:0;padding-left:1.15em}
+.opp-elig li{margin:0 0 6px;padding-left:2px}
+.opp-elig li:last-child{margin-bottom:0}
+.opp-elig li::marker{color:var(--gold,#f0b41e)}
 .opp .fine{color:var(--muted);font-size:15px;overflow-wrap:anywhere}
 .opp .fine a,.opp-link,.opp-guides a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:3px}
 .opp-why{background:var(--soft);border:1px solid #f3dc9a;border-radius:12px;padding:14px 16px;margin:0 0 20px;line-height:1.55}
@@ -269,7 +273,7 @@ window.va('beforeSend', function (e) { try { if (localStorage.getItem('va-disabl
 <section class="opp-body"><div class="wrap opp-grid">
   <div class="opp-main">
     
-    <section class="opp-sec"><h2>Key facts</h2><dl class="opp-facts"><dt>Deadline</dt><dd>Mar 31, 2027</dd><dt>Cost</dt><dd>Free for families with income and assets under $200,000; otherwise Paid: $3,000 (2027)</dd><dt>Financial aid</dt><dd>Yes</dd><dt>Who can apply</dt><dd>Grades 10-11</dd><dt>Subjects</dt><dd>Engineering and robotics; Computer science and AI</dd><dt>Where</dt><dd>Cambridge, MA · MIT campus, Cambridge (in-person courses, no housing) or virtual courses</dd><dt>Format</dt><dd>hybrid</dd><dt>Dates</dt><dd>2027-07-06 to 2027-08-01 (in-person final event 07-31, all-course final event 08-01); online prerequisites open 2027-02-01</dd><dt>Eligibility</dt><dd>Must live in the US and physically attend a US high school; grades 10-11 only (no seniors). Register for the free online prerequisite course (opens Feb 1, 2027); summer application goes to registered students in March; due Mar 31; recommendation due Apr 2 (FAQ page says Apr 3). Decisions end of April. In-person students arrange own housing with an adult present.</dd></dl>
+    <section class="opp-sec"><h2>Key facts</h2><dl class="opp-facts"><dt>Deadline</dt><dd>Mar 31, 2027</dd><dt>Cost</dt><dd>Free for families with income and assets under $200,000; otherwise Paid: $3,000 (2027)</dd><dt>Financial aid</dt><dd>Yes</dd><dt>Who can apply</dt><dd>Grades 10-11</dd><dt>Subjects</dt><dd>Engineering and robotics; Computer science and AI</dd><dt>Where</dt><dd>Cambridge, MA · MIT campus, Cambridge (in-person courses, no housing) or virtual courses</dd><dt>Format</dt><dd>hybrid</dd><dt>Dates</dt><dd>2027-07-06 to 2027-08-01 (in-person final event 07-31, all-course final event 08-01); online prerequisites open 2027-02-01</dd><dt>Eligibility</dt><dd><ul class="opp-elig"><li>Must live in the US and physically attend a US high school</li><li>Grades 10-11 only (no seniors)</li><li>Register for the free online prerequisite course (opens Feb 1, 2027)</li><li>Summer application goes to registered students in March</li><li>Due Mar 31</li><li>Recommendation due Apr 2 (FAQ page says Apr 3)</li><li>Decisions end of April</li><li>In-person students arrange own housing with an adult present</li></ul></dd></dl>
       <p class="fine">Checked on the official page Dec 24, 2026. Always confirm dates and rules on the official page before applying. Official link: <a href="https://bwsi.mit.edu/faq/" target="_blank" rel="noopener">https://bwsi.mit.edu/faq/</a></p></section>
     
     <section class="opp-sec opp-cta"><h2>Want a list built for you?</h2>

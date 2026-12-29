@@ -191,6 +191,10 @@ window.va('beforeSend', function (e) { try { if (localStorage.getItem('va-disabl
 .opp-facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;margin:0 0 14px;font-size:17px;line-height:1.5}
 .opp-facts dt{color:var(--muted);font-weight:600}
 .opp-facts dd{margin:0;overflow-wrap:anywhere}
+.opp-elig{margin:0;padding-left:1.15em}
+.opp-elig li{margin:0 0 6px;padding-left:2px}
+.opp-elig li:last-child{margin-bottom:0}
+.opp-elig li::marker{color:var(--gold,#f0b41e)}
 .opp .fine{color:var(--muted);font-size:15px;overflow-wrap:anywhere}
 .opp .fine a,.opp-link,.opp-guides a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:3px}
 .opp-why{background:var(--soft);border:1px solid #f3dc9a;border-radius:12px;padding:14px 16px;margin:0 0 20px;line-height:1.55}
@@ -269,7 +273,7 @@ window.va('beforeSend', function (e) { try { if (localStorage.getItem('va-disabl
 <section class="opp-body"><div class="wrap opp-grid">
   <div class="opp-main">
     
-    <section class="opp-sec"><h2>Key facts</h2><dl class="opp-facts"><dt>Deadline</dt><dd>Mar 4, 2027</dd><dt>Cost</dt><dd>Paid: $3,250 (official tuition page; year not printed, site is in its 2027 cycle)</dd><dt>Financial aid</dt><dd>Yes</dd><dt>Who can apply</dt><dd>Grades 8-11</dd><dt>Subjects</dt><dd>Open to any subject</dd><dt>Where</dt><dd>Online · Online (live daily classes)</dd><dt>Format</dt><dd>online</dd><dt>Dates</dt><dd>Session 1: 2027-06-14 to 2027-06-25; Session 2: 2027-07-12 to 2027-07-23</dd><dt>Eligibility</dt><dd>Grades 8-11 at time of application (some courses limited to certain grades). One single-subject online course, live classes Mon-Fri. $65 application fee (waivers if qualified). Financial aid application due Mar 11, 2027 (need-based; domestic and international). Decisions early May 2027. Course materials up to $100 extra.</dd></dl>
+    <section class="opp-sec"><h2>Key facts</h2><dl class="opp-facts"><dt>Deadline</dt><dd>Mar 4, 2027</dd><dt>Cost</dt><dd>Paid: $3,250 (official tuition page; year not printed, site is in its 2027 cycle)</dd><dt>Financial aid</dt><dd>Yes</dd><dt>Who can apply</dt><dd>Grades 8-11</dd><dt>Subjects</dt><dd>Open to any subject</dd><dt>Where</dt><dd>Online · Online (live daily classes)</dd><dt>Format</dt><dd>online</dd><dt>Dates</dt><dd>Session 1: 2027-06-14 to 2027-06-25; Session 2: 2027-07-12 to 2027-07-23</dd><dt>Eligibility</dt><dd><ul class="opp-elig"><li>Grades 8-11 at time of application (some courses limited to certain grades)</li><li>One single-subject online course, live classes Mon-Fri</li><li>$65 application fee (waivers if qualified)</li><li>Financial aid application due Mar 11, 2027 (need-based; domestic and international)</li><li>Decisions early May 2027</li><li>Course materials up to $100 extra</li></ul></dd></dl>
       <p class="fine">Checked on the official page Dec 24, 2026. Always confirm dates and rules on the official page before applying. Official link: <a href="https://summerinstitutes.spcs.stanford.edu/admissions" target="_blank" rel="noopener">https://summerinstitutes.spcs.stanford.edu/admissions</a></p></section>
     
     <section class="opp-sec opp-cta"><h2>Want a list built for you?</h2>

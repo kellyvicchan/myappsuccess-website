@@ -191,6 +191,10 @@ window.va('beforeSend', function (e) { try { if (localStorage.getItem('va-disabl
 .opp-facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;margin:0 0 14px;font-size:17px;line-height:1.5}
 .opp-facts dt{color:var(--muted);font-weight:600}
 .opp-facts dd{margin:0;overflow-wrap:anywhere}
+.opp-elig{margin:0;padding-left:1.15em}
+.opp-elig li{margin:0 0 6px;padding-left:2px}
+.opp-elig li:last-child{margin-bottom:0}
+.opp-elig li::marker{color:var(--gold,#f0b41e)}
 .opp .fine{color:var(--muted);font-size:15px;overflow-wrap:anywhere}
 .opp .fine a,.opp-link,.opp-guides a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:3px}
 .opp-why{background:var(--soft);border:1px solid #f3dc9a;border-radius:12px;padding:14px 16px;margin:0 0 20px;line-height:1.55}
@@ -269,7 +273,7 @@ window.va('beforeSend', function (e) { try { if (localStorage.getItem('va-disabl
 <section class="opp-body"><div class="wrap opp-grid">
   <div class="opp-main">
     
-    <section class="opp-sec"><h2>Key facts</h2><dl class="opp-facts"><dt>Deadline</dt><dd>Rolling, no fixed deadline</dd><dt>Award</dt><dd>Award: $450 per year</dd><dt>Who can apply</dt><dd>Grade 12 (high school seniors) and undergraduates</dd><dt>Subjects</dt><dd>Open to any subject</dd><dt>Where</dt><dd>NY (multiple sites) · Approved undergraduate programs at colleges in New York State (full-time or part-time)</dd><dt>Dates</dt><dd>Open year-round; establish eligibility with the online Children of Veterans&#x27; Award Web Supplement, then file FAFSA and TAP each year</dd><dt>Eligibility</dt><dd>For students whose parent served in the U.S. Armed Forces during a listed war or national emergency period and, as a result, died, has a 40%+ disability, is missing in action or was a prisoner of war; the veteran must be (or have been at death) a NY resident. Student: NY resident 12 months, U.S. citizen or eligible noncitizen (or NYS DREAM Act). No income limit. RENEWABLE: paid yearly with FAFSA and TAP; total years Not published.</dd></dl>
+    <section class="opp-sec"><h2>Key facts</h2><dl class="opp-facts"><dt>Deadline</dt><dd>Rolling, no fixed deadline</dd><dt>Award</dt><dd>Award: $450 per year</dd><dt>Who can apply</dt><dd>Grade 12 (high school seniors) and undergraduates</dd><dt>Subjects</dt><dd>Open to any subject</dd><dt>Where</dt><dd>NY (multiple sites) · Approved undergraduate programs at colleges in New York State (full-time or part-time)</dd><dt>Dates</dt><dd>Open year-round; establish eligibility with the online Children of Veterans&#x27; Award Web Supplement, then file FAFSA and TAP each year</dd><dt>Eligibility</dt><dd><ul class="opp-elig"><li>For students whose parent served in the U.S. Armed Forces during a listed war or national emergency period and, as a result, died, has a 40%+ disability, is missing in action or was a prisoner of war</li><li>The veteran must be (or have been at death) a NY resident</li><li>Student: NY resident 12 months, U.S. citizen or eligible noncitizen (or NYS DREAM Act)</li><li>No income limit</li><li>RENEWABLE: paid yearly with FAFSA and TAP; total years Not published</li></ul></dd></dl>
       <p class="fine">Checked on the official page Dec 24, 2026. Always confirm dates and rules on the official page before applying. Official link: <a href="https://hesc.ny.gov/regents" target="_blank" rel="noopener">https://hesc.ny.gov/regents</a></p></section>
     
     <section class="opp-sec opp-cta"><h2>Want a list built for you?</h2>

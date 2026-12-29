@@ -191,6 +191,10 @@ window.va('beforeSend', function (e) { try { if (localStorage.getItem('va-disabl
 .opp-facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;margin:0 0 14px;font-size:17px;line-height:1.5}
 .opp-facts dt{color:var(--muted);font-weight:600}
 .opp-facts dd{margin:0;overflow-wrap:anywhere}
+.opp-elig{margin:0;padding-left:1.15em}
+.opp-elig li{margin:0 0 6px;padding-left:2px}
+.opp-elig li:last-child{margin-bottom:0}
+.opp-elig li::marker{color:var(--gold,#f0b41e)}
 .opp .fine{color:var(--muted);font-size:15px;overflow-wrap:anywhere}
 .opp .fine a,.opp-link,.opp-guides a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:3px}
 .opp-why{background:var(--soft);border:1px solid #f3dc9a;border-radius:12px;padding:14px 16px;margin:0 0 20px;line-height:1.55}
@@ -269,7 +273,7 @@ window.va('beforeSend', function (e) { try { if (localStorage.getItem('va-disabl
 <section class="opp-body"><div class="wrap opp-grid">
   <div class="opp-main">
     <p class="opp-why"><b>Why it is not open yet.</b> We could not confirm this is open right now. Page says &#x27;Start your application today&#x27; and gives a November to February 1 window, but prints no year.</p>
-    <section class="opp-sec"><h2>Key facts</h2><dl class="opp-facts"><dt>Deadline</dt><dd>Feb 1, 2027</dd><dt>Cost</dt><dd>Free</dd><dt>Who can apply</dt><dd>Grade 11 only</dd><dt>Subjects</dt><dd>Engineering and robotics; Physical sciences and environment; Computer science and AI</dd><dt>Where</dt><dd>Online</dd><dt>Format</dt><dd>online</dd><dt>Dates</dt><dd>2026-06-22 to 2026-12-06 (2027 TBA)</dd><dt>Eligibility</dt><dd>Year not printed on page: deadline is given as Feb 1, 11:59 pm PST (recommendations Feb 15); page lists 2027 program dates as TBD. 11th graders (public, private, homeschool); U.S. citizens or permanent residents with green card; cannot live or travel outside the U.S./territories during the program. One shared application with MITES Summer; only one offer.</dd></dl>
+    <section class="opp-sec"><h2>Key facts</h2><dl class="opp-facts"><dt>Deadline</dt><dd>Feb 1, 2027</dd><dt>Cost</dt><dd>Free</dd><dt>Who can apply</dt><dd>Grade 11 only</dd><dt>Subjects</dt><dd>Engineering and robotics; Physical sciences and environment; Computer science and AI</dd><dt>Where</dt><dd>Online</dd><dt>Format</dt><dd>online</dd><dt>Dates</dt><dd>2026-06-22 to 2026-12-06 (2027 TBA)</dd><dt>Eligibility</dt><dd><ul class="opp-elig"><li>Year not printed on page: deadline is given as Feb 1, 11:59 pm PST (recommendations Feb 15); page lists 2027 program dates as TBD</li><li>11th graders (public, private, homeschool)</li><li>U.S. citizens or permanent residents with green card</li><li>Cannot live or travel outside the U.S./territories during the program</li><li>One shared application with MITES Summer</li><li>Only one offer</li></ul></dd></dl>
       <p class="fine">Checked on the official page Dec 24, 2026. Always confirm dates and rules on the official page before applying. Official link: <a href="https://mites.mit.edu/discover-mites/faq-for-prospective-students/faqs-mites-semester-and-mites-summer" target="_blank" rel="noopener">https://mites.mit.edu/discover-mites/faq-for-prospective-students/faqs-mites-semester-and-mites-summer</a></p></section>
     
     <section class="opp-sec opp-cta"><h2>Want a list built for you?</h2>
