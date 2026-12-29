@@ -207,6 +207,23 @@ window.va('beforeSend', function (e) { try { if (localStorage.getItem('va-disabl
 .ob .ask-btn{border:0;border-radius:999px;background:var(--gold);color:var(--ink);font-weight:700;padding:0 22px;min-height:48px}
 .ob .ask-btn:hover{background:#f5c547}
 .ob .ask .fine{margin:10px 0 0;color:var(--muted);font-size:14px}
+.ob .ask{transition:border-color .2s,box-shadow .2s}
+.ob .ask.busy{border-color:var(--gold);box-shadow:0 0 0 3px rgba(240,180,30,.25)}
+.ob .ask-btn:disabled{opacity:.75;cursor:progress}
+.ob .ask.busy .ask-btn::before{content:"";display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:obspin .7s linear infinite}
+@keyframes obspin{to{transform:rotate(360deg)}}
+.ob .ask.nomatch{border-color:#c9603a;box-shadow:0 0 0 3px rgba(201,96,58,.18)}
+.ob .ask-done{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:12px 0 0;padding:10px 14px;border-radius:12px;background:#e6f4ea;border:1px solid #b7dfc3;color:#14532d;font-size:15px}
+.ob .ask-done[hidden]{display:none}
+.ob .ask-done .ok{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#1f7a3f;color:#fff;font-size:13px;font-weight:700;flex:none}
+.ob .ask-done .jump{color:#14532d;font-weight:700;text-decoration:underline;text-underline-offset:3px;margin-left:auto}
+.ob .ask-done.zero{background:#fdf1e7;border-color:#f0c9a8;color:#7a3412}
+.ob .ask-done.zero .ok{background:#c9603a}
+.ob .ask-done.pop{animation:obpop .45s ease-out}
+@keyframes obpop{0%{transform:scale(.97);opacity:0}100%{transform:none;opacity:1}}
+.ob .bar.flash{animation:obflash 1.6s ease-out}
+@keyframes obflash{0%,30%{background:rgba(240,180,30,.28);box-shadow:0 0 0 8px rgba(240,180,30,.28)}100%{background:transparent;box-shadow:0 0 0 8px rgba(240,180,30,0)}}
+@media (prefers-reduced-motion:reduce){.ob .ask-done.pop,.ob .bar.flash,.ob .ask.busy .ask-btn::before{animation:none}}
 @media (max-width:640px){.ob .ask-btn{width:100%}}
 
 
@@ -241,7 +258,7 @@ window.va('beforeSend', function (e) { try { if (localStorage.getItem('va-disabl
 .ob select:focus,.ob input[type=search]:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(240,180,30,.35);outline:0}
 .ob .linkbtn{background:none;border:0;color:var(--ink);font-weight:600;padding:4px 0;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:3px}
 
-.ob .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.ob .bar{border-radius:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
 .ob .bar .search{flex:1 1 240px;min-width:0}
 .ob .bar .sort{flex:0 1 220px}
 .ob .filterbtn{display:none;border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:12px;padding:0 16px;min-height:44px;font-weight:700}
@@ -367,6 +384,7 @@ window.va('beforeSend', function (e) { try { if (localStorage.getItem('va-disabl
     <label for="ask-q">Tell us what you're interested in</label>
     <div class="row"><input type="text" id="ask-q" maxlength="300" placeholder="For example: I'm a sophomore who likes biology and wants a free summer research program"><button class="ask-btn" type="submit">Find matches</button></div>
     <p class="fine" id="ask-note" aria-live="polite">We match the words you type to the subjects, types and grades on this board. For a list built for you, book the free call.</p>
+    <div class="ask-done" id="ask-done" role="status" hidden></div>
   </form>
   <div class="stats" id="stats" aria-live="polite"></div>
 
@@ -550,7 +568,7 @@ const ASK_SUBJ={
 const ASK_TYPES=[["Scholarships",["scholarship","scholarships","money for college","pay for college"]],["Competitions and awards",["competition","competitions","contest","contests","olympiad"]],["Summer programs",["summer program","summer programs","summer camp","camp","pre-college","precollege","summer course","summer class"]],["Research",["research","lab"]],["Internships",["internship","internships","intern","work experience"]],["Fellowships",["fellowship","fellowships"]],["Leadership and mentoring",["mentor","mentorship","mentoring"]],["Study abroad",["study abroad","exchange program"]]];
 const ASK_STOP=new Set("about also another anything apply because been being best college could does doing each else ever every find from good grade great have help high interested interest into just kids know like likes liked look looking love loves make many more most much need needs opportunities opportunity other over please program programs really school should some something student students summer than that their them then there these they thing things this those very want wants what when where which while will with would year years your free freshman sophomore junior senior ninth tenth eleventh twelfth daughter child".split(" "));
 const hasTerm=(text,term)=>new RegExp("(^|[^a-z0-9])"+term.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"($|[^a-z0-9])").test(text);
-function runAsk(raw){
+function doAsk(raw){
   const text=raw.toLowerCase().replace(/[\u2019]/g,"'").trim(); if(!text) return;
   let board=state.board;
   if(/high school|high schooler|(^|[^0-9])(9|10|11|12)th|ninth|tenth|eleventh|twelfth/.test(text)) board="HS";
@@ -566,13 +584,35 @@ function runAsk(raw){
   const nopaid=/(^|[^a-z])free($|[^a-z])|no cost|can'?t afford|cannot afford|low[- ]income|affordable/.test(text);
   const used=new Set([].concat(...subs.map(c=>ASK_SUBJ[c]||[]),...ASK_TYPES.map(x=>x[1])).join(" ").split(" "));
   const kw=[...new Set(text.split(/[^a-z0-9]+/).filter(w=>w.length>=4&&!ASK_STOP.has(w)&&!used.has(w)))].slice(0,8);
-  if(!subs.length&&!types.length&&!kw.length){ $("ask-note").textContent="We couldn't match that yet. Try naming a subject, such as biology, business or writing."; return; }
+  if(!subs.length&&!types.length&&!kw.length){ $("ask-note").textContent="We couldn't match that yet. Try naming a subject, such as biology, business or writing."; return false; }
   state.board=board; state.subjects=subs; state.types=types; state.levels=levels; state.q=""; state.status=[]; state.shown=60; state.sort="match";
   state.ask={text:raw.trim(),kw,nopaid,kwOnly:!subs.length&&!types.length};
   const parts=[]; if(subs.length) parts.push(subs.map(subjLabel).join(", ")); if(types.length) parts.push(types.join(", "));
   if(levels.length) parts.push(levels.map(g=>g+"th grade").join(", ")); if(nopaid) parts.push("nothing that charges tuition");
   $("ask-note").textContent=(parts.length?"We matched: "+parts.join(" · ")+". ":"We searched for your words. ")+"Change any filter to adjust, or book the free call for a list built for you.";
   render();
+  return true;
+}
+let askBusy=false;
+function runAsk(raw){
+  if(askBusy) return; askBusy=true;
+  const btn=document.querySelector(".ask-btn"), box=$("ask"), done=$("ask-done");
+  btn.disabled=true; btn.textContent="Finding matches…"; box.classList.add("busy"); done.hidden=true;
+  setTimeout(()=>{
+    let ok=false; try{ ok=doAsk(raw); }finally{ btn.disabled=false; btn.textContent="Find matches"; box.classList.remove("busy"); askBusy=false; }
+    if(!ok){ box.classList.add("nomatch"); setTimeout(()=>box.classList.remove("nomatch"),900); return; }
+    done.classList.remove("pop"); void done.offsetWidth; done.classList.add("pop");
+    const bar=document.querySelector(".ob .bar"); bar.classList.remove("flash"); void bar.offsetWidth; bar.classList.add("flash");
+    const top=bar.getBoundingClientRect().top; if(top>innerHeight-120) bar.scrollIntoView({behavior:"smooth",block:"start"});
+  },350);
+}
+function askDone(n){
+  const el=$("ask-done"); if(!el) return;
+  if(!state.ask){ el.hidden=true; el.innerHTML=""; return; }
+  el.hidden=false; el.classList.toggle("zero",n===0);
+  if(n===0){ el.innerHTML=`<span class="ok" aria-hidden="true">!</span><span><b>No matches</b> for \u201c${esc(short(state.ask.text,60))}\u201d. Try a subject such as biology, business or writing, or remove a filter.</span>`; return; }
+  el.innerHTML=`<span class="ok" aria-hidden="true">✓</span><span><b>${n} ${n===1?"match":"matches"}</b> for \u201c${esc(short(state.ask.text,60))}\u201d, sorted best match first.</span> <a href="#count" class="jump">See results</a>`;
+  el.querySelector(".jump").onclick=e=>{e.preventDefault(); document.querySelector(".ob .bar").scrollIntoView({behavior:"smooth",block:"start"});};
 }
 function chipRow(el,items,key){
   el.innerHTML=items.map(([v,label,n])=>`<button type="button" class="chip" data-v="${esc(v)}" aria-pressed="${state[key].includes(v)}">${esc(label)}${n===undefined?"":` <small>${n}</small>`}</button>`).join("");
@@ -617,6 +657,7 @@ function render(){
   $("active").innerHTML=tags.map(([k,v,l])=>`<button type="button" data-k="${k}" data-v="${esc(v)}" aria-label="Remove filter ${esc(l)}">${esc(l)} ✕</button>`).join("");
   $("fcount").textContent=tags.length?"("+tags.length+")":"";
   [["n-type",state.types],["n-subject",state.subjects],["n-status",state.status],["n-grade",state.levels]].forEach(([id,v])=>{const el=$(id); if(el) el.textContent=v.length?v.length+" picked":"";});
+  askDone(rows.length);
   const page=rows.slice(0,state.shown);
   $("grid").innerHTML=page.length?page.map(card).join(""):`<div class="empty"><p><b>No listings match these filters.</b></p><p>Try removing a filter or clearing the search.</p></div>`;
   $("loadmore").hidden=rows.length<=state.shown; $("loadmore").textContent="Show more ("+(rows.length-state.shown)+" left)";
